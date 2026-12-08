@@ -1,0 +1,2369 @@
+<style>
+  /* --- GAYA REKA BENTUK DASHBOARD i-SUKAN (INSPIRASI SMARTTRAX) --- */
+  #sukan-view {
+    display: none;
+    min-height: 100vh;
+    background: #f1f5f9;
+    font-family: 'Poppins', sans-serif;
+    color: #1e293b;
+  }
+
+  .skn-app-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  /* --- SIDEBAR KIRI (MAROON / BURGUNDY ELEGAN + EMAS) --- */
+  .skn-sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #4c0519 0%, #3b0712 55%, #27040b 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 14px 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1100;
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.16);
+    transition: transform 0.28s ease;
+  }
+
+  .skn-brand-box {
+    text-align: center;
+    padding: 4px 8px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 16px;
+  }
+
+  .skn-brand-box img {
+    width: 68px;
+    height: auto;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+  }
+
+  .skn-brand-box h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fde68a;
+    letter-spacing: 0.4px;
+  }
+
+  .skn-brand-box p {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.78);
+    margin-top: 2px;
+  }
+
+  .skn-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .skn-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.85);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s ease;
+  }
+
+  .skn-nav-btn i {
+    width: 18px;
+    text-align: center;
+    font-size: 0.92rem;
+  }
+
+  .skn-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+
+  .skn-nav-btn.active {
+    background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+    color: #3b0712;
+    font-weight: 700;
+    box-shadow: 0 6px 14px rgba(245, 158, 11, 0.32);
+  }
+
+  .skn-nav-btn.admin-locked {
+    border: 1px dashed rgba(251, 191, 36, 0.45);
+    margin-top: 6px;
+    color: #fde68a;
+  }
+
+  .skn-sidebar-footer {
+    margin-top: 18px;
+    padding: 14px 10px 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+  }
+
+  .skn-motto-script {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #fbbf24;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+
+  .skn-motto-sub {
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.72);
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  .btn-sidebar-home {
+    margin-top: 12px;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .btn-sidebar-home:hover {
+    background: #ffffff;
+    color: #4c0519;
+  }
+
+  /* Overlay Gelap Sidebar pada Telefon Pintar */
+  .skn-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 1050;
+  }
+
+  /* --- KAWASAN KANDUNGAN UTAMA KANAN --- */
+  .skn-main-area {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Bar Atas (Carian + Status + Admin + Profil ADMIN) */
+  .skn-topbar {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    flex-wrap: wrap;
+  }
+
+  .skn-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .btn-mobile-menu {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #4c0519;
+    font-size: 1rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .skn-search-box {
+    position: relative;
+    flex: 1;
+    max-width: 440px;
+  }
+
+  .skn-search-box i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.85rem;
+  }
+
+  .skn-search-box input {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    padding: 9px 14px 9px 36px;
+    border-radius: 25px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #1e293b;
+    outline: none;
+  }
+
+  .skn-search-box input:focus {
+    border-color: #d97706;
+    background: #ffffff;
+  }
+
+  .skn-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .skn-sync-pill {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #fef3c7;
+    color: #b45309;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-admin-badge.unlocked {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #86efac;
+  }
+
+  .skn-profile-chip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-left: 10px;
+    border-left: 1px solid #e2e8f0;
+  }
+
+  .skn-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #d97706, #fbbf24);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .skn-profile-text strong {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+    letter-spacing: 0.3px;
+  }
+
+  .skn-profile-text span {
+    display: block;
+    font-size: 0.68rem;
+    color: #64748b;
+  }
+
+  /* --- BANNER ALU-ALUAN (HERO BANNER) --- */
+  .skn-hero-banner {
+    background: linear-gradient(125deg, #fffbeb 0%, #fef3c7 45%, #e0f2fe 100%);
+    border-radius: 20px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border: 1px solid #fde68a;
+    box-shadow: 0 8px 22px rgba(217, 119, 6, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skn-hero-content {
+    flex: 1;
+    min-width: 260px;
+    z-index: 1;
+  }
+
+  .skn-hero-greet {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #92400e;
+    margin-bottom: 2px;
+  }
+
+  .skn-hero-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #4c0519;
+    line-height: 1.18;
+  }
+
+  .skn-hero-school {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #d97706;
+    margin-bottom: 6px;
+  }
+
+  .skn-hero-desc {
+    font-size: 0.8rem;
+    color: #475569;
+    max-width: 540px;
+    margin-bottom: 14px;
+  }
+
+  .skn-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .skn-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #334155;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+
+  .skn-hero-art {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 1;
+  }
+
+  .skn-hero-art img {
+    width: 118px;
+    height: auto;
+    filter: drop-shadow(0 10px 16px rgba(180, 83, 9, 0.28));
+  }
+
+  /* --- BAR BUTANG TINDAKAN PANTAS PENYELARAS SUKAN --- */
+  .skn-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+  }
+
+  .btn-skn-action {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    transition: all 0.16s ease;
+    text-align: left;
+  }
+
+  .btn-skn-action:hover {
+    transform: translateY(-2px);
+    border-color: #f59e0b;
+    box-shadow: 0 8px 18px rgba(217, 119, 6, 0.12);
+  }
+
+  .skn-act-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  /* --- 5 KAD STATISTIK UTAMA --- */
+  .skn-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .skn-kpi-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 14px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    border: 1px solid #f1f5f9;
+  }
+
+  .skn-kpi-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .skn-kpi-info h4 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+
+  .skn-kpi-info p {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 2px;
+  }
+
+  .skn-kpi-info span {
+    display: block;
+    font-size: 0.65rem;
+    color: #64748b;
+  }
+
+  /* --- 3 KAD ANALISIS & GRAF SEBARIS --- */
+  .skn-charts-row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1.15fr;
+    gap: 14px;
+  }
+
+  .skn-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 16px 18px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    border: 1px solid #f1f5f9;
+  }
+
+  .skn-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .skn-card-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skn-chart-holder {
+    position: relative;
+    height: 225px;
+    width: 100%;
+  }
+
+  /* --- CARTA PUNGUTAN PINGAT & MARKAH SERAGAM RUMAH SUKAN --- */
+  .medal-standings-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .house-score-card {
+    border-radius: 16px;
+    padding: 14px;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  .house-score-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .house-Merah { background: linear-gradient(135deg, #b91c1c 0%, #ef4444 100%); }
+  .house-Biru { background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%); }
+  .house-Kuning { background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%); }
+  .house-Hijau { background: linear-gradient(135deg, #047857 0%, #10b981 100%); }
+
+  .house-rank-badge {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.24);
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 0.68rem;
+    font-weight: 700;
+  }
+
+  .house-score-card h4 {
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 2px;
+  }
+
+  .house-total-pts {
+    font-size: 1.7rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 4px 0 8px;
+  }
+
+  .house-medals-mini {
+    display: flex;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.18);
+    padding: 5px 9px;
+    border-radius: 10px;
+    justify-content: space-between;
+  }
+
+  /* --- BAHAGIAN BAWAH: GALERI SUKAN TERKINI (KIRI) + PANEL DETAIL (KANAN) --- */
+  .skn-bottom-split {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .skn-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .skn-prog-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .skn-prog-card:hover,
+  .skn-prog-card.selected {
+    border-color: #d97706;
+    box-shadow: 0 8px 20px rgba(217, 119, 6, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .skn-prog-img-wrap {
+    position: relative;
+    height: 132px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+
+  .skn-prog-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .skn-prog-date-chip {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #0f172a;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+
+  .skn-prog-cat-chip {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #059669;
+    color: #ffffff;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 0.63rem;
+    font-weight: 700;
+  }
+
+  .skn-prog-body {
+    padding: 11px 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .skn-prog-body h5 {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+  }
+
+  .skn-prog-meta {
+    font-size: 0.7rem;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  /* Panel Maklumat Sukan Terperinci di Sebelah Kanan */
+  .skn-detail-panel {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 16px 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  }
+
+  .skn-detail-cover {
+    width: 100%;
+    height: 168px;
+    border-radius: 12px;
+    object-fit: cover;
+    margin-bottom: 12px;
+    background: #f1f5f9;
+  }
+
+  .skn-detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: #334155;
+  }
+
+  .skn-detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .skn-detail-row i {
+    width: 16px;
+    color: #d97706;
+    margin-top: 3px;
+    text-align: center;
+  }
+
+  .skn-detail-note {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #fffbeb;
+    border-left: 3px solid #f59e0b;
+    border-radius: 8px;
+    font-size: 0.74rem;
+    color: #78350f;
+  }
+
+  /* --- SEKSYEN TAB DALAMAN (RUMAH SUKAN, WAKIL SEKOLAH, PINGAT, ADMIN) --- */
+  .skn-subpage {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .skn-subpage.active {
+    display: flex;
+  }
+
+  .house-tabs-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .btn-house-tab {
+    padding: 9px 18px;
+    border-radius: 12px;
+    border: 2px solid transparent;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tab-Merah { background: #fee2e2; color: #b91c1c; }
+  .tab-Merah.active { background: #dc2626; color: #fff; }
+  .tab-Biru { background: #dbeafe; color: #1d4ed8; }
+  .tab-Biru.active { background: #2563eb; color: #fff; }
+  .tab-Kuning { background: #fef3c7; color: #b45309; }
+  .tab-Kuning.active { background: #d97706; color: #fff; }
+  .tab-Hijau { background: #dcfce7; color: #047857; }
+  .tab-Hijau.active { background: #059669; color: #fff; }
+
+  /* Jadual & Borang Umum i-SUKAN */
+  .skn-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+  }
+
+  .skn-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.79rem;
+    min-width: 700px;
+  }
+
+  .skn-table th {
+    background: #f8fafc;
+    color: #0f172a;
+    font-weight: 700;
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 2px solid #e2e8f0;
+    white-space: nowrap;
+  }
+
+  .skn-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+  }
+
+  .skn-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+  }
+
+  .skn-label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+
+  .skn-input {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    padding: 9px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #0f172a;
+    outline: none;
+  }
+
+  .skn-input:focus {
+    border-color: #d97706;
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.12);
+  }
+
+  .btn-skn-primary {
+    background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 11px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .btn-skn-danger {
+    background: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-skn-danger:hover {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
+  /* --- RESPONSIF PENUH UNTUK SEMUA PERANTI --- */
+  @media (max-width: 1100px) {
+    .skn-kpi-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .skn-charts-row {
+      grid-template-columns: 1fr;
+    }
+    .skn-bottom-split {
+      grid-template-columns: 1fr;
+    }
+    .medal-standings-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 860px) {
+    .skn-sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      transform: translateX(-100%);
+    }
+    .skn-sidebar.open {
+      transform: translateX(0);
+    }
+    .skn-sidebar-backdrop.open {
+      display: block;
+    }
+    .btn-mobile-menu {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .skn-main-area {
+      padding: 12px 10px 32px;
+    }
+    .skn-topbar {
+      padding: 10px 12px;
+      gap: 8px;
+    }
+    .skn-topbar-left {
+      min-width: 100%;
+    }
+    .skn-topbar-right {
+      width: 100%;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .skn-profile-chip {
+      padding-left: 8px;
+    }
+    .skn-avatar {
+      width: 32px;
+      height: 32px;
+      font-size: 0.72rem;
+    }
+    .skn-profile-text strong {
+      font-size: 0.72rem;
+    }
+    .skn-profile-text span {
+      font-size: 0.62rem;
+    }
+    .skn-kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .medal-standings-grid {
+      grid-template-columns: 1fr;
+    }
+    .skn-hero-banner {
+      flex-direction: column;
+      text-align: center;
+      padding: 18px 16px;
+    }
+    .skn-hero-pills {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .skn-sync-pill {
+      font-size: 0.68rem;
+      padding: 4px 8px;
+    }
+    .btn-admin-badge {
+      font-size: 0.68rem;
+      padding: 5px 9px;
+    }
+  }
+</style>
+
+<!-- PAPARAN MODUL i-SUKAN -->
+<div id="sukan-view">
+  <div id="skn-sidebar-backdrop" class="skn-sidebar-backdrop" onclick="toggleSukanMobileSidebar(false)"></div>
+
+  <div class="skn-app-shell">
+    <!-- PANEL NAVIGASI KIRI (SIDEBAR) -->
+    <aside id="skn-sidebar" class="skn-sidebar">
+      <div class="skn-brand-box">
+        <img src="https://iili.io/oKLjfAN.png" alt="Logo SK Serudong Baru">
+        <h3>i-SUKAN SKSB</h3>
+        <p>SK Serudong Baru, Tawau</p>
+      </div>
+
+      <nav class="skn-nav-list">
+        <button type="button" class="skn-nav-btn active" data-tab="overview" onclick="switchSukanTab('overview', this)">
+          <i class="fas fa-home"></i> <span>Papan Utama</span>
+        </button>
+        <button type="button" class="skn-nav-btn" data-tab="houses" onclick="switchSukanTab('houses', this)">
+          <i class="fas fa-shield-alt"></i> <span>Rumah Sukan (M/B/K/H)</span>
+        </button>
+        <button type="button" class="skn-nav-btn" data-tab="reps" onclick="switchSukanTab('reps', this)">
+          <i class="fas fa-running"></i> <span>Wakil Sekolah</span>
+        </button>
+        <button type="button" class="skn-nav-btn" data-tab="medals" onclick="switchSukanTab('medals', this)">
+          <i class="fas fa-medal"></i> <span>Pingat &amp; Permarkahan</span>
+        </button>
+        <button type="button" class="skn-nav-btn" data-tab="gallery" onclick="switchSukanTab('gallery', this)">
+          <i class="fas fa-camera-retro"></i> <span>Galeri Gambar Sukan</span>
+        </button>
+        <button type="button" class="skn-nav-btn admin-locked" data-tab="admin" onclick="openSukanAdminTab(this)">
+          <i class="fas fa-user-lock"></i> <span>Tetapan Admin</span>
+        </button>
+      </nav>
+
+      <div class="skn-sidebar-footer">
+        <div class="skn-motto-script">#SukanSERBAHebat</div>
+        <div class="skn-motto-sub">Cergas &bull; Tangkas &bull; Bermaruah</div>
+        <button type="button" class="btn-sidebar-home" onclick="backToHome()">
+          <i class="fas fa-arrow-left"></i> Menu Utama eKOKUM
+        </button>
+      </div>
+    </aside>
+
+    <!-- KAWASAN UTAMA KANAN -->
+    <main class="skn-main-area">
+      
+      <!-- BAR ATAS -->
+      <header class="skn-topbar">
+        <div class="skn-topbar-left">
+          <button type="button" class="btn-mobile-menu" onclick="toggleSukanMobileSidebar(true)">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="skn-search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="skn-global-search" placeholder="Cari murid, rumah sukan, acara atau wakil sekolah..." oninput="handleSukanGlobalSearch(this.value)">
+          </div>
+        </div>
+
+        <div class="skn-topbar-right">
+          <span id="skn-sync-pill" class="skn-sync-pill">
+            <i class="fas fa-sync fa-spin"></i> Memuatkan Data...
+          </span>
+
+          <button type="button" id="btn-skn-admin-status" class="btn-admin-badge" onclick="promptSukanAdminUnlock()">
+            <i class="fas fa-lock"></i> Mod Admin
+          </button>
+
+          <div class="skn-profile-chip">
+            <div class="skn-avatar">AD</div>
+            <div class="skn-profile-text">
+              <strong>ADMIN</strong>
+              <span>Penyelaras Sukan</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: PAPAN UTAMA (DASHBOARD MENGIKUT REKA BENTUK RUJUKAN)       -->
+      <!-- ================================================================= -->
+      <div id="skn-tab-overview" class="skn-subpage active">
+        
+        <!-- HERO BANNER -->
+        <section class="skn-hero-banner">
+          <div class="skn-hero-content">
+            <div class="skn-hero-greet">Selamat Datang ke Portal</div>
+            <div class="skn-hero-title">i-SUKAN SMARTBOARD</div>
+            <div class="skn-hero-school">SK SERUDONG BARU, TAWAU</div>
+            <p class="skn-hero-desc">Urus pendaftaran ahli Rumah Sukan, rekod atlet Wakil Sekolah, galeri kejohanan, dan sistem pungutan pingat secara bersepadu, pantas dan telus.</p>
+            <div class="skn-hero-pills">
+              <span class="skn-hero-pill"><i class="fas fa-bolt" style="color:#d97706;"></i> AKTIF</span>
+              <span class="skn-hero-pill"><i class="fas fa-check-circle" style="color:#0284c7;"></i> SISTEMATIK</span>
+              <span class="skn-hero-pill"><i class="fas fa-trophy" style="color:#e11d48;"></i> KOMPETITIF</span>
+              <span class="skn-hero-pill"><i class="fas fa-star" style="color:#f59e0b;"></i> BERPRESTASI</span>
+            </div>
+          </div>
+          <div class="skn-hero-art">
+            <img src="https://iili.io/ofBl43v.png" alt="Logo i-SUKAN">
+          </div>
+        </section>
+
+        <!-- BUTANG TINDAKAN PANTAS PENYELARAS SUKAN -->
+        <section class="skn-quick-actions">
+          <button type="button" class="btn-skn-action" onclick="jumpToSukanTab('houses')">
+            <span class="skn-act-icon" style="background:linear-gradient(135deg,#dc2626,#ef4444);"><i class="fas fa-users"></i></span>
+            <div>
+              <div>Ahli Rumah Sukan</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Merah, Biru, Kuning, Hijau</small>
+            </div>
+          </button>
+
+          <button type="button" class="btn-skn-action" onclick="jumpToSukanTab('reps')">
+            <span class="skn-act-icon" style="background:linear-gradient(135deg,#2563eb,#3b82f6);"><i class="fas fa-medal"></i></span>
+            <div>
+              <div>Daftar Wakil Sekolah</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Daerah, Negeri &amp; Kebangsaan</small>
+            </div>
+          </button>
+
+          <button type="button" class="btn-skn-action" onclick="jumpToSukanTab('medals')">
+            <span class="skn-act-icon" style="background:linear-gradient(135deg,#d97706,#f59e0b);"><i class="fas fa-trophy"></i></span>
+            <div>
+              <div>Rekod Pingat &amp; Markah</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Sistem Permarkahan Seragam</small>
+            </div>
+          </button>
+
+          <button type="button" class="btn-skn-action" onclick="jumpToSukanTab('gallery')">
+            <span class="skn-act-icon" style="background:linear-gradient(135deg,#059669,#10b981);"><i class="fas fa-images"></i></span>
+            <div>
+              <div>Muat Naik Gambar</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Galeri &amp; Sorotan Sukan</small>
+            </div>
+          </button>
+        </section>
+
+        <!-- 5 KAD RINGKASAN KPI -->
+        <section class="skn-kpi-grid">
+          <div class="skn-kpi-card">
+            <div class="skn-kpi-icon" style="background:linear-gradient(135deg,#9333ea,#a855f7);"><i class="fas fa-users"></i></div>
+            <div class="skn-kpi-info">
+              <h4 id="kpi-total-house">0</h4>
+              <p>Ahli Rumah Sukan</p>
+              <span>4 Rumah Berdaftar</span>
+            </div>
+          </div>
+
+          <div class="skn-kpi-card">
+            <div class="skn-kpi-icon" style="background:linear-gradient(135deg,#0284c7,#38bdf8);"><i class="fas fa-running"></i></div>
+            <div class="skn-kpi-info">
+              <h4 id="kpi-total-reps">0</h4>
+              <p>Atlet Wakil Sekolah</p>
+              <span>Pelbagai Peringkat</span>
+            </div>
+          </div>
+
+          <div class="skn-kpi-card">
+            <div class="skn-kpi-icon" style="background:linear-gradient(135deg,#059669,#34d399);"><i class="fas fa-medal"></i></div>
+            <div class="skn-kpi-info">
+              <h4 id="kpi-total-medals">0</h4>
+              <p>Pingat Direkodkan</p>
+              <span>Kejohanan Sekolah</span>
+            </div>
+          </div>
+
+          <div class="skn-kpi-card">
+            <div class="skn-kpi-icon" style="background:linear-gradient(135deg,#d97706,#fbbf24);"><i class="fas fa-crown"></i></div>
+            <div class="skn-kpi-info">
+              <h4 id="kpi-lead-house">-</h4>
+              <p>Pendahulu Semasa</p>
+              <span id="kpi-lead-pts">0 Mata Keseluruhan</span>
+            </div>
+          </div>
+
+          <div class="skn-kpi-card">
+            <div class="skn-kpi-icon" style="background:linear-gradient(135deg,#e11d48,#fb7185);"><i class="fas fa-camera"></i></div>
+            <div class="skn-kpi-info">
+              <h4 id="kpi-total-photos">0</h4>
+              <p>Sorotan Gambar</p>
+              <span>Galeri Aktiviti Sukan</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARTA KEDUDUKAN PUNGUTAN PINGAT & MARKAH RUMAH SUKAN -->
+        <section class="skn-card">
+          <div class="skn-card-head">
+            <div class="skn-card-title">
+              <i class="fas fa-trophy" style="color:#d97706;"></i> Carta Kedudukan Pungutan Pingat &amp; Markah Rumah Sukan
+            </div>
+            <span id="skn-scoring-formula-label" style="font-size:0.72rem;color:#64748b;font-weight:600;">
+              Formula Seragam: Emas (10) &bull; Perak (7) &bull; Gangsa (5) &bull; Ke-4 (3) &bull; Sukantara (1)
+            </span>
+          </div>
+          <div id="skn-house-standings-cards" class="medal-standings-grid"></div>
+        </section>
+
+        <!-- 3 KAD ANALISIS & GRAF SEBARIS -->
+        <section class="skn-charts-row">
+          <div class="skn-card">
+            <div class="skn-card-head">
+              <div class="skn-card-title"><i class="fas fa-chart-bar" style="color:#d97706;"></i> Kutipan Mata &amp; Pingat Rumah Sukan</div>
+            </div>
+            <div class="skn-chart-holder">
+              <canvas id="skn-chart-house-points"></canvas>
+            </div>
+          </div>
+
+          <div class="skn-card">
+            <div class="skn-card-head">
+              <div class="skn-card-title"><i class="fas fa-chart-pie" style="color:#0284c7;"></i> Agihan Murid Mengikut Rumah</div>
+            </div>
+            <div class="skn-chart-holder">
+              <canvas id="skn-chart-house-members"></canvas>
+            </div>
+          </div>
+
+          <div class="skn-card">
+            <div class="skn-card-head">
+              <div class="skn-card-title"><i class="fas fa-award" style="color:#7c3aed;"></i> Wakil Sekolah Mengikut Peringkat</div>
+            </div>
+            <div class="skn-chart-holder">
+              <canvas id="skn-chart-reps-level"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAHAGIAN BAWAH: GALERI SUKAN TERKINI + PANEL MAKLUMAT PROGRAM -->
+        <section class="skn-bottom-split">
+          <div class="skn-card">
+            <div class="skn-card-head">
+              <div class="skn-card-title"><i class="fas fa-images" style="color:#e11d48;"></i> Galeri &amp; Sorotan Sukan Terkini</div>
+              <button type="button" onclick="jumpToSukanTab('gallery')" style="background:none;border:none;color:#2563eb;font-family:'Poppins',sans-serif;font-size:0.76rem;font-weight:700;cursor:pointer;">
+                Tambah Gambar / Lihat Semua &rarr;
+              </button>
+            </div>
+            <div id="skn-overview-gallery-grid" class="skn-gallery-grid"></div>
+          </div>
+
+          <div class="skn-detail-panel">
+            <div class="skn-card-head">
+              <div class="skn-card-title"><i class="fas fa-info-circle" style="color:#d97706;"></i> Maklumat Sorotan Sukan</div>
+            </div>
+            <div id="skn-selected-detail-box"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: PENGURUSAN SENARAI MURID RUMAH SUKAN (MERAH/BIRU/KUNING/HIJAU) -->
+      <!-- ================================================================= -->
+      <div id="skn-tab-houses" class="skn-subpage">
+        <div class="skn-card">
+          <div class="skn-card-head">
+            <div class="skn-card-title"><i class="fas fa-shield-alt" style="color:#dc2626;"></i> Pengurusan Senarai Murid Mengikut Rumah Sukan</div>
+          </div>
+
+          <div class="house-tabs-bar">
+            <button type="button" class="btn-house-tab tab-Merah active" onclick="selectActiveHouse('Merah', this)"><i class="fas fa-fire"></i> Rumah Merah</button>
+            <button type="button" class="btn-house-tab tab-Biru" onclick="selectActiveHouse('Biru', this)"><i class="fas fa-water"></i> Rumah Biru</button>
+            <button type="button" class="btn-house-tab tab-Kuning" onclick="selectActiveHouse('Kuning', this)"><i class="fas fa-bolt"></i> Rumah Kuning</button>
+            <button type="button" class="btn-house-tab tab-Hijau" onclick="selectActiveHouse('Hijau', this)"><i class="fas fa-leaf"></i> Rumah Hijau</button>
+          </div>
+
+          <form onsubmit="submitSukanHouseMember(event)" style="background:#f8fafc;padding:14px;border-radius:14px;border:1px solid #e2e8f0;margin-bottom:16px;">
+            <div style="font-size:0.8rem;font-weight:700;color:#0f172a;margin-bottom:10px;">
+              <i class="fas fa-user-plus" style="color:#d97706;"></i> Daftar Murid ke <span id="form-house-label">Rumah Merah</span>
+            </div>
+            <div class="skn-form-grid">
+              <div>
+                <label class="skn-label">Nama Penuh Murid *</label>
+                <input type="text" id="hs-nama" class="skn-input" placeholder="Nama penuh murid" required>
+              </div>
+              <div>
+                <label class="skn-label">Tahun / Kelas *</label>
+                <input type="text" id="hs-kelas" class="skn-input" placeholder="Contoh: 6 Arif" required>
+              </div>
+              <div>
+                <label class="skn-label">Jantina</label>
+                <select id="hs-jantina" class="skn-input">
+                  <option value="Lelaki">Lelaki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+              <div>
+                <label class="skn-label">Peranan / Jawatan</label>
+                <select id="hs-jawatan" class="skn-input">
+                  <option value="Ahli Rumah">Ahli Rumah</option>
+                  <option value="Ketua Rumah">Ketua Rumah</option>
+                  <option value="Penolong Ketua Rumah">Penolong Ketua Rumah</option>
+                  <option value="Atlet Olahraga">Atlet Olahraga</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" id="btn-save-hs" class="btn-skn-primary" style="margin-top:12px;">
+              <i class="fas fa-plus-circle"></i> Simpan Ahli Rumah Sukan
+            </button>
+          </form>
+
+          <div class="skn-table-wrap">
+            <table class="skn-table">
+              <thead>
+                <tr>
+                  <th style="width:45px;">Bil</th>
+                  <th>Nama Murid</th>
+                  <th>Tahun / Kelas</th>
+                  <th>Jantina</th>
+                  <th>Rumah Sukan</th>
+                  <th>Jawatan</th>
+                  <th style="width:90px;">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="skn-house-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: SENARAI WAKIL SEKOLAH (PELBAGAI SUKAN & PERINGKAT)         -->
+      <!-- ================================================================= -->
+      <div id="skn-tab-reps" class="skn-subpage">
+        <div class="skn-card">
+          <div class="skn-card-head">
+            <div class="skn-card-title"><i class="fas fa-running" style="color:#2563eb;"></i> Pendaftaran &amp; Rekod Atlet Wakil Sekolah</div>
+          </div>
+
+          <form onsubmit="submitSukanRepForm(event)" style="background:#f8fafc;padding:14px;border-radius:14px;border:1px solid #e2e8f0;margin-bottom:16px;">
+            <div class="skn-form-grid">
+              <div>
+                <label class="skn-label">Nama Murid / Atlet *</label>
+                <input type="text" id="rep-nama" class="skn-input" placeholder="Nama penuh atlet" required>
+              </div>
+              <div>
+                <label class="skn-label">Tahun / Kelas *</label>
+                <input type="text" id="rep-kelas" class="skn-input" placeholder="Contoh: 5 Bestari" required>
+              </div>
+              <div>
+                <label class="skn-label">Rumah Sukan</label>
+                <select id="rep-rumah" class="skn-input">
+                  <option value="Merah">Merah</option>
+                  <option value="Biru">Biru</option>
+                  <option value="Kuning">Kuning</option>
+                  <option value="Hijau">Hijau</option>
+                </select>
+              </div>
+              <div>
+                <label class="skn-label">Jenis Sukan / Permainan *</label>
+                <input type="text" id="rep-sukan" class="skn-input" placeholder="Contoh: Olahraga / Bola Sepak / Bola Jaring" required>
+              </div>
+              <div>
+                <label class="skn-label">Acara / Kategori</label>
+                <input type="text" id="rep-acara" class="skn-input" placeholder="Contoh: 100m L12 / Berpasukan">
+              </div>
+              <div>
+                <label class="skn-label">Peringkat Kejohanan *</label>
+                <select id="rep-peringkat" class="skn-input" required>
+                  <option value="Zon / Daerah">Zon / Daerah (MSSD)</option>
+                  <option value="Bahagian">Bahagian</option>
+                  <option value="Negeri">Negeri (MSS Sabah)</option>
+                  <option value="Kebangsaan">Kebangsaan (MSSM)</option>
+                  <option value="Antarabangsa">Antarabangsa</option>
+                  <option value="Persahabatan / Jemputan">Persahabatan / Jemputan</option>
+                </select>
+              </div>
+              <div>
+                <label class="skn-label">Pencapaian Terbaik</label>
+                <select id="rep-pencapaian" class="skn-input">
+                  <option value="Johan (Emas)">Johan (Emas)</option>
+                  <option value="Naib Johan (Perak)">Naib Johan (Perak)</option>
+                  <option value="Ketiga (Gangsa)">Ketiga (Gangsa)</option>
+                  <option value="Keempat / Suku Akhir">Keempat / Suku Akhir</option>
+                  <option value="Penyertaan">Penyertaan</option>
+                </select>
+              </div>
+              <div>
+                <label class="skn-label">Tarikh Kejohanan</label>
+                <input type="date" id="rep-tarikh" class="skn-input">
+              </div>
+              <div>
+                <label class="skn-label">Guru Pengiring / Jurulatih</label>
+                <input type="text" id="rep-jurulatih" class="skn-input" placeholder="Masukkan nama guru pengiring / jurulatih">
+              </div>
+            </div>
+            <button type="submit" id="btn-save-rep" class="btn-skn-primary" style="margin-top:12px;">
+              <i class="fas fa-award"></i> Rekod Wakil Sekolah
+            </button>
+          </form>
+
+          <div class="skn-table-wrap">
+            <table class="skn-table">
+              <thead>
+                <tr>
+                  <th>Bil</th>
+                  <th>Nama Atlet</th>
+                  <th>Kelas &amp; Rumah</th>
+                  <th>Sukan &amp; Acara</th>
+                  <th>Peringkat</th>
+                  <th>Pencapaian</th>
+                  <th>Tarikh &amp; Jurulatih</th>
+                  <th>Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="skn-reps-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 4: SISTEM PERMARKAHAN PINGAT SERAGAM & JADUAL PUNGUTAN PINGAT -->
+      <!-- ================================================================= -->
+      <div id="skn-tab-medals" class="skn-subpage">
+        <div class="skn-card">
+          <div class="skn-card-head">
+            <div class="skn-card-title"><i class="fas fa-medal" style="color:#d97706;"></i> Sistem Permarkahan Pingat Seragam Kejohanan Sukan Sekolah</div>
+          </div>
+
+          <form onsubmit="submitSukanMedalForm(event)" style="background:#fffbeb;padding:14px;border-radius:14px;border:1px solid #fde68a;margin-bottom:16px;">
+            <div class="skn-form-grid">
+              <div>
+                <label class="skn-label">Tarikh Acara *</label>
+                <input type="date" id="mdl-tarikh" class="skn-input" required>
+              </div>
+              <div>
+                <label class="skn-label">Nama Acara Sukan *</label>
+                <input type="text" id="mdl-acara" class="skn-input" placeholder="Contoh: Lari 100m / Lompat Jauh / Tarik Tali" required>
+              </div>
+              <div>
+                <label class="skn-label">Kategori Kelas / Umur</label>
+                <input type="text" id="mdl-kategori" class="skn-input" placeholder="Contoh: Lelaki Tahun 6 (L12)">
+              </div>
+              <div>
+                <label class="skn-label">Rumah Sukan Pemenang *</label>
+                <select id="mdl-rumah" class="skn-input" required>
+                  <option value="Merah">Rumah Merah</option>
+                  <option value="Biru">Rumah Biru</option>
+                  <option value="Kuning">Rumah Kuning</option>
+                  <option value="Hijau">Rumah Hijau</option>
+                </select>
+              </div>
+              <div>
+                <label class="skn-label">Kedudukan / Pingat *</label>
+                <select id="mdl-pingat" class="skn-input" onchange="autoCalcUniformMedalPoints()" required>
+                  <option value="Emas">Pingat Emas (Johan)</option>
+                  <option value="Perak">Pingat Perak (Naib Johan)</option>
+                  <option value="Gangsa">Pingat Gangsa (Ketiga)</option>
+                  <option value="Keempat">Tempat Keempat</option>
+                  <option value="Sukantara">Mata Sukantara / Penyertaan</option>
+                </select>
+              </div>
+              <div>
+                <label class="skn-label">Mata Seragam Automatik</label>
+                <input type="number" id="mdl-mata" class="skn-input" readonly style="background:#fef3c7;font-weight:800;color:#92400e;">
+              </div>
+              <div>
+                <label class="skn-label">Nama Atlet / Pasukan</label>
+                <input type="text" id="mdl-pemenang" class="skn-input" placeholder="Nama murid / Kumpulan">
+              </div>
+              <div>
+                <label class="skn-label">Catatan Masa / Jarak</label>
+                <input type="text" id="mdl-catatan" class="skn-input" placeholder="Contoh: 13.4s / Rekod Baharu">
+              </div>
+            </div>
+            <button type="submit" id="btn-save-mdl" class="btn-skn-primary" style="margin-top:12px;">
+              <i class="fas fa-plus-circle"></i> Tambah Pingat &amp; Kira Markah Rumah
+            </button>
+          </form>
+
+          <!-- Jadual Ringkasan Pungutan Pingat Mengikut Rumah -->
+          <div style="font-size:0.84rem;font-weight:700;margin-bottom:8px;color:#0f172a;">
+            <i class="fas fa-list-ol" style="color:#d97706;"></i> Jadual Rasmi Kedudukan Pungutan Pingat Rumah Sukan
+          </div>
+          <div class="skn-table-wrap" style="margin-bottom:18px;">
+            <table class="skn-table">
+              <thead>
+                <tr>
+                  <th>Kedudukan</th>
+                  <th>Rumah Sukan</th>
+                  <th>Emas 🥇</th>
+                  <th>Perak 🥈</th>
+                  <th>Gangsa 🥉</th>
+                  <th>Ke-4</th>
+                  <th>Sukantara</th>
+                  <th>Jumlah Pingat</th>
+                  <th>Jumlah Mata Keseluruhan</th>
+                </tr>
+              </thead>
+              <tbody id="skn-medal-tally-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Log Keputusan Acara Terperinci -->
+          <div style="font-size:0.84rem;font-weight:700;margin-bottom:8px;color:#0f172a;">
+            <i class="fas fa-history" style="color:#0284c7;"></i> Log Keputusan Acara &amp; Agihan Mata
+          </div>
+          <div class="skn-table-wrap">
+            <table class="skn-table">
+              <thead>
+                <tr>
+                  <th>Bil</th>
+                  <th>Tarikh</th>
+                  <th>Acara &amp; Kategori</th>
+                  <th>Rumah Sukan</th>
+                  <th>Pemenang</th>
+                  <th>Pingat</th>
+                  <th>Mata</th>
+                  <th>Catatan</th>
+                  <th>Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="skn-medal-log-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 5: GALERI GAMBAR SUKAN                                        -->
+      <!-- ================================================================= -->
+      <div id="skn-tab-gallery" class="skn-subpage">
+        <div class="skn-card">
+          <div class="skn-card-head">
+            <div class="skn-card-title"><i class="fas fa-camera-retro" style="color:#059669;"></i> Muat Naik &amp; Pengurusan Galeri Gambar Sukan</div>
+          </div>
+
+          <form id="form-skn-gallery" onsubmit="submitSukanGalleryForm(event)" style="background:#f8fafc;padding:14px;border-radius:14px;border:1px solid #e2e8f0;margin-bottom:18px;">
+            <div class="skn-form-grid">
+              <div>
+                <label class="skn-label">Tajuk Aktiviti / Kejohanan *</label>
+                <input type="text" id="gal-tajuk" class="skn-input" placeholder="Contoh: Kejohanan Olahraga Tahunan Kali Ke-18" required>
+              </div>
+              <div>
+                <label class="skn-label">Tarikh Program *</label>
+                <input type="date" id="gal-tarikh" class="skn-input" required>
+              </div>
+              <div>
+                <label class="skn-label">Lokasi</label>
+                <input type="text" id="gal-lokasi" class="skn-input" placeholder="Padang SK Serudong Baru">
+              </div>
+              <div>
+                <label class="skn-label">Unit / Penyelaras</label>
+                <input type="text" id="gal-penyelaras" class="skn-input" placeholder="Contoh: Penyelaras Sukan">
+              </div>
+              <div>
+                <label class="skn-label">Kategori Sukan</label>
+                <select id="gal-kategori" class="skn-input">
+                  <option value="Kejohanan Olahraga">Kejohanan Olahraga</option>
+                  <option value="Merentas Desa">Merentas Desa</option>
+                  <option value="Sukantara">Sukantara</option>
+                  <option value="Hari Sukan Negara">Hari Sukan Negara</option>
+                  <option value="Wakil Sekolah (MSSD/MSS)">Wakil Sekolah (MSSD/MSS)</option>
+                  <option value="Latihan Rumah Sukan">Latihan Rumah Sukan</option>
+                </select>
+              </div>
+              <div>
+                <label class="skn-label">Bilangan Murid / Guru Terlibat</label>
+                <input type="text" id="gal-peserta" class="skn-input" placeholder="Contoh: 280 murid, 24 guru">
+              </div>
+              <div style="grid-column:1 / -1;">
+                <label class="skn-label">Catatan / Sorotan Ringkas</label>
+                <input type="text" id="gal-catatan" class="skn-input" placeholder="Catatan ringkas perjalanan program sukan...">
+              </div>
+              <div style="grid-column:1 / -1;">
+                <label class="skn-label">Pilih Fail Gambar Sukan (JPEG / PNG sahaja) *</label>
+                <input type="file" id="gal-file" class="skn-input" accept="image/jpeg,image/png,image/webp" required>
+              </div>
+            </div>
+            <button type="submit" id="btn-save-gal" class="btn-skn-primary" style="margin-top:12px;">
+              <i class="fas fa-cloud-upload-alt"></i> Muat Naik ke Galeri i-SUKAN
+            </button>
+          </form>
+
+          <div id="skn-full-gallery-grid" class="skn-gallery-grid"></div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 6: PANEL KHAS ADMIN (DILINDUNGI KATA LALUAN "sksb123")        -->
+      <!-- ================================================================= -->
+      <div id="skn-tab-admin" class="skn-subpage">
+        <div class="skn-card" style="border:2px solid #fde68a;">
+          <div class="skn-card-head">
+            <div class="skn-card-title"><i class="fas fa-user-shield" style="color:#b45309;"></i> Panel Kawalan Khas Admin i-SUKAN</div>
+            <span style="background:#dcfce7;color:#15803d;padding:4px 10px;border-radius:20px;font-size:0.72rem;font-weight:700;">Akses Admin Disahkan</span>
+          </div>
+
+          <p style="font-size:0.8rem;color:#475569;margin-bottom:14px;">
+            Tetapkan nilai mata seragam bagi setiap kedudukan pingat. Perubahan di sini akan menyeragamkan semua kemasukan mata baharu kejohanan sukan sekolah.
+          </p>
+
+          <form onsubmit="submitAdminPointConfig(event)" style="background:#fffbeb;padding:16px;border-radius:14px;border:1px solid #fde68a;margin-bottom:18px;">
+            <div class="skn-form-grid">
+              <div>
+                <label class="skn-label">Mata Pingat Emas 🥇</label>
+                <input type="number" id="cfg-emas" class="skn-input" min="1" required>
+              </div>
+              <div>
+                <label class="skn-label">Mata Pingat Perak 🥈</label>
+                <input type="number" id="cfg-perak" class="skn-input" min="1" required>
+              </div>
+              <div>
+                <label class="skn-label">Mata Pingat Gangsa 🥉</label>
+                <input type="number" id="cfg-gangsa" class="skn-input" min="1" required>
+              </div>
+              <div>
+                <label class="skn-label">Mata Tempat Keempat</label>
+                <input type="number" id="cfg-keempat" class="skn-input" min="0" required>
+              </div>
+              <div>
+                <label class="skn-label">Mata Sukantara / Penyertaan</label>
+                <input type="number" id="cfg-sukantara" class="skn-input" min="0" required>
+              </div>
+            </div>
+            <button type="submit" class="btn-skn-primary" style="margin-top:14px;">
+              <i class="fas fa-save"></i> Simpan Tetapan Permarkahan Seragam
+            </button>
+          </form>
+
+          <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <strong style="color:#b91c1c;font-size:0.86rem;"><i class="fas fa-exclamation-triangle"></i> Reset Keseluruhan Pungutan Pingat Kejohanan</strong>
+              <p style="font-size:0.75rem;color:#7f1d1d;">Gunakan fungsi ini hanya apabila mahu memulakan kejohanan sukan tahunan baharu.</p>
+            </div>
+            <button type="button" class="btn-skn-danger" style="padding:9px 14px;font-size:0.78rem;" onclick="resetAllMedalsAdmin()">
+              <i class="fas fa-trash-restore"></i> Kosongkan Semua Pingat
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+  var sknLoaded = false;
+  var sknAdminUnlocked = false;
+  var sknAdminPasswordCache = '';
+  var sknActiveHouse = 'Merah';
+  var sknSelectedGalleryId = null;
+
+  var sknPointConfig = { EMAS: 10, PERAK: 7, GANGSA: 5, KEEMPAT: 3, SUKANTARA: 1 };
+  var sknHouseMembers = [];
+  var sknSchoolReps = [];
+  var sknMedals = [];
+  var sknGallery = [];
+  var sknCharts = {};
+
+  var HOUSE_LIST = ['Merah', 'Biru', 'Kuning', 'Hijau'];
+  var HOUSE_COLORS = {
+    Merah: '#ef4444',
+    Biru: '#3b82f6',
+    Kuning: '#f59e0b',
+    Hijau: '#10b981'
+  };
+
+  // Sorotan Lalai tanpa nama individu
+  var DEFAULT_SUKAN_SHOWCASE = [
+    {
+      id: 'DEF-1',
+      tajuk: 'Kejohanan Olahraga Tahunan (KOT) SKSB',
+      tarikh: '2027-07-28',
+      lokasi: 'Padang SK Serudong Baru',
+      penyelaras: 'Penyelaras Sukan & Unit Sukan',
+      kategori: 'Kejohanan Olahraga',
+      peserta: 'Semua Murid & Guru Rumah Sukan',
+      catatan: 'Acara padang dan balapan antara Rumah Merah, Biru, Kuning dan Hijau menggunakan sistem permarkahan pingat seragam.',
+      imageUrl: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      id: 'DEF-2',
+      tajuk: 'Kejohanan Merentas Desa Peringkat Sekolah',
+      tarikh: '2027-01-29',
+      lokasi: 'Laluan Sekitar Serudong Baru',
+      penyelaras: 'Unit Sukan SK Serudong Baru',
+      kategori: 'Merentas Desa',
+      peserta: 'Murid Tahun 3 hingga Tahun 6',
+      catatan: 'Kejohanan pembuka tirai sukan sekolah bagi mengumpul mata awal Rumah Sukan serta pemilihan atlet jarak jauh.',
+      imageUrl: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      id: 'DEF-3',
+      tajuk: 'Ujian Sukantara & Pemilihan Atlet Rumah',
+      tarikh: '2027-07-16',
+      lokasi: 'Padang SK Serudong Baru',
+      penyelaras: 'Jawatankuasa Sukan Sekolah',
+      kategori: 'Sukantara',
+      peserta: 'Semua Ahli Rumah Sukan',
+      catatan: 'Setiap murid yang melepasi had kelayakan menyumbang mata penyertaan Sukantara kepada Rumah Sukan masing-masing.',
+      imageUrl: 'https://images.unsplash.com/photo-1526676037777-05a232554f77?auto=format&fit=crop&w=800&q=80'
+    }
+  ];
+
+  function initSukanDashboard() {
+    var todayStr = new Date().toISOString().slice(0, 10);
+    if (!document.getElementById('mdl-tarikh').value) document.getElementById('mdl-tarikh').value = todayStr;
+    if (!document.getElementById('gal-tarikh').value) document.getElementById('gal-tarikh').value = todayStr;
+    if (!document.getElementById('rep-tarikh').value) document.getElementById('rep-tarikh').value = todayStr;
+
+    autoCalcUniformMedalPoints();
+    renderAllSukanUI();
+
+    if (!sknLoaded) {
+      fetchSukanServerData();
+    }
+  }
+
+  function fetchSukanServerData() {
+    var pill = document.getElementById('skn-sync-pill');
+    pill.innerHTML = '<i class="fas fa-sync fa-spin"></i> Menyegerak Data...';
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (res && res.status === 'success') {
+          sknPointConfig = res.pointConfig || sknPointConfig;
+          sknHouseMembers = res.houseMembers || [];
+          sknSchoolReps = res.schoolReps || [];
+          sknMedals = res.medals || [];
+          sknGallery = res.gallery || [];
+          sknLoaded = true;
+
+          pill.style.background = '#dcfce7';
+          pill.style.color = '#15803d';
+          pill.innerHTML = '<i class="fas fa-check-circle"></i> i-SUKAN Aktif';
+
+          populateAdminConfigInputs();
+          autoCalcUniformMedalPoints();
+          renderAllSukanUI();
+        } else {
+          pill.innerHTML = '<i class="fas fa-exclamation-circle"></i> Ralat Data';
+        }
+      })
+      .withFailureHandler(function() {
+        pill.innerHTML = '<i class="fas fa-exclamation-circle"></i> Gagal Sambung';
+      })
+      .getSukanDashboardData();
+  }
+
+  function toggleSukanMobileSidebar(open) {
+    var sb = document.getElementById('skn-sidebar');
+    var bd = document.getElementById('skn-sidebar-backdrop');
+    if (open) {
+      sb.classList.add('open');
+      bd.classList.add('open');
+    } else {
+      sb.classList.remove('open');
+      bd.classList.remove('open');
+    }
+  }
+
+  function switchSukanTab(tabName, btnEl) {
+    toggleSukanMobileSidebar(false);
+    var pages = document.querySelectorAll('#sukan-view .skn-subpage');
+    for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
+
+    var target = document.getElementById('skn-tab-' + tabName);
+    if (target) target.classList.add('active');
+
+    var btns = document.querySelectorAll('#skn-sidebar .skn-nav-btn');
+    for (var b = 0; b < btns.length; b++) btns[b].classList.remove('active');
+    if (btnEl) btnEl.classList.add('active');
+
+    if (tabName === 'overview') {
+      renderSukanCharts();
+    }
+  }
+
+  function jumpToSukanTab(tabName) {
+    var btn = document.querySelector('#skn-sidebar .skn-nav-btn[data-tab="' + tabName + '"]');
+    switchSukanTab(tabName, btn);
+    window.scrollTo(0, 0);
+  }
+
+  // --- AKSES ADMIN ("sksb123") ---
+  function promptSukanAdminUnlock() {
+    if (sknAdminUnlocked) {
+      jumpToSukanTab('admin');
+      return;
+    }
+    var pwd = prompt('PENGESAHAN ADMIN i-SUKAN\n\nSila masukkan kata laluan Admin:');
+    if (pwd === null) return;
+    if (pwd === 'sksb123') {
+      sknAdminUnlocked = true;
+      sknAdminPasswordCache = pwd;
+      var badge = document.getElementById('btn-skn-admin-status');
+      badge.classList.add('unlocked');
+      badge.innerHTML = '<i class="fas fa-unlock-alt"></i> Admin Aktif';
+      populateAdminConfigInputs();
+      renderAllSukanUI();
+      alert('Mod Admin berjaya diaktifkan! Anda kini boleh mengubah tetapan markah pingat dan memadam rekod.');
+    } else {
+      alert('Kata laluan salah! Akses Admin ditolak.');
+    }
+  }
+
+  function openSukanAdminTab(btnEl) {
+    if (!sknAdminUnlocked) {
+      promptSukanAdminUnlock();
+      if (!sknAdminUnlocked) return;
+    }
+    populateAdminConfigInputs();
+    switchSukanTab('admin', btnEl);
+  }
+
+  function populateAdminConfigInputs() {
+    document.getElementById('cfg-emas').value = sknPointConfig.EMAS;
+    document.getElementById('cfg-perak').value = sknPointConfig.PERAK;
+    document.getElementById('cfg-gangsa').value = sknPointConfig.GANGSA;
+    document.getElementById('cfg-keempat').value = sknPointConfig.KEEMPAT;
+    document.getElementById('cfg-sukantara').value = sknPointConfig.SUKANTARA;
+  }
+
+  function submitAdminPointConfig(e) {
+    e.preventDefault();
+    var newCfg = {
+      EMAS: Number(document.getElementById('cfg-emas').value || 10),
+      PERAK: Number(document.getElementById('cfg-perak').value || 7),
+      GANGSA: Number(document.getElementById('cfg-gangsa').value || 5),
+      KEEMPAT: Number(document.getElementById('cfg-keempat').value || 3),
+      SUKANTARA: Number(document.getElementById('cfg-sukantara').value || 1)
+    };
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (res && res.status === 'success') {
+          sknPointConfig = newCfg;
+          autoCalcUniformMedalPoints();
+          renderAllSukanUI();
+          alert('Tetapan sistem permarkahan pingat seragam telah berjaya dikemaskini!');
+        } else {
+          alert(res ? res.message : 'Gagal menyimpan tetapan.');
+        }
+      })
+      .saveSukanPointConfigAdmin(newCfg, sknAdminPasswordCache);
+  }
+
+  // --- PENGIRAAN KEDUDUKAN PINGAT & MATA SERAGAM ---
+  function computeHouseStandings() {
+    var map = {};
+    for (var i = 0; i < HOUSE_LIST.length; i++) {
+      var h = HOUSE_LIST[i];
+      map[h] = { rumah: h, emas: 0, perak: 0, gangsa: 0, keempat: 0, sukantara: 0, totalMedals: 0, mata: 0 };
+    }
+
+    for (var m = 0; m < sknMedals.length; m++) {
+      var rec = sknMedals[m];
+      var st = map[rec.rumah];
+      if (!st) continue;
+      if (rec.pingat === 'Emas') { st.emas++; st.totalMedals++; }
+      else if (rec.pingat === 'Perak') { st.perak++; st.totalMedals++; }
+      else if (rec.pingat === 'Gangsa') { st.gangsa++; st.totalMedals++; }
+      else if (rec.pingat === 'Keempat') { st.keempat++; }
+      else { st.sukantara++; }
+      st.mata += Number(rec.mata || 0);
+    }
+
+    var arr = HOUSE_LIST.map(function(h) { return map[h]; });
+    arr.sort(function(a, b) {
+      if (b.mata !== a.mata) return b.mata - a.mata;
+      if (b.emas !== a.emas) return b.emas - a.emas;
+      if (b.perak !== a.perak) return b.perak - a.perak;
+      return b.gangsa - a.gangsa;
+    });
+    return arr;
+  }
+
+  function renderAllSukanUI() {
+    var standings = computeHouseStandings();
+
+    document.getElementById('skn-scoring-formula-label').innerHTML =
+      'Formula Seragam: Emas (' + sknPointConfig.EMAS + ') &bull; Perak (' + sknPointConfig.PERAK + ') &bull; Gangsa (' + sknPointConfig.GANGSA + ') &bull; Ke-4 (' + sknPointConfig.KEEMPAT + ') &bull; Sukantara (' + sknPointConfig.SUKANTARA + ')';
+
+    document.getElementById('kpi-total-house').textContent = sknHouseMembers.length;
+    document.getElementById('kpi-total-reps').textContent = sknSchoolReps.length;
+    var totalMdl = standings.reduce(function(acc, s) { return acc + s.totalMedals; }, 0);
+    document.getElementById('kpi-total-medals').textContent = totalMdl;
+    document.getElementById('kpi-lead-house').textContent = standings[0].mata > 0 ? standings[0].rumah : '-';
+    document.getElementById('kpi-lead-pts').textContent = standings[0].mata + ' Mata Keseluruhan';
+    document.getElementById('kpi-total-photos').textContent = sknGallery.length;
+
+    var cardsHtml = '';
+    for (var i = 0; i < standings.length; i++) {
+      var s = standings[i];
+      cardsHtml += '<div class="house-score-card house-' + s.rumah + '" onclick="openSpecificHouseFromCard(\'' + s.rumah + '\')">' +
+        '<span class="house-rank-badge">#' + (i + 1) + ' Kedudukan</span>' +
+        '<h4>Rumah ' + s.rumah + '</h4>' +
+        '<div class="house-total-pts">' + s.mata + ' <span style="font-size:0.8rem;font-weight:600;">Mata</span></div>' +
+        '<div class="house-medals-mini">' +
+          '<span>🥇 ' + s.emas + '</span>' +
+          '<span>🥈 ' + s.perak + '</span>' +
+          '<span>🥉 ' + s.gangsa + '</span>' +
+        '</div>' +
+      '</div>';
+    }
+    document.getElementById('skn-house-standings-cards').innerHTML = cardsHtml;
+
+    renderHouseMembersTable();
+    renderSchoolRepsTable();
+    renderMedalTables(standings);
+    renderGalleryViews();
+    renderSukanCharts();
+  }
+
+  function openSpecificHouseFromCard(rumah) {
+    sknActiveHouse = rumah;
+    document.getElementById('form-house-label').textContent = 'Rumah ' + rumah;
+    var tabs = document.querySelectorAll('.btn-house-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].classList.toggle('active', tabs[i].textContent.indexOf(rumah) !== -1);
+    }
+    renderHouseMembersTable();
+    jumpToSukanTab('houses');
+  }
+
+  // --- RUMAH SUKAN ---
+  function selectActiveHouse(rumah, btn) {
+    sknActiveHouse = rumah;
+    document.getElementById('form-house-label').textContent = 'Rumah ' + rumah;
+    var tabs = document.querySelectorAll('.btn-house-tab');
+    for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+    if (btn) btn.classList.add('active');
+    renderHouseMembersTable();
+  }
+
+  function renderHouseMembersTable() {
+    var tbody = document.getElementById('skn-house-tbody');
+    var q = (document.getElementById('skn-global-search').value || '').toLowerCase().trim();
+
+    var filtered = sknHouseMembers.filter(function(m) {
+      if (m.rumah !== sknActiveHouse) return false;
+      if (q && (m.nama + ' ' + m.kelas + ' ' + m.jawatan).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:22px;color:#64748b;">Tiada rekod murid bagi Rumah ' + sknActiveHouse + '.</td></tr>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < filtered.length; i++) {
+      var m = filtered[i];
+      html += '<tr>' +
+        '<td><strong>' + (i + 1) + '</strong></td>' +
+        '<td><strong>' + escSkn(m.nama) + '</strong></td>' +
+        '<td>' + escSkn(m.kelas) + '</td>' +
+        '<td>' + escSkn(m.jantina) + '</td>' +
+        '<td><span style="font-weight:700;color:' + HOUSE_COLORS[m.rumah] + ';">Rumah ' + escSkn(m.rumah) + '</span></td>' +
+        '<td>' + escSkn(m.jawatan) + '</td>' +
+        '<td><button type="button" class="btn-skn-danger" onclick="deleteSukanItemWithAdmin(\'HOUSE\', \'' + m.id + '\')"><i class="fas fa-trash"></i> Padam</button></td>' +
+      '</tr>';
+    }
+    tbody.innerHTML = html;
+  }
+
+  function submitSukanHouseMember(e) {
+    e.preventDefault();
+    var btn = document.getElementById('btn-save-hs');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-plus-circle"></i> Simpan Ahli Rumah Sukan';
+        if (res && res.status === 'success' && res.member) {
+          sknHouseMembers.push(res.member);
+          document.getElementById('hs-nama').value = '';
+          document.getElementById('hs-kelas').value = '';
+          renderAllSukanUI();
+        } else {
+          alert(res ? res.message : 'Gagal menyimpan murid.');
+        }
+      })
+      .addSukanHouseMember({
+        rumah: sknActiveHouse,
+        nama: document.getElementById('hs-nama').value,
+        kelas: document.getElementById('hs-kelas').value,
+        jantina: document.getElementById('hs-jantina').value,
+        jawatan: document.getElementById('hs-jawatan').value
+      });
+  }
+
+  // --- WAKIL SEKOLAH ---
+  function renderSchoolRepsTable() {
+    var tbody = document.getElementById('skn-reps-tbody');
+    var q = (document.getElementById('skn-global-search').value || '').toLowerCase().trim();
+
+    var filtered = sknSchoolReps.filter(function(r) {
+      if (!q) return true;
+      return (r.nama + ' ' + r.sukan + ' ' + r.acara + ' ' + r.peringkat + ' ' + r.pencapaian).toLowerCase().indexOf(q) !== -1;
+    });
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:22px;color:#64748b;">Belum ada rekod atlet wakil sekolah dimasukkan.</td></tr>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < filtered.length; i++) {
+      var r = filtered[i];
+      html += '<tr>' +
+        '<td><strong>' + (i + 1) + '</strong></td>' +
+        '<td><strong>' + escSkn(r.nama) + '</strong></td>' +
+        '<td>' + escSkn(r.kelas) + '<br><small style="color:' + (HOUSE_COLORS[r.rumah] || '#334155') + ';font-weight:700;">Rumah ' + escSkn(r.rumah) + '</small></td>' +
+        '<td><strong>' + escSkn(r.sukan) + '</strong><br><small style="color:#64748b;">' + escSkn(r.acara || '-') + '</small></td>' +
+        '<td><span style="background:#dbeafe;color:#1d4ed8;padding:3px 9px;border-radius:20px;font-size:0.72rem;font-weight:700;">' + escSkn(r.peringkat) + '</span></td>' +
+        '<td><strong>' + escSkn(r.pencapaian) + '</strong></td>' +
+        '<td>' + escSkn(r.tarikh || '-') + '<br><small style="color:#64748b;">' + escSkn(r.jurulatih || '-') + '</small></td>' +
+        '<td><button type="button" class="btn-skn-danger" onclick="deleteSukanItemWithAdmin(\'REP\', \'' + r.id + '\')"><i class="fas fa-trash"></i></button></td>' +
+      '</tr>';
+    }
+    tbody.innerHTML = html;
+  }
+
+  function submitSukanRepForm(e) {
+    e.preventDefault();
+    var btn = document.getElementById('btn-save-rep');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-award"></i> Rekod Wakil Sekolah';
+        if (res && res.status === 'success' && res.rep) {
+          sknSchoolReps.push(res.rep);
+          document.getElementById('rep-nama').value = '';
+          document.getElementById('rep-acara').value = '';
+          renderAllSukanUI();
+          alert('Rekod wakil sekolah berjaya disimpan!');
+        } else {
+          alert(res ? res.message : 'Gagal menyimpan rekod.');
+        }
+      })
+      .addSukanSchoolRep({
+        nama: document.getElementById('rep-nama').value,
+        kelas: document.getElementById('rep-kelas').value,
+        rumah: document.getElementById('rep-rumah').value,
+        sukan: document.getElementById('rep-sukan').value,
+        acara: document.getElementById('rep-acara').value,
+        peringkat: document.getElementById('rep-peringkat').value,
+        pencapaian: document.getElementById('rep-pencapaian').value,
+        tarikh: document.getElementById('rep-tarikh').value,
+        jurulatih: document.getElementById('rep-jurulatih').value
+      });
+  }
+
+  // --- SISTEM PERMARKAHAN PINGAT SERAGAM ---
+  function autoCalcUniformMedalPoints() {
+    var p = document.getElementById('mdl-pingat').value;
+    var pts = sknPointConfig.EMAS;
+    if (p === 'Perak') pts = sknPointConfig.PERAK;
+    else if (p === 'Gangsa') pts = sknPointConfig.GANGSA;
+    else if (p === 'Keempat') pts = sknPointConfig.KEEMPAT;
+    else if (p === 'Sukantara') pts = sknPointConfig.SUKANTARA;
+    document.getElementById('mdl-mata').value = pts;
+  }
+
+  function renderMedalTables(standings) {
+    var tallyBody = document.getElementById('skn-medal-tally-tbody');
+    var tHtml = '';
+    for (var i = 0; i < standings.length; i++) {
+      var s = standings[i];
+      tHtml += '<tr>' +
+        '<td><strong>#' + (i + 1) + '</strong></td>' +
+        '<td><strong style="color:' + HOUSE_COLORS[s.rumah] + ';">Rumah ' + s.rumah + '</strong></td>' +
+        '<td><strong>' + s.emas + '</strong></td>' +
+        '<td><strong>' + s.perak + '</strong></td>' +
+        '<td><strong>' + s.gangsa + '</strong></td>' +
+        '<td>' + s.keempat + '</td>' +
+        '<td>' + s.sukantara + '</td>' +
+        '<td><strong>' + s.totalMedals + '</strong></td>' +
+        '<td><span style="background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-weight:800;">' + s.mata + ' Mata</span></td>' +
+      '</tr>';
+    }
+    tallyBody.innerHTML = tHtml;
+
+    var logBody = document.getElementById('skn-medal-log-tbody');
+    if (sknMedals.length === 0) {
+      logBody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:20px;color:#64748b;">Belum ada keputusan pingat dimasukkan.</td></tr>';
+      return;
+    }
+
+    var lHtml = '';
+    var rev = sknMedals.slice().reverse();
+    for (var j = 0; j < rev.length; j++) {
+      var m = rev[j];
+      lHtml += '<tr>' +
+        '<td>' + (j + 1) + '</td>' +
+        '<td>' + escSkn(m.tarikh) + '</td>' +
+        '<td><strong>' + escSkn(m.acara) + '</strong><br><small style="color:#64748b;">' + escSkn(m.kategori) + '</small></td>' +
+        '<td><strong style="color:' + (HOUSE_COLORS[m.rumah] || '#0f172a') + ';">Rumah ' + escSkn(m.rumah) + '</strong></td>' +
+        '<td>' + escSkn(m.pemenang) + '</td>' +
+        '<td><strong>' + escSkn(m.pingat) + '</strong></td>' +
+        '<td><strong>+' + m.mata + '</strong></td>' +
+        '<td>' + escSkn(m.catatan || '-') + '</td>' +
+        '<td><button type="button" class="btn-skn-danger" onclick="deleteSukanItemWithAdmin(\'MEDAL\', \'' + m.id + '\')"><i class="fas fa-trash"></i></button></td>' +
+      '</tr>';
+    }
+    logBody.innerHTML = lHtml;
+  }
+
+  function submitSukanMedalForm(e) {
+    e.preventDefault();
+    autoCalcUniformMedalPoints();
+    var btn = document.getElementById('btn-save-mdl');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengira Markah...';
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-plus-circle"></i> Tambah Pingat & Kira Markah Rumah';
+        if (res && res.status === 'success' && res.medal) {
+          sknMedals.push(res.medal);
+          document.getElementById('mdl-acara').value = '';
+          document.getElementById('mdl-pemenang').value = '';
+          document.getElementById('mdl-catatan').value = '';
+          renderAllSukanUI();
+        } else {
+          alert(res ? res.message : 'Gagal menyimpan pingat.');
+        }
+      })
+      .addSukanMedalRecord({
+        tarikh: document.getElementById('mdl-tarikh').value,
+        acara: document.getElementById('mdl-acara').value,
+        kategori: document.getElementById('mdl-kategori').value,
+        rumah: document.getElementById('mdl-rumah').value,
+        pingat: document.getElementById('mdl-pingat').value,
+        mata: document.getElementById('mdl-mata').value,
+        pemenang: document.getElementById('mdl-pemenang').value,
+        catatan: document.getElementById('mdl-catatan').value
+      });
+  }
+
+  // --- GALERI GAMBAR SUKAN & PANEL MAKLUMAT KANAN ---
+  function getActiveShowcaseItems() {
+    return sknGallery.length > 0 ? sknGallery.slice().reverse() : DEFAULT_SUKAN_SHOWCASE;
+  }
+
+  function renderGalleryViews() {
+    var items = getActiveShowcaseItems();
+    if (!sknSelectedGalleryId || !items.some(function(x) { return x.id === sknSelectedGalleryId; })) {
+      sknSelectedGalleryId = items[0].id;
+    }
+
+    var overviewGrid = document.getElementById('skn-overview-gallery-grid');
+    var fullGrid = document.getElementById('skn-full-gallery-grid');
+
+    var buildCards = function(arr, allowDelete) {
+      var html = '';
+      for (var i = 0; i < arr.length; i++) {
+        var it = arr[i];
+        var isSel = (it.id === sknSelectedGalleryId) ? 'selected' : '';
+        html += '<div class="skn-prog-card ' + isSel + '" onclick="selectSukanShowcaseItem(\'' + it.id + '\')">' +
+          '<div class="skn-prog-img-wrap">' +
+            '<img src="' + it.imageUrl + '" alt="' + escSkn(it.tajuk) + '">' +
+            '<span class="skn-prog-date-chip">' + escSkn(it.tarikh || '2027') + '</span>' +
+            '<span class="skn-prog-cat-chip">' + escSkn(it.kategori) + '</span>' +
+          '</div>' +
+          '<div class="skn-prog-body">' +
+            '<h5>' + escSkn(it.tajuk) + '</h5>' +
+            '<div class="skn-prog-meta"><i class="fas fa-map-marker-alt" style="color:#d97706;"></i> ' + escSkn(it.lokasi || 'Padang SKSB') + '</div>' +
+            '<div class="skn-prog-meta"><i class="fas fa-user-tie" style="color:#0284c7;"></i> ' + escSkn(it.penyelaras || 'Penyelaras Sukan') + '</div>' +
+            (allowDelete && it.id.indexOf('DEF-') !== 0
+              ? '<button type="button" class="btn-skn-danger" style="margin-top:6px;" onclick="event.stopPropagation();deleteSukanItemWithAdmin(\'GALLERY\', \'' + it.id + '\')"><i class="fas fa-trash"></i> Padam Gambar</button>'
+              : '') +
+          '</div>' +
+        '</div>';
+      }
+      return html;
+    };
+
+    overviewGrid.innerHTML = buildCards(items.slice(0, 6), false);
+    fullGrid.innerHTML = sknGallery.length > 0
+      ? buildCards(sknGallery.slice().reverse(), true)
+      : '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#64748b;">Belum ada gambar sukan dimuat naik. Sila gunakan borang di atas untuk memuat naik gambar pertama anda.</div>';
+
+    renderSelectedShowcaseDetail();
+  }
+
+  function selectSukanShowcaseItem(id) {
+    sknSelectedGalleryId = id;
+    renderGalleryViews();
+  }
+
+  function renderSelectedShowcaseDetail() {
+    var items = getActiveShowcaseItems();
+    var sel = items.find(function(x) { return x.id === sknSelectedGalleryId; }) || items[0];
+    var box = document.getElementById('skn-selected-detail-box');
+    if (!sel) return;
+
+    box.innerHTML =
+      '<img src="' + sel.imageUrl + '" alt="' + escSkn(sel.tajuk) + '" class="skn-detail-cover">' +
+      '<h4 style="font-size:1rem;font-weight:800;color:#0f172a;">' + escSkn(sel.tajuk) + '</h4>' +
+      '<span style="display:inline-block;margin-top:3px;background:#fef3c7;color:#b45309;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:700;">' + escSkn(sel.kategori) + '</span>' +
+      '<div class="skn-detail-list">' +
+        '<div class="skn-detail-row"><i class="fas fa-calendar-alt"></i> <span><strong>Tarikh:</strong> ' + escSkn(sel.tarikh || '-') + '</span></div>' +
+        '<div class="skn-detail-row"><i class="fas fa-map-marker-alt"></i> <span><strong>Lokasi:</strong> ' + escSkn(sel.lokasi || 'Padang SK Serudong Baru') + '</span></div>' +
+        '<div class="skn-detail-row"><i class="fas fa-user-tie"></i> <span><strong>Penyelaras:</strong> ' + escSkn(sel.penyelaras || 'Penyelaras Sukan') + '</span></div>' +
+        '<div class="skn-detail-row"><i class="fas fa-users"></i> <span><strong>Penglibatan:</strong> ' + escSkn(sel.peserta || 'Warga SKSB') + '</span></div>' +
+      '</div>' +
+      '<div class="skn-detail-note">' + escSkn(sel.catatan || 'Program sukan dilaksanakan dengan jayanya.') + '</div>';
+  }
+
+  function submitSukanGalleryForm(e) {
+    e.preventDefault();
+    var fileInput = document.getElementById('gal-file');
+    if (!fileInput.files || !fileInput.files[0]) return;
+    var file = fileInput.files[0];
+
+    if (file.size > 8 * 1024 * 1024) {
+      alert('Saiz gambar melebihi had 8MB. Sila pilih gambar yang lebih kecil.');
+      return;
+    }
+
+    var btn = document.getElementById('btn-save-gal');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memuat Naik Gambar...';
+
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      google.script.run
+        .withSuccessHandler(function(res) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Muat Naik ke Galeri i-SUKAN';
+          if (res && res.status === 'success' && res.item) {
+            sknGallery.push(res.item);
+            sknSelectedGalleryId = res.item.id;
+            document.getElementById('form-skn-gallery').reset();
+            renderAllSukanUI();
+            alert('Gambar aktiviti sukan berjaya dimuat naik!');
+          } else {
+            alert(res ? res.message : 'Gagal memuat naik gambar.');
+          }
+        })
+        .withFailureHandler(function() {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Muat Naik ke Galeri i-SUKAN';
+          alert('Ralat sambungan semasa memuat naik gambar.');
+        })
+        .addSukanGalleryItem({
+          tajuk: document.getElementById('gal-tajuk').value,
+          tarikh: document.getElementById('gal-tarikh').value,
+          lokasi: document.getElementById('gal-lokasi').value,
+          penyelaras: document.getElementById('gal-penyelaras').value,
+          kategori: document.getElementById('gal-kategori').value,
+          peserta: document.getElementById('gal-peserta').value,
+          catatan: document.getElementById('gal-catatan').value,
+          fileData: {
+            fileName: file.name,
+            mimeType: file.type,
+            base64Data: ev.target.result.split(',')[1]
+          }
+        });
+    };
+    reader.readAsDataURL(file);
+  }
+
+  // --- FUNGSI PADAM & RESET (ADMIN "sksb123") ---
+  function deleteSukanItemWithAdmin(type, id) {
+    var pwd = sknAdminUnlocked ? sknAdminPasswordCache : prompt('TINDAKAN ADMIN DIPERLUKAN\n\nMasukkan kata laluan Admin ("sksb123" untuk pengesahan padam):');
+    if (pwd === null) return;
+    if (pwd !== 'sksb123') {
+      alert('Kata laluan Admin salah! Rekod tidak dipadam.');
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (res && res.status === 'success') {
+          if (type === 'HOUSE') sknHouseMembers = sknHouseMembers.filter(function(x) { return x.id !== id; });
+          if (type === 'REP') sknSchoolReps = sknSchoolReps.filter(function(x) { return x.id !== id; });
+          if (type === 'MEDAL') sknMedals = sknMedals.filter(function(x) { return x.id !== id; });
+          if (type === 'GALLERY') sknGallery = sknGallery.filter(function(x) { return x.id !== id; });
+          renderAllSukanUI();
+        } else {
+          alert(res ? res.message : 'Gagal memadam rekod.');
+        }
+      })
+      .deleteSukanRecordAdmin(type, id, pwd);
+  }
+
+  function resetAllMedalsAdmin() {
+    if (!confirm('AMARAN: Adakah anda pasti mahu mengosongkan SEMUA rekod pungutan pingat kejohanan?')) return;
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (res && res.status === 'success') {
+          sknMedals = [];
+          renderAllSukanUI();
+          alert('Semua rekod pungutan pingat telah dikosongkan.');
+        }
+      })
+      .deleteSukanRecordAdmin('RESET_ALL_MEDALS', '', sknAdminPasswordCache);
+  }
+
+  function handleSukanGlobalSearch(val) {
+    renderHouseMembersTable();
+    renderSchoolRepsTable();
+  }
+
+  // --- 3 CARTA ANALISIS & GRAF i-SUKAN ---
+  function renderSukanCharts() {
+    if (typeof Chart === 'undefined') return;
+    var standings = computeHouseStandings();
+
+    var ptsLabels = HOUSE_LIST.map(function(h) { return 'Rumah ' + h; });
+    var ptsValues = HOUSE_LIST.map(function(h) {
+      var found = standings.find(function(s) { return s.rumah === h; });
+      return found ? found.mata : 0;
+    });
+    var houseBg = HOUSE_LIST.map(function(h) { return HOUSE_COLORS[h]; });
+
+    if (sknCharts.pts) sknCharts.pts.destroy();
+    sknCharts.pts = new Chart(document.getElementById('skn-chart-house-points'), {
+      type: 'bar',
+      data: {
+        labels: ptsLabels,
+        datasets: [{
+          label: 'Jumlah Mata',
+          data: ptsValues,
+          backgroundColor: houseBg,
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+      }
+    });
+
+    var memCounts = HOUSE_LIST.map(function(h) {
+      return sknHouseMembers.filter(function(m) { return m.rumah === h; }).length;
+    });
+    var hasMem = memCounts.some(function(v) { return v > 0; });
+
+    if (sknCharts.mem) sknCharts.mem.destroy();
+    sknCharts.mem = new Chart(document.getElementById('skn-chart-house-members'), {
+      type: 'doughnut',
+      data: {
+        labels: ptsLabels,
+        datasets: [{
+          data: hasMem ? memCounts : [1, 1, 1, 1],
+          backgroundColor: houseBg,
+          borderWidth: 2,
+          borderColor: '#ffffff'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                var realVal = memCounts[ctx.dataIndex];
+                return ctx.label + ': ' + realVal + ' murid';
+              }
+            }
+          }
+        }
+      }
+    });
+
+    var levels = ['Zon / Daerah', 'Bahagian', 'Negeri', 'Kebangsaan', 'Antarabangsa'];
+    var lvlCounts = levels.map(function(lv) {
+      return sknSchoolReps.filter(function(r) { return r.peringkat === lv; }).length;
+    });
+
+    if (sknCharts.reps) sknCharts.reps.destroy();
+    sknCharts.reps = new Chart(document.getElementById('skn-chart-reps-level'), {
+      type: 'bar',
+      data: {
+        labels: ['Daerah', 'Bahagian', 'Negeri', 'Kebangsaan', 'Antarabangsa'],
+        datasets: [{
+          label: 'Bilangan Atlet',
+          data: lvlCounts,
+          backgroundColor: ['#38bdf8', '#6366f1', '#f59e0b', '#10b981', '#ec4899'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+      }
+    });
+  }
+
+  function escSkn(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+</script>

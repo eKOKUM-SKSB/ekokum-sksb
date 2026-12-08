@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>eKOKUM SKSB</title>
+
+  <!-- Konfigurasi PWA & Android Chrome -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0284c7">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Konfigurasi Khas iOS / iPhone / iPad (Safari Add to Home Screen) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="eKOKUM SKSB">
+  <link rel="apple-touch-icon" href="https://iili.io/oKLjfAN.png">
+  <link rel="icon" type="image/png" href="https://iili.io/oKLjfAN.png">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Chart.js untuk Analisis & Graf -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- SheetJS (XLSX) untuk Jana Templat & Muat Naik Senarai Murid Excel .XLSX -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- Jambatan API Pintar ke Google Apps Script -->
+  <script src="/api-bridge.js"></script>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      background: linear-gradient(135deg, #ffffff 0%, #bce0fd 100%);
+      min-height: 100vh;
+      color: #1e293b;
+    }
+
+    /* Skrin Pemuatan Awal Modul */
+    #app-boot-loader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #ffffff 0%, #dbeafe 100%);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: opacity 0.3s ease;
+    }
+
+    #app-boot-loader img {
+      width: 86px;
+      height: auto;
+      animation: pulseLogo 1.4s infinite ease-in-out;
+    }
+
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    /* Wrapper Paparan Utama (Biolink) */
+    #home-view {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 16px 20px;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 520px;
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    /* Banner Pintar Pasang Aplikasi (PWA Android & iOS) */
+    .pwa-install-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid #bae6fd;
+      border-radius: 14px;
+      padding: 9px 13px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.1);
+      text-align: left;
+    }
+
+    .pwa-install-strip.show {
+      display: flex;
+    }
+
+    .pwa-strip-info {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.74rem;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .pwa-strip-info img {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .btn-pwa-install {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: #ffffff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.25);
+    }
+    
+    /* Bahagian Header: Logo Sekolah & Imej Tajuk Utama + Tagline */
+    .header-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .logo {
+      width: 100px;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 2px auto;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.14));
+    }
+    
+    .title-banner {
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.16));
+    }
+    
+    /* Senarai Butang Biolink */
+    .links-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+    
+    /* Gaya Asas Butang 3D */
+    .btn-3d {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      height: 84px;
+      padding: 6px 18px 6px 14px;
+      font-family: 'Poppins', sans-serif;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      outline: none;
+    }
+
+    .btn-takwim {
+      background: linear-gradient(to right, #0284c7, #38bdf8);
+      box-shadow: 0 6px 0px #0369a1, 0 12px 16px rgba(3, 105, 161, 0.22);
+    }
+
+    .btn-gerko {
+      background: linear-gradient(to right, #059669, #34d399);
+      box-shadow: 0 6px 0px #047857, 0 12px 16px rgba(4, 120, 87, 0.22);
+    }
+
+    .btn-sukan {
+      background: linear-gradient(to right, #d97706, #fbbf24);
+      box-shadow: 0 6px 0px #b45309, 0 12px 16px rgba(180, 83, 9, 0.22);
+    }
+
+    .btn-pencapaian {
+      background: linear-gradient(to right, #7c3aed, #a855f7);
+      box-shadow: 0 6px 0px #5b21b6, 0 12px 16px rgba(91, 33, 182, 0.24);
+    }
+    
+    .btn-3d:hover {
+      filter: brightness(1.06);
+    }
+    
+    .btn-3d:active {
+      transform: translateY(6px);
+    }
+
+    .btn-takwim:active { box-shadow: 0 0px 0px #0369a1, 0 3px 6px rgba(0, 0, 0, 0.2); }
+    .btn-gerko:active { box-shadow: 0 0px 0px #047857, 0 3px 6px rgba(0, 0, 0, 0.2); }
+    .btn-sukan:active { box-shadow: 0 0px 0px #b45309, 0 3px 6px rgba(0, 0, 0, 0.2); }
+    .btn-pencapaian:active { box-shadow: 0 0px 0px #5b21b6, 0 3px 6px rgba(0, 0, 0, 0.2); }
+
+    .btn-logo {
+      height: 100%;
+      width: auto;
+      max-width: 74px;
+      flex-shrink: 0;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.42)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.5));
+      transition: transform 0.2s ease;
+    }
+
+    .btn-3d:hover .btn-logo {
+      transform: scale(1.08);
+    }
+
+    .btn-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 12px;
+      min-width: 0;
+    }
+
+    .btn-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      line-height: 1.25;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-sub {
+      font-size: 0.72rem;
+      font-weight: 400;
+      opacity: 0.94;
+      line-height: 1.3;
+      margin-top: 3px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+    }
+
+    .btn-arrow {
+      width: 22px;
+      flex-shrink: 0;
+      text-align: right;
+      font-size: 1rem;
+      opacity: 0.85;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-3d:hover .btn-arrow {
+      transform: translateX(3px);
+      opacity: 1;
+    }
+    
+    /* Footer & Status Database */
+    .footer {
+      margin-top: auto;
+      padding-top: 26px;
+      padding-bottom: 14px;
+      font-size: 0.75rem;
+      color: #64748b;
+      text-align: center;
+      line-height: 1.6;
+    }
+    
+    .footer strong {
+      color: #0f172a;
+    }
+
+    .db-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.78rem;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Modal Panduan Add to Home Screen untuk iOS (Safari iPhone/iPad) */
+    .ios-guide-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 5000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .ios-guide-overlay.show {
+      display: flex;
+    }
+
+    .ios-guide-card {
+      background: #ffffff;
+      max-width: 360px;
+      width: 100%;
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .ios-step-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      text-align: left;
+      font-size: 0.78rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    /* --- TETAPAN RESPONSIF --- */
+    @media (max-width: 600px) {
+      #home-view { padding: 12px 12px 18px; }
+      .header-brand { margin-bottom: 10px; }
+      .logo { width: 82px; margin-bottom: 2px; }
+      .title-banner { width: 100%; max-width: 100%; }
+      .links-container { gap: 14px; }
+      .btn-3d { height: 74px; padding: 5px 14px 5px 10px; border-radius: 14px; }
+      .btn-logo { max-width: 62px; }
+      .btn-content { padding: 0 8px; }
+      .btn-title { font-size: 0.96rem; }
+      .btn-sub { font-size: 0.65rem; }
+      .btn-arrow { width: 16px; font-size: 0.88rem; }
+    }
+
+    @media (max-width: 360px) {
+      .logo { width: 72px; margin-bottom: 1px; }
+      .header-brand { margin-bottom: 8px; }
+      .btn-3d { height: 70px; }
+      .btn-logo { max-width: 54px; }
+      .btn-title { font-size: 0.9rem; }
+      .btn-sub { font-size: 0.61rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skrin Pemuatan Awal -->
+  <div id="app-boot-loader">
+    <img src="https://iili.io/oKLjfAN.png" alt="Logo SKSB">
+    <div style="font-size:0.85rem;font-weight:700;color:#0369a1;">
+      <i class="fas fa-circle-notch fa-spin"></i> Memuatkan Sistem eKOKUM SKSB...
+    </div>
+  </div>
+
+  <!-- PAPARAN 1: MENU UTAMA BIOLINK -->
+  <div id="home-view">
+    <div class="container">
+
+      <!-- Bar Pintar Pasang Aplikasi ke Skrin Utama (Android & iPhone) -->
+      <div id="pwa-install-strip" class="pwa-install-strip">
+        <div class="pwa-strip-info">
+          <img src="https://iili.io/oKLjfAN.png" alt="Ikon App">
+          <div>
+            <strong style="display:block;color:#0369a1;">Aplikasi eKOKUM SKSB</strong>
+            <span>Pasang pintasan aplikasi ke telefon anda</span>
+          </div>
+        </div>
+        <button type="button" class="btn-pwa-install" onclick="handleInstallClick()">
+          <i class="fas fa-download"></i> Pasang App
+        </button>
+      </div>
+      
+      <div class="header-brand">
+        <img src="https://iili.io/oKLjfAN.png" alt="Logo SK Serudong Baru" class="logo">
+        <img src="https://iili.io/oBpV0b4.webp" alt="eKOKUM SKSB - Sistem Maklumat Kokurikulum SK Serudong Baru, Tawau" class="title-banner">
+      </div>
+
+      <div class="links-container">
+        <!-- Butang 1: i-Takwim KOKUM -->
+        <a href="javascript:void(0)" class="btn-3d btn-takwim" onclick="openModule('i-Takwim KOKUM')">
+          <img src="https://iili.io/ofuUxXR.png" alt="Logo i-Takwim KOKUM" class="btn-logo">
+          <div class="btn-content">
+            <span class="btn-title">i-Takwim KOKUM</span>
+            <span class="btn-sub">Takwim dan Perancangan Aktiviti Kokurikulum</span>
+          </div>
+          <span class="btn-arrow"><i class="fas fa-chevron-right"></i></span>
+        </a>
+        
+        <!-- Butang 2: i-GERKO -->
+        <a href="javascript:void(0)" class="btn-3d btn-gerko" onclick="openModule('i-GERKO')">
+          <img src="https://iili.io/ofBlYYl.png" alt="Logo i-GERKO" class="btn-logo">
+          <div class="btn-content">
+            <span class="btn-title">i-GERKO</span>
+            <span class="btn-sub">Pelaporan Aktiviti Gerak Kerja Kokurikulum</span>
+          </div>
+          <span class="btn-arrow"><i class="fas fa-chevron-right"></i></span>
+        </a>
+        
+        <!-- Butang 3: i-SUKAN -->
+        <a href="javascript:void(0)" class="btn-3d btn-sukan" onclick="openModule('i-SUKAN')">
+          <img src="https://iili.io/ofBl43v.png" alt="Logo i-SUKAN" class="btn-logo">
+          <div class="btn-content">
+            <span class="btn-title">i-SUKAN</span>
+            <span class="btn-sub">Informasi Sukan dan Pengurusan Rumah Sukan</span>
+          </div>
+          <span class="btn-arrow"><i class="fas fa-chevron-right"></i></span>
+        </a>
+
+        <!-- Butang 4: i-PENCAPAIAN -->
+        <a href="javascript:void(0)" class="btn-3d btn-pencapaian" onclick="openModule('i-PENCAPAIAN')">
+          <img src="https://iili.io/ofAc5KB.png" alt="Logo i-PENCAPAIAN" class="btn-logo">
+          <div class="btn-content">
+            <span class="btn-title">i-PENCAPAIAN</span>
+            <span class="btn-sub">Rekod Pencapaian dan Kejayaan Kokurikulum</span>
+          </div>
+          <span class="btn-arrow"><i class="fas fa-chevron-right"></i></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer">
+      &copy; 2026 <strong>eKOKUM SKSB</strong><br>
+      Sistem di bawah pengurusan Unit Kokurikulum<br>
+      SK Serudong Baru, Tawau | v1.0 <br>
+      
+      <div id="db-status-container" class="db-status" style="color: #64748b;">
+        <i class="fas fa-spinner fa-spin"></i> Menyemak Pangkalan Data...
+      </div>
+    </div>
+  </div>
+
+  <!-- BEKAS MODUL DINAMIK (DIMUATKAN SECARA AUTOMATIK DARIPADA FAIL HTML) -->
+  <div id="modules-mount-point"></div>
+
+  <!-- MODAL PANDUAN KHAS iOS (IPHONE / IPAD SAFARI) -->
+  <div id="ios-guide-modal" class="ios-guide-overlay" onclick="if(event.target.id==='ios-guide-modal') this.classList.remove('show')">
+    <div class="ios-guide-card">
+      <img src="https://iili.io/oKLjfAN.png" alt="Logo SKSB" style="width:58px;margin-bottom:8px;">
+      <h3 style="font-size:1rem;color:#0f172a;">Pasang ke Skrin Utama iPhone / iPad</h3>
+      <p style="font-size:0.75rem;color:#64748b;margin-top:4px;">Ikuti 2 langkah mudah ini di pelayar <strong>Safari</strong>:</p>
+      <div class="ios-step-box">
+        <strong>1.</strong> Tekan ikon <strong>Kongsi (Share)</strong> <i class="fas fa-arrow-up-from-bracket" style="color:#0284c7;"></i> di bar bawah pelayar Safari anda.
+      </div>
+      <div class="ios-step-box">
+        <strong>2.</strong> Tatal ke bawah dan pilih <strong>"Add to Home Screen"</strong> (Tambah ke Skrin Utama) <i class="far fa-plus-square" style="color:#0284c7;"></i>, kemudian tekan <strong>Add</strong>.
+      </div>
+      <button type="button" onclick="document.getElementById('ios-guide-modal').classList.remove('show')" style="margin-top:14px;width:100%;padding:10px;border:none;border-radius:10px;background:#0284c7;color:#fff;font-family:'Poppins',sans-serif;font-weight:700;cursor:pointer;">
+        Faham, Tutup
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // --- 1. PEMUAT MODUL DINAMIK (PENGGANTI <?!= include() ?> APPS SCRIPT) ---
+    var MODULE_FILES = [
+      '/calendar.html',
+      '/gerko.html',
+      '/sukan.html',
+      '/pencapaian.html'
+    ];
+
+    async function loadAllModules() {
+      var mount = document.getElementById('modules-mount-point');
+      for (var i = 0; i < MODULE_FILES.length; i++) {
+        try {
+          var res = await fetch(MODULE_FILES[i]);
+          if (!res.ok) throw new Error('Gagal memuatkan ' + MODULE_FILES[i]);
+          var htmlText = await res.text();
+          injectHtmlAndExecuteScripts(mount, htmlText);
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      // Sembunyikan skrin boot loader selepas semua modul sedia
+      var loader = document.getElementById('app-boot-loader');
+      if (loader) {
+        loader.style.opacity = '0';
+        setTimeout(function() { loader.style.display = 'none'; }, 300);
+      }
+
+      // Semak sambungan API Google Sheet
+      google.script.run
+        .withSuccessHandler(updateStatus)
+        .withFailureHandler(function() { updateStatus({ status: 'error' }); })
+        .checkSheetConnection();
+    }
+
+    function injectHtmlAndExecuteScripts(container, htmlString) {
+      var temp = document.createElement('div');
+      temp.innerHTML = htmlString;
+
+      var scripts = temp.querySelectorAll('script');
+      var scriptContents = [];
+      for (var i = 0; i < scripts.length; i++) {
+        scriptContents.push(scripts[i].textContent);
+        scripts[i].parentNode.removeChild(scripts[i]);
+      }
+
+      while (temp.firstChild) {
+        container.appendChild(temp.firstChild);
+      }
+
+      for (var j = 0; j < scriptContents.length; j++) {
+        var newScript = document.createElement('script');
+        newScript.text = scriptContents[j];
+        document.body.appendChild(newScript);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      loadAllModules();
+      initPwaFeatures();
+    });
+
+    // --- 2. NAVIGASI ANTARA MODUL ---
+    function updateStatus(response) {
+      var statusContainer = document.getElementById('db-status-container');
+      if (response && response.status === 'success') {
+        statusContainer.style.color = '#059669';
+        statusContainer.innerHTML = '<i class="fas fa-check-circle"></i> Pangkalan Data: Aktif';
+      } else {
+        statusContainer.style.color = '#dc2626';
+        statusContainer.innerHTML = '<i class="fas fa-times-circle"></i> Pangkalan Data: Gagal';
+      }
+    }
+
+    function hideAllModuleViews() {
+      var ids = ['home-view', 'calendar-view', 'gerko-view', 'sukan-view', 'pencapaian-view'];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el) el.style.display = 'none';
+      }
+    }
+
+    function openModule(moduleName) {
+      if (moduleName === 'i-Takwim KOKUM') {
+        hideAllModuleViews();
+        document.getElementById('calendar-view').style.display = 'block';
+        window.scrollTo(0, 0);
+        if (typeof initCalendarModule === 'function') initCalendarModule();
+      } else if (moduleName === 'i-GERKO') {
+        hideAllModuleViews();
+        document.getElementById('gerko-view').style.display = 'block';
+        window.scrollTo(0, 0);
+        if (typeof initGerkoDashboard === 'function') initGerkoDashboard();
+      } else if (moduleName === 'i-SUKAN') {
+        hideAllModuleViews();
+        document.getElementById('sukan-view').style.display = 'block';
+        window.scrollTo(0, 0);
+        if (typeof initSukanDashboard === 'function') initSukanDashboard();
+      } else if (moduleName === 'i-PENCAPAIAN') {
+        hideAllModuleViews();
+        document.getElementById('pencapaian-view').style.display = 'block';
+        window.scrollTo(0, 0);
+        if (typeof initPencapaianDashboard === 'function') initPencapaianDashboard();
+      }
+    }
+
+    function backToHome() {
+      hideAllModuleViews();
+      document.getElementById('home-view').style.display = 'flex';
+      window.scrollTo(0, 0);
+    }
+
+    // --- 3. LOGIK PEMASANGAN PWA (ANDROID CHROME & IOS SAFARI) ---
+    var deferredInstallPrompt = null;
+    var isIosDevice = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+    var isInStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    function initPwaFeatures() {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(function(err) {
+          console.warn('SW gagal didaftarkan:', err);
+        });
+      }
+
+      if (isInStandaloneMode) return;
+
+      // Jika pengguna iPhone/iPad (Safari), terus paparkan butang panduan Add to Home Screen
+      if (isIosDevice) {
+        document.getElementById('pwa-install-strip').classList.add('show');
+      }
+
+      // Jika pengguna Android/Desktop Chrome, tangkap event beforeinstallprompt
+      window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        document.getElementById('pwa-install-strip').classList.add('show');
+      });
+
+      window.addEventListener('appinstalled', function() {
+        deferredInstallPrompt = null;
+        document.getElementById('pwa-install-strip').classList.remove('show');
+      });
+    }
+
+    function handleInstallClick() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(function() {
+          deferredInstallPrompt = null;
+        });
+      } else if (isIosDevice) {
+        document.getElementById('ios-guide-modal').classList.add('show');
+      } else {
+        alert('Untuk memasang pintasan aplikasi: Klik menu 3 titik di penjuru kanan atas pelayar Chrome anda dan pilih "Install app" atau "Add to Home screen".');
+      }
+    }
+  </script>
+</body>
+</html>

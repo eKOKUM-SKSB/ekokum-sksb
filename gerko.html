@@ -1,0 +1,3057 @@
+<style>
+  /* --- GAYA DASHBOARD i-GERKO (GAYA SMARTTRAX TEMA HIJAU ZAMRUD + PAPAN LED) --- */
+  #gerko-view {
+    display: none;
+    min-height: 100vh;
+    background: #f1f5f9;
+    font-family: 'Poppins', sans-serif;
+    color: #1e293b;
+  }
+
+  .grk-app-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  /* --- SIDEBAR KIRI (HIJAU ZAMRUD GELAP + EMAS/LIME) --- */
+  .grk-sidebar {
+    width: 254px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #064e3b 0%, #022c22 60%, #091e1a 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 14px 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1100;
+    box-shadow: 4px 0 24px rgba(2, 44, 34, 0.22);
+    transition: transform 0.28s ease;
+  }
+
+  .grk-brand-box {
+    text-align: center;
+    padding: 4px 8px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 16px;
+  }
+
+  .grk-brand-box img {
+    width: 68px;
+    height: auto;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+  }
+
+  .grk-brand-box h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #6ee7b7;
+    letter-spacing: 0.4px;
+  }
+
+  .grk-brand-box p {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.78);
+    margin-top: 2px;
+  }
+
+  .grk-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .grk-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.86);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.81rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s ease;
+  }
+
+  .grk-nav-btn i {
+    width: 18px;
+    text-align: center;
+    font-size: 0.92rem;
+  }
+
+  .grk-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+
+  .grk-nav-btn.active {
+    background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+    color: #022c22;
+    font-weight: 700;
+    box-shadow: 0 6px 14px rgba(16, 185, 129, 0.35);
+  }
+
+  .grk-nav-btn.admin-locked {
+    border: 1px dashed rgba(110, 231, 183, 0.45);
+    margin-top: 6px;
+    color: #fde047;
+  }
+
+  .grk-sidebar-footer {
+    margin-top: 18px;
+    padding: 14px 10px 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+  }
+
+  .grk-motto-script {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #34d399;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+  }
+
+  .grk-motto-sub {
+    font-size: 0.64rem;
+    letter-spacing: 1.4px;
+    color: rgba(255, 255, 255, 0.72);
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  .btn-grk-home {
+    margin-top: 12px;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .btn-grk-home:hover {
+    background: #ffffff;
+    color: #064e3b;
+  }
+
+  .grk-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 1050;
+  }
+
+  /* --- KAWASAN KANDUNGAN UTAMA KANAN --- */
+  .grk-main-area {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Bar Atas */
+  .grk-topbar {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    flex-wrap: wrap;
+  }
+
+  .grk-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .btn-grk-mobile-menu {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #064e3b;
+    font-size: 1rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .grk-search-box {
+    position: relative;
+    flex: 1;
+    max-width: 440px;
+  }
+
+  .grk-search-box i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.85rem;
+  }
+
+  .grk-search-box input {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    padding: 9px 14px 9px 36px;
+    border-radius: 25px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #1e293b;
+    outline: none;
+  }
+
+  .grk-search-box input:focus {
+    border-color: #059669;
+    background: #ffffff;
+  }
+
+  .grk-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .grk-sync-pill {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #d1fae5;
+    color: #047857;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-grk-admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-grk-admin-badge.unlocked {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #86efac;
+  }
+
+  .grk-profile-chip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-left: 10px;
+    border-left: 1px solid #e2e8f0;
+  }
+
+  .grk-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #059669, #34d399);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .grk-profile-text strong {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+    letter-spacing: 0.3px;
+  }
+
+  .grk-profile-text span {
+    display: block;
+    font-size: 0.68rem;
+    color: #64748b;
+  }
+
+  /* --- HERO BANNER HIJAU ZAMRUD --- */
+  .grk-hero-banner {
+    background: linear-gradient(125deg, #ecfdf5 0%, #d1fae5 48%, #e0f2fe 100%);
+    border-radius: 20px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border: 1px solid #a7f3d0;
+    box-shadow: 0 8px 22px rgba(5, 150, 105, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .grk-hero-content {
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .grk-hero-greet {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #047857;
+    margin-bottom: 2px;
+  }
+
+  .grk-hero-title {
+    font-size: 1.62rem;
+    font-weight: 800;
+    color: #064e3b;
+    line-height: 1.18;
+  }
+
+  .grk-hero-school {
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: #0284c7;
+    margin-bottom: 6px;
+  }
+
+  .grk-hero-desc {
+    font-size: 0.8rem;
+    color: #475569;
+    max-width: 560px;
+    margin-bottom: 14px;
+  }
+
+  .grk-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .grk-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #334155;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+
+  .grk-hero-art img {
+    width: 116px;
+    height: auto;
+    filter: drop-shadow(0 10px 16px rgba(5, 150, 105, 0.28));
+  }
+
+  /* --- BAR TINDAKAN PANTAS GURU --- */
+  .grk-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 10px;
+  }
+
+  .btn-grk-action {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    transition: all 0.16s ease;
+    text-align: left;
+  }
+
+  .btn-grk-action:hover {
+    transform: translateY(-2px);
+    border-color: #10b981;
+    box-shadow: 0 8px 18px rgba(5, 150, 105, 0.14);
+  }
+
+  .grk-act-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  /* --- PAPAN LED HEBAHAN AKTIVITI MINGGUAN (5 HARI SEBELUM & SEMASA) --- */
+  .grk-led-shell {
+    background: radial-gradient(circle at 18% 20%, #064e3b 0%, #041f18 68%, #020b09 100%);
+    border-radius: 22px;
+    padding: 18px 20px;
+    border: 3px solid #10b981;
+    box-shadow:
+      0 0 24px rgba(16, 185, 129, 0.28),
+      inset 0 0 28px rgba(5, 150, 105, 0.35);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .grk-led-shell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 8px 8px;
+    pointer-events: none;
+  }
+
+  .grk-led-topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(52, 211, 153, 0.25);
+    flex-wrap: wrap;
+  }
+
+  .grk-led-title {
+    font-family: 'Orbitron', 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #6ee7b7;
+    letter-spacing: 0.8px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
+  }
+
+  .grk-led-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fde047;
+    box-shadow: 0 0 10px #fde047;
+    animation: grkLedBlink 1s infinite;
+  }
+
+  @keyframes grkLedBlink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.85); }
+  }
+
+  .grk-led-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .grk-led-date-input {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(110, 231, 183, 0.45);
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.72rem;
+    padding: 4px 9px;
+    border-radius: 8px;
+    outline: none;
+  }
+
+  .grk-led-date-input::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+  }
+
+  .btn-grk-led {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(110, 231, 183, 0.45);
+    color: #6ee7b7;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-grk-led:hover {
+    background: #34d399;
+    color: #022c22;
+  }
+
+  .grk-led-stage {
+    position: relative;
+    z-index: 2;
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    perspective: 1000px;
+  }
+
+  .grk-led-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.78) 0%, rgba(15, 23, 42, 0.85) 100%);
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    border-radius: 16px;
+    padding: 16px 20px;
+  }
+
+  .grk-led-icon-box {
+    width: 82px;
+    height: 82px;
+    border-radius: 18px;
+    border: 2px solid #34d399;
+    background: rgba(16, 185, 129, 0.18);
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.1rem;
+    color: #fde047;
+    flex-shrink: 0;
+  }
+
+  .grk-anim-zoom { animation: grkAnimZoom 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  .grk-anim-flip { animation: grkAnimFlip 0.68s cubic-bezier(0.22, 1, 0.36, 1); }
+  .grk-anim-slide { animation: grkAnimSlide 0.58s cubic-bezier(0.22, 1, 0.36, 1); }
+  .grk-anim-glow { animation: grkAnimGlow 0.65s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  @keyframes grkAnimZoom {
+    0% { opacity: 0; transform: scale(0.9); filter: brightness(1.5); }
+    100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  }
+  @keyframes grkAnimFlip {
+    0% { opacity: 0; transform: rotateX(-65deg); }
+    100% { opacity: 1; transform: rotateX(0deg); }
+  }
+  @keyframes grkAnimSlide {
+    0% { opacity: 0; transform: translateX(42px); }
+    100% { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes grkAnimGlow {
+    0% { opacity: 0; transform: translateY(22px) scale(0.95); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .grk-led-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+
+  .grk-badge-today {
+    background: linear-gradient(90deg, #dc2626, #ef4444);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.73rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.65);
+  }
+
+  .grk-badge-soon {
+    background: linear-gradient(90deg, #f59e0b, #fde047);
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 0.73rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .grk-badge-cat {
+    background: rgba(52, 211, 153, 0.2);
+    border: 1px solid #34d399;
+    color: #a7f3d0;
+    font-weight: 700;
+    font-size: 0.72rem;
+    padding: 4px 11px;
+    border-radius: 20px;
+  }
+
+  .grk-led-act-name {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 6px;
+    line-height: 1.25;
+  }
+
+  .grk-led-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.78rem;
+    color: #cbd5e1;
+  }
+
+  .grk-led-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .grk-led-dots {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .grk-led-dot-btn {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .grk-led-dot-btn.active {
+    width: 24px;
+    border-radius: 8px;
+    background: #34d399;
+  }
+
+  /* --- PAPARAN AMARAN MERAH (WARNING > 10 HARI BELUM HANTAR LAPORAN) --- */
+  .grk-red-warning-banner {
+    background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 55%, #dc2626 100%);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 16px 20px;
+    border: 2px solid #fca5a5;
+    box-shadow: 0 10px 24px rgba(220, 38, 38, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .grk-warn-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .grk-warn-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+
+  .grk-warn-siren {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #dc2626;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+    animation: sirenPulse 1.1s infinite;
+  }
+
+  @keyframes sirenPulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(254, 226, 226, 0.7); }
+    50% { transform: scale(1.08); box-shadow: 0 0 0 8px rgba(254, 226, 226, 0); }
+  }
+
+  .grk-warn-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+    max-height: 230px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  .grk-warn-card {
+    background: rgba(255, 255, 255, 0.96);
+    color: #0f172a;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-left: 5px solid #ef4444;
+  }
+
+  .grk-warn-card strong {
+    display: block;
+    font-size: 0.8rem;
+    color: #991b1b;
+  }
+
+  .grk-warn-card span {
+    font-size: 0.71rem;
+    color: #475569;
+    font-weight: 600;
+  }
+
+  .btn-warn-act {
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.71rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .btn-warn-act:hover {
+    background: #7f1d1d;
+  }
+
+  /* --- 5 KAD KPI STATISTIK --- */
+  .grk-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .grk-kpi-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 14px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    border: 1px solid #f1f5f9;
+  }
+
+  .grk-kpi-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .grk-kpi-info h4 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+
+  .grk-kpi-info p {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 2px;
+  }
+
+  .grk-kpi-info span {
+    display: block;
+    font-size: 0.65rem;
+    color: #64748b;
+  }
+
+  /* --- 3 CARTA ANALISIS SEBARIS --- */
+  .grk-charts-row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1.15fr;
+    gap: 14px;
+  }
+
+  .grk-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 16px 18px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    border: 1px solid #f1f5f9;
+  }
+
+  .grk-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .grk-card-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .grk-chart-holder {
+    position: relative;
+    height: 235px;
+    width: 100%;
+  }
+
+  /* --- BAHAGIAN BAWAH DASHBOARD: 14 BUTANG UNIT (KIRI) + DETAIL LAPORAN TERKINI (KANAN) --- */
+  .grk-bottom-split {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .grk-unit-cat-group {
+    margin-bottom: 14px;
+  }
+
+  .grk-unit-cat-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .grk-unit-cat-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .grk-unit-buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 9px;
+  }
+
+  .btn-grk-unit {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #0f172a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.77rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.16s ease;
+  }
+
+  .btn-grk-unit:hover,
+  .btn-grk-unit.active-unit {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(15, 23, 42, 0.08);
+  }
+
+  .btn-grk-unit.ub { border-left: 4px solid #059669; }
+  .btn-grk-unit.ub:hover, .btn-grk-unit.ub.active-unit { background: #ecfdf5; border-color: #10b981; }
+  .btn-grk-unit.ub i { color: #059669; }
+
+  .btn-grk-unit.kp { border-left: 4px solid #0284c7; }
+  .btn-grk-unit.kp:hover, .btn-grk-unit.kp.active-unit { background: #f0f9ff; border-color: #38bdf8; }
+  .btn-grk-unit.kp i { color: #0284c7; }
+
+  .btn-grk-unit.sp { border-left: 4px solid #d97706; }
+  .btn-grk-unit.sp:hover, .btn-grk-unit.sp.active-unit { background: #fffbeb; border-color: #f59e0b; }
+  .btn-grk-unit.sp i { color: #d97706; }
+
+  .grk-unit-cnt {
+    margin-left: auto;
+    font-size: 0.66rem;
+    background: #ffffff;
+    padding: 2px 7px;
+    border-radius: 12px;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+    white-space: nowrap;
+  }
+
+  /* --- SUBPAGES, BORANG, EXCEL BOX & JADUAL --- */
+  .grk-subpage {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .grk-subpage.active {
+    display: flex;
+  }
+
+  .xlsx-import-banner {
+    background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 100%);
+    border: 1.5px dashed #10b981;
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .grk-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .grk-label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+
+  .grk-input {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    padding: 9px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #0f172a;
+    outline: none;
+  }
+
+  .grk-input:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+  }
+
+  .btn-grk-primary {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 11px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .btn-grk-blue {
+    background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+    color: #ffffff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .btn-grk-danger {
+    background: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-grk-danger:hover {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
+  .grk-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+  }
+
+  .grk-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    min-width: 760px;
+  }
+
+  .grk-table th {
+    background: #f8fafc;
+    color: #0f172a;
+    font-weight: 700;
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 2px solid #e2e8f0;
+    white-space: nowrap;
+  }
+
+  .grk-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+  }
+
+  /* --- KAWASAN CETAKAN RASMI DOKUMENTASI ANALISIS i-GERKO --- */
+  #grk-printable-doc {
+    display: none;
+  }
+
+  @media print {
+    body * {
+      visibility: hidden !important;
+    }
+    #grk-printable-doc,
+    #grk-printable-doc * {
+      visibility: visible !important;
+    }
+    #grk-printable-doc {
+      display: block !important;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      background: #ffffff;
+      padding: 20px 26px;
+      color: #000000;
+      font-family: 'Poppins', sans-serif;
+    }
+    .grk-print-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 2px solid #000;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .grk-print-header img {
+      width: 66px;
+      height: auto;
+    }
+    .grk-print-summary {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .grk-print-box {
+      border: 1px solid #333;
+      padding: 8px 10px;
+      text-align: center;
+      border-radius: 6px;
+    }
+    .grk-print-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.8pt;
+      margin-top: 8px;
+    }
+    .grk-print-table th,
+    .grk-print-table td {
+      border: 1px solid #333;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    .grk-print-table th {
+      background: #ecfdf5 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+
+  /* --- RESPONSIF PENUH UNTUK SEMUA PERANTI --- */
+  @media (max-width: 1100px) {
+    .grk-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grk-charts-row { grid-template-columns: 1fr; }
+    .grk-bottom-split { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 860px) {
+    .grk-sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      transform: translateX(-100%);
+    }
+    .grk-sidebar.open { transform: translateX(0); }
+    .grk-sidebar-backdrop.open { display: block; }
+    .btn-grk-mobile-menu { display: inline-flex; }
+  }
+
+  @media (max-width: 600px) {
+    .grk-main-area { padding: 12px 10px 32px; }
+    .grk-topbar { padding: 10px 12px; gap: 8px; }
+    .grk-topbar-left { min-width: 100%; }
+    .grk-topbar-right { width: 100%; justify-content: space-between; gap: 6px; }
+    .grk-profile-chip { padding-left: 8px; }
+    .grk-avatar { width: 32px; height: 32px; font-size: 0.72rem; }
+    .grk-profile-text strong { font-size: 0.72rem; }
+    .grk-profile-text span { font-size: 0.62rem; }
+    .grk-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grk-hero-banner { flex-direction: column; text-align: center; padding: 18px 16px; }
+    .grk-hero-pills { justify-content: center; }
+    .grk-led-card { flex-direction: column; text-align: center; }
+    .grk-led-badges, .grk-led-meta { justify-content: center; }
+  }
+
+  @media (max-width: 380px) {
+    .grk-sync-pill { font-size: 0.68rem; padding: 4px 8px; }
+    .btn-grk-admin-badge { font-size: 0.68rem; padding: 5px 9px; }
+  }
+</style>
+
+<!-- PAPARAN DASHBOARD i-GERKO -->
+<div id="gerko-view">
+  <div id="grk-sidebar-backdrop" class="grk-sidebar-backdrop" onclick="toggleGrkMobileSidebar(false)"></div>
+
+  <div class="grk-app-shell">
+    <!-- PANEL NAVIGASI KIRI (SIDEBAR HIJAU ZAMRUD) -->
+    <aside id="grk-sidebar" class="grk-sidebar">
+      <div class="grk-brand-box">
+        <img src="https://iili.io/oKLjfAN.png" alt="Logo SK Serudong Baru">
+        <h3>i-GERKO SKSB</h3>
+        <p>SK Serudong Baru, Tawau</p>
+      </div>
+
+      <nav class="grk-nav-list">
+        <button type="button" class="grk-nav-btn active" data-tab="overview" onclick="switchGrkTab('overview', this)">
+          <i class="fas fa-home"></i> <span>Papan Utama &amp; LED</span>
+        </button>
+        <button type="button" class="grk-nav-btn" data-tab="members" onclick="switchGrkTab('members', this)">
+          <i class="fas fa-users"></i> <span>Murid &amp; Muat Naik Excel</span>
+        </button>
+        <button type="button" class="grk-nav-btn" data-tab="report" onclick="switchGrkTab('report', this)">
+          <i class="fas fa-file-signature"></i> <span>Borang Pelaporan GERKO</span>
+        </button>
+        <button type="button" class="grk-nav-btn" data-tab="submissions" onclick="switchGrkTab('submissions', this)">
+          <i class="fas fa-clipboard-check"></i> <span>Senarai Penghantaran</span>
+        </button>
+        <button type="button" class="grk-nav-btn" data-tab="analytics" onclick="switchGrkTab('analytics', this)">
+          <i class="fas fa-print"></i> <span>Analisis &amp; Dokumentasi</span>
+        </button>
+        <button type="button" class="grk-nav-btn admin-locked" data-tab="admin" onclick="openGrkAdminTab(this)">
+          <i class="fas fa-user-lock"></i> <span>Kawalan Admin</span>
+        </button>
+      </nav>
+
+      <div class="grk-sidebar-footer">
+        <div class="grk-motto-script">#GerkoSERBAMantap</div>
+        <div class="grk-motto-sub">Aktif &bull; Berdisiplin &bull; Bersepadu</div>
+        <button type="button" class="btn-grk-home" onclick="backToHome()">
+          <i class="fas fa-arrow-left"></i> Menu Utama eKOKUM
+        </button>
+      </div>
+    </aside>
+
+    <!-- KAWASAN UTAMA KANAN -->
+    <main class="grk-main-area">
+
+      <!-- BAR ATAS -->
+      <header class="grk-topbar">
+        <div class="grk-topbar-left">
+          <button type="button" class="btn-grk-mobile-menu" onclick="toggleGrkMobileSidebar(true)">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="grk-search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="grk-global-search" placeholder="Cari murid, unit kokurikulum, sesi GERKO atau guru..." oninput="handleGrkGlobalSearch(this.value)">
+          </div>
+        </div>
+
+        <div class="grk-topbar-right">
+          <span id="grk-sync-status" class="grk-sync-pill">
+            <i class="fas fa-sync fa-spin"></i> Memuatkan Data...
+          </span>
+
+          <button type="button" id="btn-grk-admin-status" class="btn-grk-admin-badge" onclick="promptGrkAdminUnlock()">
+            <i class="fas fa-lock"></i> Mod Admin
+          </button>
+
+          <div class="grk-profile-chip">
+            <div class="grk-avatar">AD</div>
+            <div class="grk-profile-text">
+              <strong>ADMIN</strong>
+              <span>Penyelaras GERKO</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: PAPAN UTAMA DASHBOARD i-GERKO                              -->
+      <!-- ================================================================= -->
+      <div id="grk-tab-overview" class="grk-subpage active">
+
+        <!-- HERO BANNER -->
+        <section class="grk-hero-banner">
+          <div class="grk-hero-content">
+            <div class="grk-hero-greet">Selamat Datang ke Papan Pemuka</div>
+            <div class="grk-hero-title">i-GERKO SMART PORTAL</div>
+            <div class="grk-hero-school">SK SERUDONG BARU, TAWAU</div>
+            <p class="grk-hero-desc">Pengurusan bersepadu senarai keahlian 14 unit kokurikulum, hebahan aktiviti mingguan, pelaporan 24 sesi GERKO beserta OPR, dan analisis dokumentasi.</p>
+            <div class="grk-hero-pills">
+              <span class="grk-hero-pill"><i class="fas fa-campground" style="color:#059669;"></i> 3 UNIT BERUNIFORM</span>
+              <span class="grk-hero-pill"><i class="fas fa-lightbulb" style="color:#0284c7;"></i> 7 KELAB &amp; PERSATUAN</span>
+              <span class="grk-hero-pill"><i class="fas fa-running" style="color:#d97706;"></i> 4 SUKAN &amp; PERMAINAN</span>
+              <span class="grk-hero-pill"><i class="fas fa-file-excel" style="color:#15803d;"></i> IMPORT EXCEL .XLSX</span>
+            </div>
+          </div>
+          <div class="grk-hero-art">
+            <img src="https://iili.io/ofBlYYl.png" alt="Logo i-GERKO">
+          </div>
+        </section>
+
+        <!-- BAR TINDAKAN PANTAS GURU -->
+        <section class="grk-quick-actions">
+          <button type="button" class="btn-grk-action" onclick="jumpToGrkTab('members')">
+            <span class="grk-act-icon" style="background:linear-gradient(135deg,#059669,#10b981);"><i class="fas fa-file-excel"></i></span>
+            <div>
+              <div>Senarai &amp; Import Murid</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Templat &amp; Muat Naik .XLSX</small>
+            </div>
+          </button>
+
+          <button type="button" class="btn-grk-action" onclick="jumpToGrkTab('report')">
+            <span class="grk-act-icon" style="background:linear-gradient(135deg,#0284c7,#38bdf8);"><i class="fas fa-file-signature"></i></span>
+            <div>
+              <div>Isi Pelaporan GERKO</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Sesi 1–24, Kehadiran &amp; OPR</small>
+            </div>
+          </button>
+
+          <button type="button" class="btn-grk-action" onclick="jumpToGrkTab('submissions')">
+            <span class="grk-act-icon" style="background:linear-gradient(135deg,#d97706,#f59e0b);"><i class="fas fa-clipboard-list"></i></span>
+            <div>
+              <div>Senarai Penghantaran</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Semak Status &amp; Fail OPR</small>
+            </div>
+          </button>
+
+          <button type="button" class="btn-grk-action" onclick="jumpToGrkTab('analytics')">
+            <span class="grk-act-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7);"><i class="fas fa-print"></i></span>
+            <div>
+              <div>Cetak &amp; Muat Turun</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Dokumentasi Analisis GERKO</small>
+            </div>
+          </button>
+        </section>
+
+        <!-- PAPAN LED HEBAHAN AKTIVITI MINGGUAN (5 HARI SEBELUM & SEMASA TARIKH PROGRAM) -->
+        <section class="grk-led-shell">
+          <div class="grk-led-topbar">
+            <div class="grk-led-title">
+              <span class="grk-led-dot"></span>
+              <i class="fas fa-bullhorn"></i> PAPAN LED HEBAHAN AKTIVITI (5 HARI SEBELUM &amp; SEMASA)
+            </div>
+            <div class="grk-led-controls">
+              <span style="font-size:0.7rem;color:#a7f3d0;">Tarikh Semasa/Ujian:</span>
+              <input type="date" id="hebahan-ref-date" class="grk-led-date-input" onchange="onGrkRefDateChange()" title="Tukar tarikh untuk menguji hebahan & amaran">
+              <button type="button" class="btn-grk-led" onclick="stepHebahan(-1)"><i class="fas fa-chevron-left"></i></button>
+              <button type="button" class="btn-grk-led" onclick="stepHebahan(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+
+          <div id="hebahan-stage" class="grk-led-stage"></div>
+          <div id="hebahan-dots" class="grk-led-dots"></div>
+        </section>
+
+        <!-- PAPARAN AMARAN MERAH (WARNING UNIT BELUM HANTAR LAPORAN > 10 HARI) -->
+        <section id="gerko-warning-box" class="grk-red-warning-banner" style="display:none;">
+          <div class="grk-warn-top">
+            <div class="grk-warn-heading">
+              <span class="grk-warn-siren"><i class="fas fa-exclamation-triangle"></i></span>
+              <div>
+                <div>AMARAN TINDAKAN: LAPORAN GERKO TERTUNGGAK MELEBIHI 10 HARI!</div>
+                <small style="font-weight:400;font-size:0.74rem;color:#fecaca;">Unit di bawah belum menghantar laporan selepas 10 hari tarikh sesi GERKO dijalankan.</small>
+              </div>
+            </div>
+            <span id="warning-count-badge" style="background:#ffffff;color:#b91c1c;padding:5px 12px;border-radius:20px;font-size:0.75rem;font-weight:800;">0 Tertunggak</span>
+          </div>
+          <div id="gerko-warning-list" class="grk-warn-grid"></div>
+        </section>
+
+        <!-- 5 KAD STATISTIK KPI -->
+        <section class="grk-kpi-grid">
+          <div class="grk-kpi-card">
+            <div class="grk-kpi-icon" style="background:linear-gradient(135deg,#059669,#10b981);"><i class="fas fa-users"></i></div>
+            <div class="grk-kpi-info">
+              <h4 id="grk-kpi-members">0</h4>
+              <p>Ahli Berdaftar</p>
+              <span>Merentasi 14 Unit</span>
+            </div>
+          </div>
+
+          <div class="grk-kpi-card">
+            <div class="grk-kpi-icon" style="background:linear-gradient(135deg,#0284c7,#38bdf8);"><i class="fas fa-file-alt"></i></div>
+            <div class="grk-kpi-info">
+              <h4 id="grk-kpi-reports">0</h4>
+              <p>Laporan Dihantar</p>
+              <span>Daripada 24 Sesi GERKO</span>
+            </div>
+          </div>
+
+          <div class="grk-kpi-card">
+            <div class="grk-kpi-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7);"><i class="fas fa-user-check"></i></div>
+            <div class="grk-kpi-info">
+              <h4 id="grk-kpi-attendance">0%</h4>
+              <p>Purata Kehadiran</p>
+              <span>Keseluruhan Pelaporan</span>
+            </div>
+          </div>
+
+          <div class="grk-kpi-card">
+            <div class="grk-kpi-icon" style="background:linear-gradient(135deg,#d97706,#fbbf24);"><i class="fas fa-file-image"></i></div>
+            <div class="grk-kpi-info">
+              <h4 id="grk-kpi-opr">0</h4>
+              <p>Lampiran OPR</p>
+              <span>PDF / JPEG / PNG</span>
+            </div>
+          </div>
+
+          <div class="grk-kpi-card">
+            <div class="grk-kpi-icon" style="background:linear-gradient(135deg,#dc2626,#f87171);"><i class="fas fa-bell"></i></div>
+            <div class="grk-kpi-info">
+              <h4 id="grk-kpi-overdue">0</h4>
+              <p>Lewat &gt; 10 Hari</p>
+              <span>Perlu Tindakan Segera</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3 CARTA ANALISIS UTAMA SEBARIS -->
+        <section class="grk-charts-row">
+          <div class="grk-card">
+            <div class="grk-card-head">
+              <div class="grk-card-title"><i class="fas fa-chart-bar" style="color:#059669;"></i> Kehadiran Mengikut 14 Unit (Bil &amp; %)</div>
+            </div>
+            <div class="grk-chart-holder">
+              <canvas id="chart-bar-attendance"></canvas>
+            </div>
+          </div>
+
+          <div class="grk-card">
+            <div class="grk-card-head">
+              <div class="grk-card-title"><i class="fas fa-chart-pie" style="color:#0284c7;"></i> Pecahan Kehadiran Bidang (%)</div>
+            </div>
+            <div class="grk-chart-holder">
+              <canvas id="chart-pie-attendance"></canvas>
+            </div>
+          </div>
+
+          <div class="grk-card">
+            <div class="grk-card-head">
+              <div class="grk-card-title"><i class="fas fa-tasks" style="color:#d97706;"></i> Penghantaran Laporan Unit</div>
+            </div>
+            <div class="grk-chart-holder">
+              <canvas id="chart-bar-submissions"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAHAGIAN BAWAH: 14 BUTANG UNIT KOKURIKULUM (KIRI) + SOROTAN UNIT/LAPORAN (KANAN) -->
+        <section class="grk-bottom-split">
+          <div class="grk-card">
+            <div class="grk-card-head">
+              <div class="grk-card-title"><i class="fas fa-th-large" style="color:#059669;"></i> Akses Pantas 14 Unit Kokurikulum (Senarai Murid)</div>
+              <button type="button" onclick="jumpToGrkTab('members')" style="background:none;border:none;color:#059669;font-family:'Poppins',sans-serif;font-size:0.75rem;font-weight:700;cursor:pointer;">
+                Import Excel .XLSX &rarr;
+              </button>
+            </div>
+
+            <!-- Unit Beruniform -->
+            <div class="grk-unit-cat-group">
+              <div class="grk-unit-cat-label"><i class="fas fa-campground" style="color:#059669;"></i> Unit Beruniform</div>
+              <div class="grk-unit-buttons-grid">
+                <button type="button" class="btn-grk-unit ub" onclick="openGrkUnitRoster('Unit Beruniform', 'Pengakap')">
+                  <i class="fas fa-compass"></i> <span>Pengakap</span>
+                  <span class="grk-unit-cnt" id="cnt-Pengakap">0</span>
+                </button>
+                <button type="button" class="btn-grk-unit ub" onclick="openGrkUnitRoster('Unit Beruniform', 'Kadet Remaja Sekolah')">
+                  <i class="fas fa-shield-alt"></i> <span>Kadet Remaja Sekolah</span>
+                  <span class="grk-unit-cnt" id="cnt-Kadet Remaja Sekolah">0</span>
+                </button>
+                <button type="button" class="btn-grk-unit ub" onclick="openGrkUnitRoster('Unit Beruniform', 'Pandu Puteri Malaysia')">
+                  <i class="fas fa-award"></i> <span>Pandu Puteri Malaysia</span>
+                  <span class="grk-unit-cnt" id="cnt-Pandu Puteri Malaysia">0</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Kelab & Persatuan -->
+            <div class="grk-unit-cat-group">
+              <div class="grk-unit-cat-label"><i class="fas fa-lightbulb" style="color:#0284c7;"></i> Kelab &amp; Persatuan</div>
+              <div class="grk-unit-buttons-grid">
+                <button type="button" class="btn-grk-unit kp" onclick="openGrkUnitRoster('Kelab & Persatuan', 'Bahasa Melayu')">
+                  <i class="fas fa-book-open"></i> <span>Bahasa Melayu</span>
+                  <span class="grk-unit-cnt" id="cnt-Bahasa Melayu">0</span>
+                </button>
+                <button type="button" class="btn-grk-unit kp" onclick="openGrkUnitRoster('Kelab & Persatuan', 'Bahasa Inggeris')">
+                  <i class="fas fa-language"></i> <span>Bahasa Inggeris</span>
+                  <span class="grk-unit-cnt" id="cnt-Bahasa Inggeris">0</span>
+                </button>
+                <button type="button" class="btn-grk-unit kp" onclick="openGrkUnitRoster('Kelab & Persatuan', 'STEM')">
+                  <i class="fas fa-atom"></i> <span>STEM</span>
+                  <span class="grk-unit-cnt" id="cnt-STEM">0</span>
+                </button>
+                <button type="button" class="btn-grk-unit kp" onclick="openGrkUnitRoster('Kelab & Persatuan', 'Pendidikan Islam')">
+                  <i class="fas fa-mosque"></i> <span>Pendidikan Islam</span>
+                  <span class="grk-unit-cnt" id="cnt-Pendidikan Islam">0</span>
+                </button>
+                <button type="button" class="btn-grk-unit kp" onclick="openGrkUnitRoster('Kelab & Persatuan', 'Rukun Negara')">
+                  <i class="fas fa-flag"></i> <span>Rukun Negara</span>
+                  <span class="grk-unit-cnt" id="cnt-Rukun Negara">0</span>
+                </button>
+                <button type="button" class="btn-grk-unit kp" onclick="openGrkUnitRoster('Kelab & Persatuan', 'Pencegahan Jenayah')">
+                  <i class="fas fa-user-shield"></i> <span>Pencegahan Jenayah</span>
+                  <span class="grk-unit-cnt" id="cnt-Pencegahan Jenayah">0</span>
+                </button>
+                <button type="button" class="btn-grk-unit kp" onclick="openGrkUnitRoster('Kelab & Persatuan', 'Kebudayaan')">
+                  <i class="fas fa-drum"></i> <span>Kebudayaan</span>
+                  <span class="grk-unit-cnt" id="cnt-Kebudayaan">0</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Sukan & Permainan -->
+            <div class="grk-unit-cat-group">
+              <div class="grk-unit-cat-label"><i class="fas fa-running" style="color:#d97706;"></i> Sukan &amp; Permainan</div>
+              <div class="grk-unit-buttons-grid">
+                <button type="button" class="btn-grk-unit sp" onclick="openGrkUnitRoster('Sukan & Permainan', 'Olahraga')">
+                  <i class="fas fa-running"></i> <span>Olahraga</span>
+                  <span class="grk-unit-cnt" id="cnt-Olahraga">0</span>
+                </button>
+                <button type="button" class="btn-grk-unit sp" onclick="openGrkUnitRoster('Sukan & Permainan', 'Bola Tampar')">
+                  <i class="fas fa-volleyball-ball"></i> <span>Bola Tampar</span>
+                  <span class="grk-unit-cnt" id="cnt-Bola Tampar">0</span>
+                </button>
+                <button type="button" class="btn-grk-unit sp" onclick="openGrkUnitRoster('Sukan & Permainan', 'Bola Jaring')">
+                  <i class="fas fa-basketball-ball"></i> <span>Bola Jaring</span>
+                  <span class="grk-unit-cnt" id="cnt-Bola Jaring">0</span>
+                </button>
+                <button type="button" class="btn-grk-unit sp" onclick="openGrkUnitRoster('Sukan & Permainan', 'Bola Sepak')">
+                  <i class="fas fa-futbol"></i> <span>Bola Sepak</span>
+                  <span class="grk-unit-cnt" id="cnt-Bola Sepak">0</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel Ringkasan Laporan Terkini di Sebelah Kanan -->
+          <div class="grk-card">
+            <div class="grk-card-head">
+              <div class="grk-card-title"><i class="fas fa-clock" style="color:#0284c7;"></i> Pelaporan GERKO Terkini</div>
+            </div>
+            <div id="grk-latest-reports-box"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: SENARAI MURID 14 UNIT & MUAT NAIK EXCEL (.XLSX)            -->
+      <!-- ================================================================= -->
+      <div id="grk-tab-members" class="grk-subpage">
+        <div class="grk-card">
+          <div class="grk-card-head">
+            <div class="grk-card-title"><i class="fas fa-users" style="color:#059669;"></i> Pengurusan Senarai Nama Murid &amp; Muat Naik Pukal Excel (.XLSX)</div>
+          </div>
+
+          <!-- Kotak Khas Muat Turun Templat Kosong & Muat Naik Excel .XLSX -->
+          <div class="xlsx-import-banner" style="margin-bottom:16px;">
+            <div style="flex:1;min-width:250px;">
+              <strong style="color:#064e3b;font-size:0.88rem;"><i class="fas fa-file-excel" style="color:#059669;"></i> Muat Naik Pukal Senarai Murid (.XLSX)</strong>
+              <p style="font-size:0.75rem;color:#475569;margin-top:3px;">
+                1. Muat turun <strong>Templat Kosong .XLSX</strong> di sebelah kanan.<br>
+                2. Isi maklumat murid (boleh isi untuk satu unit atau semua unit serentak) dan klik <strong>Muat Naik Fail Excel</strong>.
+              </p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn-grk-blue" onclick="downloadGerkoExcelTemplate()">
+                <i class="fas fa-download"></i> Muat Turun Templat .XLSX
+              </button>
+              <input type="file" id="grk-xlsx-input" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleGerkoExcelUpload(this)">
+              <button type="button" id="btn-trigger-xlsx" class="btn-grk-primary" onclick="document.getElementById('grk-xlsx-input').click()">
+                <i class="fas fa-file-upload"></i> Muat Naik Fail .XLSX
+              </button>
+            </div>
+          </div>
+
+          <!-- Penapis Pilihan Unit Semasa -->
+          <div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;align-items:center;background:#f8fafc;padding:12px;border-radius:12px;border:1px solid #e2e8f0;">
+            <div>
+              <label class="grk-label">Pilih Kategori</label>
+              <select id="roster-cat-select" class="grk-input" onchange="onRosterCategoryChange()">
+                <option value="Unit Beruniform">Unit Beruniform</option>
+                <option value="Kelab & Persatuan">Kelab &amp; Persatuan</option>
+                <option value="Sukan & Permainan">Sukan &amp; Permainan</option>
+              </select>
+            </div>
+            <div>
+              <label class="grk-label">Pilih Unit Kokurikulum</label>
+              <select id="roster-unit-select" class="grk-input" onchange="renderUnitMembersTable()"></select>
+            </div>
+            <div style="margin-left:auto;">
+              <span id="roster-badge-total" style="background:#d1fae5;color:#065f46;padding:6px 14px;border-radius:20px;font-size:0.78rem;font-weight:800;">0 Murid</span>
+            </div>
+          </div>
+
+          <!-- Borang Tambah Individu -->
+          <form onsubmit="submitAddMember(event)" style="background:#ffffff;padding:14px;border-radius:14px;border:1px solid #e2e8f0;margin-bottom:16px;">
+            <div style="font-size:0.79rem;font-weight:700;color:#047857;margin-bottom:8px;">
+              <i class="fas fa-user-plus"></i> Tambah Murid Secara Individu ke Unit Dipilih
+            </div>
+            <div class="grk-form-grid">
+              <div>
+                <label class="grk-label">Nama Penuh Murid *</label>
+                <input type="text" id="mem-nama" class="grk-input" placeholder="Nama penuh murid" required>
+              </div>
+              <div>
+                <label class="grk-label">Tahun / Kelas *</label>
+                <input type="text" id="mem-kelas" class="grk-input" placeholder="Contoh: 5 Bestari" required>
+              </div>
+              <div>
+                <label class="grk-label">Jantina</label>
+                <select id="mem-jantina" class="grk-input">
+                  <option value="Lelaki">Lelaki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+              </div>
+              <div>
+                <label class="grk-label">Jawatan Dalam Unit</label>
+                <select id="mem-jawatan" class="grk-input">
+                  <option value="Ahli Biasa">Ahli Biasa</option>
+                  <option value="Pengerusi">Pengerusi</option>
+                  <option value="Naib Pengerusi">Naib Pengerusi</option>
+                  <option value="Setiausaha">Setiausaha</option>
+                  <option value="Bendahari">Bendahari</option>
+                  <option value="AJK">AJK</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" id="btn-add-mem" class="btn-grk-primary" style="margin-top:10px;">
+              <i class="fas fa-plus-circle"></i> Simpan Nama Murid
+            </button>
+          </form>
+
+          <!-- Jadual Senarai Murid Unit -->
+          <div class="grk-table-wrap">
+            <table class="grk-table">
+              <thead>
+                <tr>
+                  <th style="width:45px;">Bil</th>
+                  <th>Nama Murid</th>
+                  <th>Tahun / Kelas</th>
+                  <th>Jantina</th>
+                  <th>Unit</th>
+                  <th>Jawatan</th>
+                  <th style="width:85px;">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="members-table-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: BORANG PELAPORAN GERKO (24 SESI + KEHADIRAN + MUAT NAIK OPR) -->
+      <!-- ================================================================= -->
+      <div id="grk-tab-report" class="grk-subpage">
+        <div class="grk-card">
+          <div class="grk-card-head">
+            <div class="grk-card-title"><i class="fas fa-file-signature" style="color:#059669;"></i> Borang Pelaporan Aktiviti Mingguan GERKO (Sesi 1 hingga Sesi 24)</div>
+          </div>
+
+          <form id="form-gerko-report" onsubmit="submitGerkoReportForm(event)" style="background:#f8fafc;padding:16px;border-radius:14px;border:1px solid #e2e8f0;">
+            <div class="grk-form-grid">
+              <div>
+                <label class="grk-label">Sesi GERKO (Mengikut Takwim 2027) *</label>
+                <select id="rpt-sesi" class="grk-input" onchange="onGerkoSessionSelect()" required></select>
+              </div>
+              <div>
+                <label class="grk-label">Tarikh Pelaksanaan *</label>
+                <input type="date" id="rpt-tarikh" class="grk-input" required>
+              </div>
+              <div>
+                <label class="grk-label">Kategori Kokurikulum *</label>
+                <select id="rpt-kategori" class="grk-input" onchange="populateReportUnitOptions()" required>
+                  <option value="Unit Beruniform">Unit Beruniform</option>
+                  <option value="Kelab & Persatuan">Kelab &amp; Persatuan</option>
+                  <option value="Sukan & Permainan">Sukan &amp; Permainan</option>
+                </select>
+              </div>
+              <div>
+                <label class="grk-label">Nama Unit *</label>
+                <select id="rpt-unit" class="grk-input" onchange="autoFillUnitTotalMembers()" required></select>
+              </div>
+
+              <div style="grid-column: 1 / -1;">
+                <label class="grk-label">Tajuk Aktiviti / Kemahiran Utama *</label>
+                <input type="text" id="rpt-tajuk" class="grk-input" placeholder="Contoh: Asas Kawad Kaki & Ikatan Buku Sila" required>
+              </div>
+
+              <div>
+                <label class="grk-label">Tempat / Lokasi Aktiviti</label>
+                <input type="text" id="rpt-tempat" class="grk-input" placeholder="Contoh: Padang / Dewan / Kelas 5B">
+              </div>
+              <div>
+                <label class="grk-label">Guru Penasihat Bertugas *</label>
+                <input type="text" id="rpt-guru" class="grk-input" placeholder="Masukkan nama guru penasihat bertugas" required>
+              </div>
+
+              <div>
+                <label class="grk-label">Jumlah Murid Hadir *</label>
+                <input type="number" id="rpt-hadir" class="grk-input" min="0" placeholder="0" oninput="updateAttendancePercentPreview()" required>
+              </div>
+              <div>
+                <label class="grk-label">Jumlah Keseluruhan Ahli Unit *</label>
+                <input type="number" id="rpt-jumlah-ahli" class="grk-input" min="1" placeholder="0" oninput="updateAttendancePercentPreview()" required>
+              </div>
+
+              <div style="grid-column: 1 / -1; background:#d1fae5; padding:10px 14px; border-radius:10px; border:1px solid #6ee7b7; font-size:0.82rem; color:#064e3b; font-weight:700;">
+                <i class="fas fa-chart-pie"></i> Kiraan Automatik Kehadiran Pelajar: <span id="rpt-percent-preview">0% (0 / 0 murid)</span>
+              </div>
+
+              <div style="grid-column: 1 / -1;">
+                <label class="grk-label">Objektif, Pelaksanaan Aktiviti &amp; Refleksi / Impak *</label>
+                <textarea id="rpt-ringkasan" class="grk-input" rows="4" placeholder="Nyatakan objektif aktiviti, ringkasan pengisian sepanjang perjumpaan, serta pencapaian/refleksi murid..." required></textarea>
+              </div>
+
+              <div style="grid-column: 1 / -1;">
+                <label class="grk-label">Muat Naik Laporan Bergambar OPR (Format PDF, JPEG, PNG sahaja)</label>
+                <input type="file" id="rpt-opr-file" class="grk-input" accept=".pdf,.jpeg,.jpg,.png,application/pdf,image/jpeg,image/png">
+              </div>
+            </div>
+
+            <button type="submit" id="btn-submit-gerko-rpt" class="btn-grk-primary" style="margin-top:16px;width:100%;justify-content:center;padding:12px;">
+              <i class="fas fa-paper-plane"></i> Hantar Laporan GERKO &amp; Simpan Rekod
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 4: SENARAI PENGHANTARAN LAPORAN GERKO (JADUAL LENGKAP)        -->
+      <!-- ================================================================= -->
+      <div id="grk-tab-submissions" class="grk-subpage">
+        <div class="grk-card">
+          <div class="grk-card-head">
+            <div class="grk-card-title"><i class="fas fa-clipboard-check" style="color:#0284c7;"></i> Jadual Senarai Penghantaran Laporan GERKO 2027</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select id="sub-sesi-filter" class="grk-input" style="width:auto;padding:6px 10px;" onchange="renderSubmissionsTable()">
+                <option value="ALL">Semua Sesi (GERKO 1–24)</option>
+              </select>
+              <select id="sub-cat-filter" class="grk-input" style="width:auto;padding:6px 10px;" onchange="renderSubmissionsTable()">
+                <option value="ALL">Semua Bidang</option>
+                <option value="Unit Beruniform">Unit Beruniform</option>
+                <option value="Kelab & Persatuan">Kelab &amp; Persatuan</option>
+                <option value="Sukan & Permainan">Sukan &amp; Permainan</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grk-table-wrap">
+            <table class="grk-table">
+              <thead>
+                <tr>
+                  <th>Bil</th>
+                  <th>Sesi GERKO</th>
+                  <th>Tarikh</th>
+                  <th>Unit &amp; Bidang</th>
+                  <th>Tajuk Aktiviti</th>
+                  <th>Guru Penasihat</th>
+                  <th>Kehadiran</th>
+                  <th>Fail OPR</th>
+                  <th>Status</th>
+                  <th>Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="submissions-table-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 5: ANALISIS & DOKUMENTASI GERKO (CETAK PDF & MUAT TURUN CSV)  -->
+      <!-- ================================================================= -->
+      <div id="grk-tab-analytics" class="grk-subpage">
+        <div class="grk-card">
+          <div class="grk-card-head">
+            <div class="grk-card-title"><i class="fas fa-chart-line" style="color:#059669;"></i> Analisis Lengkap &amp; Dokumentasi Pelaporan i-GERKO</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-grk-primary" onclick="printOfficialGerkoDoc()">
+                <i class="fas fa-print"></i> Cetak / Simpan PDF Dokumentasi
+              </button>
+              <button type="button" class="btn-grk-blue" onclick="exportGerkoReportsCSV()">
+                <i class="fas fa-download"></i> Muat Turun Laporan (CSV)
+              </button>
+            </div>
+          </div>
+
+          <p style="font-size:0.8rem;color:#475569;margin-bottom:14px;">
+            Jadual analisis prestasi 14 unit kokurikulum merangkumi bilangan ahli berdaftar, jumlah penghantaran laporan berbanding sasaran 24 sesi, dan purata kehadiran murid untuk cetakan fail pengurusan kokurikulum.
+          </p>
+
+          <div class="grk-table-wrap" style="margin-bottom:16px;">
+            <table class="grk-table">
+              <thead>
+                <tr>
+                  <th>Bil</th>
+                  <th>Bidang Kokurikulum</th>
+                  <th>Nama Unit</th>
+                  <th>Ahli Berdaftar</th>
+                  <th>Laporan Dihantar (/24)</th>
+                  <th>Kadar Penghantaran (%)</th>
+                  <th>Purata Kehadiran (%)</th>
+                  <th>Lampiran OPR</th>
+                </tr>
+              </thead>
+              <tbody id="grk-analytics-summary-tbody"></tbody>
+            </table>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">
+            <div class="grk-card" style="background:#f8fafc;">
+              <div class="grk-card-title" style="margin-bottom:10px;"><i class="fas fa-chart-pie" style="color:#059669;"></i> Carta Pie: Penghantaran Laporan Mengikut Bidang</div>
+              <div class="grk-chart-holder">
+                <canvas id="chart-pie-submissions"></canvas>
+              </div>
+            </div>
+            <div class="grk-card" style="background:#f8fafc;">
+              <div class="grk-card-title" style="margin-bottom:10px;"><i class="fas fa-chart-bar" style="color:#0284c7;"></i> Carta Palang: Purata Peratus Kehadiran Unit (%)</div>
+              <div class="grk-chart-holder">
+                <canvas id="chart-bar-avg-pct"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 6: KAWALAN KHAS ADMIN ("sksb123")                             -->
+      <!-- ================================================================= -->
+      <div id="grk-tab-admin" class="grk-subpage">
+        <div class="grk-card" style="border:2px solid #a7f3d0;">
+          <div class="grk-card-head">
+            <div class="grk-card-title"><i class="fas fa-user-shield" style="color:#047857;"></i> Panel Kawalan Khas Admin i-GERKO</div>
+            <span style="background:#dcfce7;color:#15803d;padding:4px 10px;border-radius:20px;font-size:0.72rem;font-weight:700;">Akses Admin Disahkan</span>
+          </div>
+
+          <p style="font-size:0.8rem;color:#475569;margin-bottom:16px;">
+            Gunakan panel ini untuk menyelenggara pangkalan data keahlian murid dan laporan GERKO bagi sesi persekolahan baharu.
+          </p>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <div>
+                <strong style="color:#b91c1c;font-size:0.85rem;"><i class="fas fa-trash-alt"></i> Kosongkan Semua Rekod Pelaporan GERKO</strong>
+                <p style="font-size:0.74rem;color:#7f1d1d;">Memadam semua rekod penghantaran laporan dalam tab <code>Laporan_GERKO</code>.</p>
+              </div>
+              <button type="button" class="btn-grk-danger" style="padding:8px 14px;" onclick="resetGerkoDataAdmin('RESET_REPORTS')">
+                Reset Semua Laporan
+              </button>
+            </div>
+
+            <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <div>
+                <strong style="color:#92400e;font-size:0.85rem;"><i class="fas fa-users-slash"></i> Kosongkan Semua Senarai Ahli Murid GERKO</strong>
+                <p style="font-size:0.74rem;color:#78350f;">Memadam semua senarai murid dalam tab <code>Ahli_GERKO</code> sebelum muat naik Excel sesi baharu.</p>
+              </div>
+              <button type="button" class="btn-grk-danger" style="padding:8px 14px;" onclick="resetGerkoDataAdmin('RESET_MEMBERS')">
+                Reset Senarai Murid
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- TEMPLAT CETAKAN RASMI DOKUMENTASI ANALISIS i-GERKO -->
+<div id="grk-printable-doc">
+  <div class="grk-print-header">
+    <img src="https://iili.io/oKLjfAN.png" alt="Logo SKSB">
+    <div>
+      <h2 style="font-size:14.5pt;margin-bottom:2px;">LAPORAN ANALISIS &amp; DOKUMENTASI GERAK KERJA KOKURIKULUM (i-GERKO)</h2>
+      <p style="font-size:9.5pt;">SK SERUDONG BARU, TAWAU, SABAH | SESI PERSEKOLAHAN 2027</p>
+      <p id="grk-print-timestamp" style="font-size:8.5pt;color:#475569;margin-top:2px;"></p>
+    </div>
+  </div>
+
+  <div id="grk-print-kpis" class="grk-print-summary"></div>
+
+  <h4 style="font-size:10pt;margin:10px 0 4px;">A. RUMUSAN PRESTASI KEHADIRAN &amp; PELAPORAN MENGIKUT 14 UNIT KOKURIKULUM</h4>
+  <table class="grk-print-table">
+    <thead>
+      <tr>
+        <th>Bil</th>
+        <th>Bidang</th>
+        <th>Nama Unit</th>
+        <th>Ahli</th>
+        <th>Laporan (/24)</th>
+        <th>% Hantar</th>
+        <th>Purata Hadir (%)</th>
+        <th>OPR</th>
+      </tr>
+    </thead>
+    <tbody id="grk-print-units-tbody"></tbody>
+  </table>
+
+  <h4 style="font-size:10pt;margin:16px 0 4px;">B. LOG PENGHANTARAN PELAPORAN AKTIVITI GERKO</h4>
+  <table class="grk-print-table">
+    <thead>
+      <tr>
+        <th>Bil</th>
+        <th>Sesi</th>
+        <th>Tarikh</th>
+        <th>Unit</th>
+        <th>Tajuk Aktiviti</th>
+        <th>Guru Penasihat</th>
+        <th>Kehadiran</th>
+      </tr>
+    </thead>
+    <tbody id="grk-print-logs-tbody"></tbody>
+  </table>
+
+  <div style="margin-top:32px;display:flex;justify-content:space-between;font-size:9.5pt;">
+    <div>
+      <p>Disediakan oleh,</p><br><br>
+      <p>........................................................</p>
+      <p><strong>ADMIN / PENYELARAS GERKO</strong><br>Unit Kokurikulum, SK Serudong Baru</p>
+    </div>
+    <div>
+      <p>Disahkan oleh,</p><br><br>
+      <p>........................................................</p>
+      <p><strong>PENOLONG KANAN KOKURIKULUM</strong><br>SK Serudong Baru, Tawau</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  var GERKO_UNITS_MAP = {
+    'Unit Beruniform': ['Pengakap', 'Kadet Remaja Sekolah', 'Pandu Puteri Malaysia'],
+    'Kelab & Persatuan': ['Bahasa Melayu', 'Bahasa Inggeris', 'STEM', 'Pendidikan Islam', 'Rukun Negara', 'Pencegahan Jenayah', 'Kebudayaan'],
+    'Sukan & Permainan': ['Olahraga', 'Bola Tampar', 'Bola Jaring', 'Bola Sepak']
+  };
+
+  var ALL_14_UNITS = [
+    { cat: 'Unit Beruniform', name: 'Pengakap', color: '#059669' },
+    { cat: 'Unit Beruniform', name: 'Kadet Remaja Sekolah', color: '#10b981' },
+    { cat: 'Unit Beruniform', name: 'Pandu Puteri Malaysia', color: '#34d399' },
+    { cat: 'Kelab & Persatuan', name: 'Bahasa Melayu', color: '#1d4ed8' },
+    { cat: 'Kelab & Persatuan', name: 'Bahasa Inggeris', color: '#2563eb' },
+    { cat: 'Kelab & Persatuan', name: 'STEM', color: '#3b82f6' },
+    { cat: 'Kelab & Persatuan', name: 'Pendidikan Islam', color: '#0284c7' },
+    { cat: 'Kelab & Persatuan', name: 'Rukun Negara', color: '#0ea5e9' },
+    { cat: 'Kelab & Persatuan', name: 'Pencegahan Jenayah', color: '#6366f1' },
+    { cat: 'Kelab & Persatuan', name: 'Kebudayaan', color: '#8b5cf6' },
+    { cat: 'Sukan & Permainan', name: 'Olahraga', color: '#d97706' },
+    { cat: 'Sukan & Permainan', name: 'Bola Tampar', color: '#f59e0b' },
+    { cat: 'Sukan & Permainan', name: 'Bola Jaring', color: '#ea580c' },
+    { cat: 'Sukan & Permainan', name: 'Bola Sepak', color: '#dc2626' }
+  ];
+
+  // 24 Sesi GERKO mengikut Takwim Rasmi SKSB 2027
+  var GERKO_SESSIONS_2027 = [
+    { sesi: 'GERKO 1', tarikh: '2027-01-13', catatan: 'Penyelaras: UB Pengakap' },
+    { sesi: 'GERKO 2', tarikh: '2027-01-27', catatan: 'Penyelaras: UB KRS' },
+    { sesi: 'GERKO 3', tarikh: '2027-02-03', catatan: 'Penyelaras: UB PPM' },
+    { sesi: 'GERKO 4', tarikh: '2027-02-17', catatan: 'Penyelaras: UB Pengakap' },
+    { sesi: 'GERKO 5', tarikh: '2027-02-24', catatan: 'Penyelaras: UB KRS' },
+    { sesi: 'GERKO 6', tarikh: '2027-03-03', catatan: 'Penyelaras: UB PPM' },
+    { sesi: 'GERKO 7', tarikh: '2027-03-17', catatan: 'Penyelaras: UB Pengakap' },
+    { sesi: 'GERKO 8', tarikh: '2027-03-31', catatan: 'Penyelaras: UB KRS' },
+    { sesi: 'GERKO 9', tarikh: '2027-04-07', catatan: 'Penyelaras: UB PPM' },
+    { sesi: 'GERKO 10', tarikh: '2027-04-21', catatan: 'Penyelaras: UB Pengakap' },
+    { sesi: 'GERKO 11', tarikh: '2027-05-05', catatan: 'Penyelaras: UB KRS' },
+    { sesi: 'GERKO 12', tarikh: '2027-05-12', catatan: 'Penyelaras: UB PPM' },
+    { sesi: 'GERKO 13', tarikh: '2027-06-09', catatan: 'Penyelaras: UB Pengakap' },
+    { sesi: 'GERKO 14', tarikh: '2027-06-23', catatan: 'Penyelaras: UB KRS' },
+    { sesi: 'GERKO 15', tarikh: '2027-07-07', catatan: 'Penyelaras: UB PPM' },
+    { sesi: 'GERKO 16', tarikh: '2027-07-21', catatan: 'Penyelaras: UB Pengakap' },
+    { sesi: 'GERKO 17', tarikh: '2027-08-11', catatan: 'Penyelaras: UB KRS' },
+    { sesi: 'GERKO 18', tarikh: '2027-09-08', catatan: 'Penyelaras: UB PPM' },
+    { sesi: 'GERKO 19', tarikh: '2027-09-22', catatan: 'Penyelaras: UB Pengakap' },
+    { sesi: 'GERKO 20', tarikh: '2027-10-06', catatan: 'Penyelaras: UB KRS' },
+    { sesi: 'GERKO 21', tarikh: '2027-10-20', catatan: 'Penyelaras: UB PPM' },
+    { sesi: 'GERKO 22', tarikh: '2027-11-10', catatan: 'Penyelaras: UB Pengakap' },
+    { sesi: 'GERKO 23', tarikh: '2027-11-17', catatan: 'Penyelaras: UB KRS' },
+    { sesi: 'GERKO 24', tarikh: '2027-11-24', catatan: 'Penyelaras: UB PPM' }
+  ];
+
+  var grkLoaded = false;
+  var grkAdminUnlocked = false;
+  var grkAdminPwdCache = '';
+  var grkTakwimList = [];
+  var grkReportsList = [];
+  var grkMembersList = [];
+  var hebahanItems = [];
+  var hebahanIndex = 0;
+  var hebahanInterval = null;
+  var chartInstances = {};
+  var GRK_ANIM_LIST = ['grk-anim-zoom', 'grk-anim-flip', 'grk-anim-slide', 'grk-anim-glow'];
+
+  function initGerkoDashboard() {
+    var refInput = document.getElementById('hebahan-ref-date');
+    if (!refInput.value) {
+      var now = new Date();
+      var yyyy = now.getFullYear();
+      var mm = ('0' + (now.getMonth() + 1)).slice(-2);
+      var dd = ('0' + now.getDate()).slice(-2);
+      refInput.value = (yyyy === 2027) ? (yyyy + '-' + mm + '-' + dd) : '2027-01-25';
+    }
+
+    populateGerkoSessionDropdowns();
+    onRosterCategoryChange();
+    populateReportUnitOptions();
+    onGerkoSessionSelect();
+
+    if (!grkLoaded) {
+      fetchGerkoServerData();
+    } else {
+      refreshAllGerkoWidgets();
+    }
+  }
+
+  function fetchGerkoServerData() {
+    var statusEl = document.getElementById('grk-sync-status');
+    statusEl.innerHTML = '<i class="fas fa-sync fa-spin"></i> Menyegerak Data...';
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (res && res.status === 'success') {
+          grkTakwimList = res.takwim || [];
+          grkReportsList = res.reports || [];
+          grkMembersList = res.members || [];
+          grkLoaded = true;
+          statusEl.innerHTML = '<i class="fas fa-check-circle"></i> i-GERKO Aktif (' + grkReportsList.length + ' laporan)';
+          refreshAllGerkoWidgets();
+        } else {
+          statusEl.innerHTML = '<i class="fas fa-exclamation-triangle" style="color:#dc2626;"></i> Ralat Data';
+        }
+      })
+      .withFailureHandler(function() {
+        statusEl.innerHTML = '<i class="fas fa-exclamation-triangle" style="color:#dc2626;"></i> Gagal Sambung';
+      })
+      .getGerkoDashboardData();
+  }
+
+  function toggleGrkMobileSidebar(open) {
+    var sb = document.getElementById('grk-sidebar');
+    var bd = document.getElementById('grk-sidebar-backdrop');
+    if (open) { sb.classList.add('open'); bd.classList.add('open'); }
+    else { sb.classList.remove('open'); bd.classList.remove('open'); }
+  }
+
+  function switchGrkTab(tabName, btnEl) {
+    toggleGrkMobileSidebar(false);
+    var pages = document.querySelectorAll('#gerko-view .grk-subpage');
+    for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
+
+    var target = document.getElementById('grk-tab-' + tabName);
+    if (target) target.classList.add('active');
+
+    var btns = document.querySelectorAll('#grk-sidebar .grk-nav-btn');
+    for (var b = 0; b < btns.length; b++) btns[b].classList.remove('active');
+    if (btnEl) btnEl.classList.add('active');
+
+    if (tabName === 'overview' || tabName === 'analytics') {
+      renderGerkoCharts();
+    }
+  }
+
+  function jumpToGrkTab(tabName) {
+    var btn = document.querySelector('#grk-sidebar .grk-nav-btn[data-tab="' + tabName + '"]');
+    switchGrkTab(tabName, btn);
+    window.scrollTo(0, 0);
+  }
+
+  function onGrkRefDateChange() {
+    refreshHebahanSlider();
+    evaluateLateReportWarnings();
+  }
+
+  function refreshAllGerkoWidgets() {
+    refreshHebahanSlider();
+    var overdueCount = evaluateLateReportWarnings();
+    updateUnitMemberBadges();
+    updateGrkKpiCards(overdueCount);
+    renderLatestReportsPanel();
+    renderUnitMembersTable();
+    renderSubmissionsTable();
+    renderAnalyticsSummaryTable();
+    renderGerkoCharts();
+  }
+
+  function updateGrkKpiCards(overdueCount) {
+    document.getElementById('grk-kpi-members').textContent = grkMembersList.length;
+    document.getElementById('grk-kpi-reports').textContent = grkReportsList.length;
+
+    var sumH = 0, sumT = 0, oprCnt = 0;
+    for (var i = 0; i < grkReportsList.length; i++) {
+      sumH += Number(grkReportsList[i].hadir || 0);
+      sumT += Number(grkReportsList[i].jumlahAhli || 0);
+      if (grkReportsList[i].oprUrl) oprCnt++;
+    }
+    var avgPct = sumT > 0 ? Math.round((sumH / sumT) * 1000) / 10 : 0;
+    document.getElementById('grk-kpi-attendance').textContent = avgPct + '%';
+    document.getElementById('grk-kpi-opr').textContent = oprCnt;
+    document.getElementById('grk-kpi-overdue').textContent = overdueCount || 0;
+  }
+
+  // =========================================================================
+  // 1. PAPAN LED HEBAHAN AKTIVITI MINGGUAN (5 HARI SEBELUM & SEMASA TARIKH)
+  // =========================================================================
+  function parseYMD(str) {
+    var p = String(str || '').split('-');
+    if (p.length !== 3) return new Date();
+    return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  }
+
+  function refreshHebahanSlider() {
+    var refStr = document.getElementById('hebahan-ref-date').value || '2027-01-25';
+    var refDate = parseYMD(refStr);
+
+    hebahanItems = [];
+    for (var i = 0; i < grkTakwimList.length; i++) {
+      var act = grkTakwimList[i];
+      if (!act.tarikh) continue;
+      var actDate = parseYMD(act.tarikh);
+      var diffDays = Math.round((actDate - refDate) / (1000 * 60 * 60 * 24));
+      if (diffDays >= 0 && diffDays <= 5) {
+        hebahanItems.push({ activity: act, daysLeft: diffDays });
+      }
+    }
+
+    hebahanIndex = 0;
+    renderHebahanSlide();
+
+    if (hebahanInterval) clearInterval(hebahanInterval);
+    if (hebahanItems.length > 1) {
+      hebahanInterval = setInterval(function() {
+        hebahanIndex = (hebahanIndex + 1) % hebahanItems.length;
+        renderHebahanSlide();
+      }, 4600);
+    }
+  }
+
+  function stepHebahan(dir) {
+    if (hebahanItems.length <= 1) return;
+    hebahanIndex = (hebahanIndex + dir + hebahanItems.length) % hebahanItems.length;
+    renderHebahanSlide();
+  }
+
+  function getLedIconForUnit(unitStr) {
+    var u = String(unitStr || '');
+    if (u.indexOf('Beruniform') !== -1) return 'fa-campground';
+    if (u.indexOf('Kelab') !== -1) return 'fa-lightbulb';
+    if (u.indexOf('Sukan') !== -1) return 'fa-running';
+    return 'fa-calendar-check';
+  }
+
+  function renderHebahanSlide() {
+    var stage = document.getElementById('hebahan-stage');
+    var dotsEl = document.getElementById('hebahan-dots');
+
+    if (hebahanItems.length === 0) {
+      stage.innerHTML =
+        '<div class="grk-led-card grk-anim-zoom">' +
+          '<div class="grk-led-icon-box"><i class="fas fa-calendar-check"></i></div>' +
+          '<div>' +
+            '<div class="grk-led-act-name" style="font-size:1.05rem;">Tiada Aktiviti Dalam Tempoh 5 Hari Terdekat</div>' +
+            '<p style="font-size:0.78rem;color:#a7f3d0;">Semua aktiviti Takwim Kokurikulum berada di luar julat 5 hari daripada tarikh rujukan yang dipilih.</p>' +
+          '</div>' +
+        '</div>';
+      dotsEl.innerHTML = '';
+      return;
+    }
+
+    var item = hebahanItems[hebahanIndex];
+    var act = item.activity;
+    var animCls = GRK_ANIM_LIST[hebahanIndex % GRK_ANIM_LIST.length];
+    var iconCls = getLedIconForUnit(act.unit);
+
+    var countdownBadge = item.daysLeft === 0
+      ? '<span class="grk-badge-today"><i class="fas fa-bolt"></i> BERLANGSUNG HARI INI</span>'
+      : '<span class="grk-badge-soon"><i class="fas fa-hourglass-half"></i> ' + item.daysLeft + ' HARI LAGI</span>';
+
+    stage.innerHTML =
+      '<div class="grk-led-card ' + animCls + '">' +
+        '<div class="grk-led-icon-box"><i class="fas ' + iconCls + '"></i></div>' +
+        '<div style="flex:1;min-width:0;">' +
+          '<div class="grk-led-badges">' +
+            countdownBadge +
+            '<span class="grk-badge-cat"><i class="fas fa-layer-group"></i> ' + escapeGrkHtml(act.unit || 'Umum / Sekolah') + '</span>' +
+          '</div>' +
+          '<div class="grk-led-act-name">' + escapeGrkHtml(act.tajuk) + '</div>' +
+          '<div class="grk-led-meta">' +
+            '<span><i class="fas fa-calendar-alt" style="color:#34d399;"></i> <strong>Tarikh:</strong> ' + formatGrkDate(act.tarikh) + '</span>' +
+            '<span><i class="fas fa-user-tie" style="color:#fde047;"></i> <strong>Penyelaras:</strong> ' + escapeGrkHtml(act.penyelaras || 'Unit Kokurikulum') + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    var dotsHtml = '';
+    for (var d = 0; d < hebahanItems.length; d++) {
+      dotsHtml += '<button type="button" class="grk-led-dot-btn ' + (d === hebahanIndex ? 'active' : '') + '" onclick="hebahanIndex=' + d + ';renderHebahanSlide();"></button>';
+    }
+    dotsEl.innerHTML = dotsHtml;
+  }
+
+  // =========================================================================
+  // 2. AMARAN MERAH (WARNING > 10 HARI SELEPAS AKTIVITI GERKO DIADAKAN)
+  // =========================================================================
+  function evaluateLateReportWarnings() {
+    var refStr = document.getElementById('hebahan-ref-date').value || '2027-01-25';
+    var refDate = parseYMD(refStr);
+    var overdueItems = [];
+
+    for (var s = 0; s < GERKO_SESSIONS_2027.length; s++) {
+      var sess = GERKO_SESSIONS_2027[s];
+      var sessDate = parseYMD(sess.tarikh);
+      var daysPassed = Math.floor((refDate - sessDate) / (1000 * 60 * 60 * 24));
+
+      if (daysPassed > 10) {
+        for (var u = 0; u < ALL_14_UNITS.length; u++) {
+          var unitObj = ALL_14_UNITS[u];
+          var submitted = grkReportsList.some(function(r) {
+            return r.sesi === sess.sesi && r.unit === unitObj.name;
+          });
+          if (!submitted) {
+            overdueItems.push({
+              sesi: sess.sesi,
+              tarikh: sess.tarikh,
+              daysPassed: daysPassed,
+              kategori: unitObj.cat,
+              unit: unitObj.name
+            });
+          }
+        }
+      }
+    }
+
+    var box = document.getElementById('gerko-warning-box');
+    var listEl = document.getElementById('gerko-warning-list');
+    var countBadge = document.getElementById('warning-count-badge');
+
+    if (overdueItems.length === 0) {
+      box.style.display = 'none';
+      return 0;
+    }
+
+    box.style.display = 'block';
+    countBadge.textContent = overdueItems.length + ' Unit Tertunggak';
+
+    var html = '';
+    for (var i = 0; i < overdueItems.length; i++) {
+      var ov = overdueItems[i];
+      html += '<div class="grk-warn-card">' +
+        '<div>' +
+          '<strong><i class="fas fa-bell"></i> ' + escapeGrkHtml(ov.unit) + ' — ' + ov.sesi + '</strong>' +
+          '<span>Lewat ' + ov.daysPassed + ' hari (Tarikh Sesi: ' + formatGrkDate(ov.tarikh) + ')</span>' +
+        '</div>' +
+        '<button type="button" class="btn-warn-act" onclick="prefillGerkoReport(\'' + ov.sesi + '\',\'' + ov.kategori + '\',\'' + ov.unit + '\')">' +
+          'Isi Laporan' +
+        '</button>' +
+      '</div>';
+    }
+    listEl.innerHTML = html;
+    return overdueItems.length;
+  }
+
+  // =========================================================================
+  // 3. SENARAI MURID 14 UNIT & JANA TEMPLAT / MUAT NAIK EXCEL (.XLSX)
+  // =========================================================================
+  function updateUnitMemberBadges() {
+    for (var i = 0; i < ALL_14_UNITS.length; i++) {
+      var uName = ALL_14_UNITS[i].name;
+      var cnt = grkMembersList.filter(function(m) { return m.unit === uName; }).length;
+      var el = document.getElementById('cnt-' + uName);
+      if (el) el.textContent = cnt + ' ahli';
+    }
+  }
+
+  function openGrkUnitRoster(kategori, unitName) {
+    jumpToGrkTab('members');
+    document.getElementById('roster-cat-select').value = kategori;
+    onRosterCategoryChange();
+    document.getElementById('roster-unit-select').value = unitName;
+    renderUnitMembersTable();
+  }
+
+  function onRosterCategoryChange() {
+    var cat = document.getElementById('roster-cat-select').value;
+    var units = GERKO_UNITS_MAP[cat] || [];
+    var sel = document.getElementById('roster-unit-select');
+    var html = '';
+    for (var i = 0; i < units.length; i++) {
+      html += '<option value="' + units[i] + '">' + units[i] + '</option>';
+    }
+    sel.innerHTML = html;
+    renderUnitMembersTable();
+  }
+
+  function renderUnitMembersTable() {
+    var tbody = document.getElementById('members-table-tbody');
+    var unitName = document.getElementById('roster-unit-select').value;
+    var q = (document.getElementById('grk-global-search').value || '').toLowerCase().trim();
+
+    var list = grkMembersList.filter(function(m) {
+      if (unitName && m.unit !== unitName) return false;
+      if (q && (m.nama + ' ' + m.kelas + ' ' + m.unit + ' ' + m.jawatan).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+
+    document.getElementById('roster-badge-total').textContent = list.length + ' Murid (' + (unitName || '') + ')';
+
+    if (list.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:22px;color:#64748b;">Tiada nama murid bagi unit ini. Sila tambah secara individu atau muat naik fail Excel (.XLSX).</td></tr>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      html += '<tr>' +
+        '<td><strong>' + (i + 1) + '</strong></td>' +
+        '<td><strong>' + escapeGrkHtml(m.nama) + '</strong></td>' +
+        '<td>' + escapeGrkHtml(m.kelas) + '</td>' +
+        '<td>' + escapeGrkHtml(m.jantina) + '</td>' +
+        '<td>' + escapeGrkHtml(m.unit) + '</td>' +
+        '<td><span style="background:#d1fae5;color:#065f46;padding:2px 9px;border-radius:12px;font-size:0.71rem;font-weight:700;">' + escapeGrkHtml(m.jawatan) + '</span></td>' +
+        '<td><button type="button" class="btn-grk-danger" onclick="removeMemberWithCheck(\'' + m.id + '\')"><i class="fas fa-trash"></i></button></td>' +
+      '</tr>';
+    }
+    tbody.innerHTML = html;
+  }
+
+  function submitAddMember(e) {
+    e.preventDefault();
+    var kat = document.getElementById('roster-cat-select').value;
+    var unt = document.getElementById('roster-unit-select').value;
+    var btn = document.getElementById('btn-add-mem');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-plus-circle"></i> Simpan Nama Murid';
+        if (res && res.status === 'success' && res.member) {
+          grkMembersList.push(res.member);
+          document.getElementById('mem-nama').value = '';
+          document.getElementById('mem-kelas').value = '';
+          refreshAllGerkoWidgets();
+        } else {
+          alert(res ? res.message : 'Gagal menambah murid.');
+        }
+      })
+      .addGerkoMember({
+        kategori: kat,
+        unit: unt,
+        nama: document.getElementById('mem-nama').value,
+        kelas: document.getElementById('mem-kelas').value,
+        jantina: document.getElementById('mem-jantina').value,
+        jawatan: document.getElementById('mem-jawatan').value
+      });
+  }
+
+  function downloadGerkoExcelTemplate() {
+    if (typeof XLSX === 'undefined') {
+      alert('Pustaka Excel masih dimuatkan. Sila cuba sebentar lagi.');
+      return;
+    }
+
+    var currentCat = document.getElementById('roster-cat-select').value || 'Unit Beruniform';
+    var currentUnit = document.getElementById('roster-unit-select').value || 'Pengakap';
+
+    var templateData = [
+      ['Kategori', 'Nama_Unit', 'Nama_Murid', 'Tahun_Kelas', 'Jantina', 'Jawatan'],
+      [currentCat, currentUnit, 'CONTOH: AHMAD DANIEL BIN ABDULLAH', '5 BESTARI', 'Lelaki', 'Pengerusi'],
+      [currentCat, currentUnit, 'CONTOH: NUR AISYAH BINTI KAMAL', '5 BESTARI', 'Perempuan', 'Ahli Biasa']
+    ];
+
+    var guideData = [
+      ['PANDUAN PENGISIAN TEMPLAT SENARAI MURID i-GERKO SKSB'],
+      ['1. Sila isi senarai murid pada tab "Senarai_Murid" mengikut ejaan Nama_Unit yang tepat seperti di bawah:'],
+      [''],
+      ['Kategori (Lajur A)', 'Pilihan Nama_Unit Yang Sah (Lajur B)'],
+      ['Unit Beruniform', 'Pengakap'],
+      ['Unit Beruniform', 'Kadet Remaja Sekolah'],
+      ['Unit Beruniform', 'Pandu Puteri Malaysia'],
+      ['Kelab & Persatuan', 'Bahasa Melayu'],
+      ['Kelab & Persatuan', 'Bahasa Inggeris'],
+      ['Kelab & Persatuan', 'STEM'],
+      ['Kelab & Persatuan', 'Pendidikan Islam'],
+      ['Kelab & Persatuan', 'Rukun Negara'],
+      ['Kelab & Persatuan', 'Pencegahan Jenayah'],
+      ['Kelab & Persatuan', 'Kebudayaan'],
+      ['Sukan & Permainan', 'Olahraga'],
+      ['Sukan & Permainan', 'Bola Tampar'],
+      ['Sukan & Permainan', 'Bola Jaring'],
+      ['Sukan & Permainan', 'Bola Sepak'],
+      [''],
+      ['2. Padam baris CONTOH sebelum memuat naik fail ke dalam sistem i-GERKO.']
+    ];
+
+    var wb = XLSX.utils.book_new();
+    var ws1 = XLSX.utils.aoa_to_sheet(templateData);
+    ws1['!cols'] = [{ wch: 22 }, { wch: 25 }, { wch: 38 }, { wch: 16 }, { wch: 14 }, { wch: 18 }];
+    var ws2 = XLSX.utils.aoa_to_sheet(guideData);
+    ws2['!cols'] = [{ wch: 26 }, { wch: 42 }];
+
+    XLSX.utils.book_append_sheet(wb, ws1, 'Senarai_Murid');
+    XLSX.utils.book_append_sheet(wb, ws2, 'Panduan_Unit');
+
+    XLSX.writeFile(wb, 'Templat_Senarai_Murid_iGERKO_SKSB.xlsx');
+  }
+
+  function matchOfficialUnit(rawUnit, fallbackCat, fallbackUnit) {
+    var clean = String(rawUnit || '').trim().toLowerCase();
+    if (!clean) return { cat: fallbackCat, unit: fallbackUnit };
+
+    for (var i = 0; i < ALL_14_UNITS.length; i++) {
+      if (ALL_14_UNITS[i].name.toLowerCase() === clean) {
+        return { cat: ALL_14_UNITS[i].cat, unit: ALL_14_UNITS[i].name };
+      }
+    }
+    if (clean === 'krs') return { cat: 'Unit Beruniform', unit: 'Kadet Remaja Sekolah' };
+    if (clean === 'ppm' || clean.indexOf('pandu puteri') !== -1) return { cat: 'Unit Beruniform', unit: 'Pandu Puteri Malaysia' };
+    if (clean === 'bm') return { cat: 'Kelab & Persatuan', unit: 'Bahasa Melayu' };
+    if (clean === 'bi') return { cat: 'Kelab & Persatuan', unit: 'Bahasa Inggeris' };
+    if (clean === 'pai' || clean.indexOf('islam') !== -1) return { cat: 'Kelab & Persatuan', unit: 'Pendidikan Islam' };
+
+    return { cat: fallbackCat, unit: String(rawUnit).trim() };
+  }
+
+  function handleGerkoExcelUpload(inputEl) {
+    if (!inputEl.files || !inputEl.files[0]) return;
+    var file = inputEl.files[0];
+
+    var btn = document.getElementById('btn-trigger-xlsx');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Membaca Fail Excel...';
+
+    var fallbackCat = document.getElementById('roster-cat-select').value;
+    var fallbackUnit = document.getElementById('roster-unit-select').value;
+
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        var data = new Uint8Array(e.target.result);
+        var workbook = XLSX.read(data, { type: 'array' });
+        var firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+        var jsonRows = XLSX.utils.sheet_to_json(firstSheet, { defval: '' });
+
+        var parsedPayload = [];
+        for (var i = 0; i < jsonRows.length; i++) {
+          var row = jsonRows[i];
+          var nama = String(row['Nama_Murid'] || row['Nama Murid'] || row['NAMA MURID'] || row['Nama'] || '').trim();
+          if (!nama || nama.toUpperCase().indexOf('CONTOH:') === 0) continue;
+
+          var rawUnit = row['Nama_Unit'] || row['Nama Unit'] || row['Unit'] || fallbackUnit;
+          var matched = matchOfficialUnit(rawUnit, fallbackCat, fallbackUnit);
+
+          parsedPayload.push({
+            kategori: matched.cat,
+            unit: matched.unit,
+            nama: nama,
+            kelas: String(row['Tahun_Kelas'] || row['Tahun / Kelas'] || row['Kelas'] || '').trim(),
+            jantina: String(row['Jantina'] || 'Lelaki').trim(),
+            jawatan: String(row['Jawatan'] || 'Ahli Biasa').trim()
+          });
+        }
+
+        if (parsedPayload.length === 0) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-file-upload"></i> Muat Naik Fail .XLSX';
+          inputEl.value = '';
+          alert('Tiada rekod nama murid ditemui! Pastikan anda mengisi lajur "Nama_Murid" menggunakan templat yang disediakan.');
+          return;
+        }
+
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan ' + parsedPayload.length + ' Murid...';
+
+        google.script.run
+          .withSuccessHandler(function(res) {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-file-upload"></i> Muat Naik Fail .XLSX';
+            inputEl.value = '';
+            if (res && res.status === 'success') {
+              grkMembersList = grkMembersList.concat(res.members || []);
+              refreshAllGerkoWidgets();
+              alert('Berjaya! Seramai ' + res.count + ' orang murid telah dimasukkan secara automatik ke dalam sistem i-GERKO.');
+            } else {
+              alert(res ? res.message : 'Gagal memuat naik senarai murid.');
+            }
+          })
+          .withFailureHandler(function() {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-file-upload"></i> Muat Naik Fail .XLSX';
+            inputEl.value = '';
+            alert('Ralat sambungan semasa memuat naik senarai murid.');
+          })
+          .addGerkoMembersBulk(parsedPayload);
+
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-file-upload"></i> Muat Naik Fail .XLSX';
+        inputEl.value = '';
+        alert('Ralat membaca fail Excel: ' + err.message);
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function removeMemberWithCheck(memberId) {
+    if (!confirm('Padam nama murid ini daripada senarai unit?')) return;
+    grkMembersList = grkMembersList.filter(function(m) { return m.id !== memberId; });
+    refreshAllGerkoWidgets();
+    google.script.run.deleteGerkoMember(memberId);
+  }
+
+  // =========================================================================
+  // 4. BORANG PELAPORAN GERKO & SENARAI PENGHANTARAN
+  // =========================================================================
+  function populateGerkoSessionDropdowns() {
+    var sel = document.getElementById('rpt-sesi');
+    var filterSel = document.getElementById('sub-sesi-filter');
+    var html = '';
+    var fHtml = '<option value="ALL">Semua Sesi (GERKO 1–24)</option>';
+
+    for (var i = 0; i < GERKO_SESSIONS_2027.length; i++) {
+      var s = GERKO_SESSIONS_2027[i];
+      html += '<option value="' + s.sesi + '" data-tarikh="' + s.tarikh + '">' + s.sesi + ' (' + formatGrkDate(s.tarikh) + ' — ' + s.catatan + ')</option>';
+      fHtml += '<option value="' + s.sesi + '">' + s.sesi + ' (' + formatGrkDate(s.tarikh) + ')</option>';
+    }
+    sel.innerHTML = html;
+    filterSel.innerHTML = fHtml;
+  }
+
+  function onGerkoSessionSelect() {
+    var sel = document.getElementById('rpt-sesi');
+    if (!sel || sel.selectedIndex < 0) return;
+    var opt = sel.options[sel.selectedIndex];
+    if (opt && opt.getAttribute('data-tarikh')) {
+      document.getElementById('rpt-tarikh').value = opt.getAttribute('data-tarikh');
+    }
+  }
+
+  function populateReportUnitOptions() {
+    var cat = document.getElementById('rpt-kategori').value;
+    var units = GERKO_UNITS_MAP[cat] || [];
+    var unitSel = document.getElementById('rpt-unit');
+    var html = '';
+    for (var i = 0; i < units.length; i++) {
+      html += '<option value="' + units[i] + '">' + units[i] + '</option>';
+    }
+    unitSel.innerHTML = html;
+    autoFillUnitTotalMembers();
+  }
+
+  function autoFillUnitTotalMembers() {
+    var unit = document.getElementById('rpt-unit').value;
+    var count = grkMembersList.filter(function(m) { return m.unit === unit; }).length;
+    if (count > 0) {
+      document.getElementById('rpt-jumlah-ahli').value = count;
+    }
+    updateAttendancePercentPreview();
+  }
+
+  function updateAttendancePercentPreview() {
+    var hadir = Number(document.getElementById('rpt-hadir').value || 0);
+    var total = Number(document.getElementById('rpt-jumlah-ahli').value || 0);
+    var pct = total > 0 ? Math.round((hadir / total) * 1000) / 10 : 0;
+    document.getElementById('rpt-percent-preview').textContent = pct + '% (' + hadir + ' / ' + total + ' murid)';
+  }
+
+  function prefillGerkoReport(sesi, kategori, unit) {
+    jumpToGrkTab('report');
+    document.getElementById('rpt-sesi').value = sesi;
+    onGerkoSessionSelect();
+    document.getElementById('rpt-kategori').value = kategori;
+    populateReportUnitOptions();
+    document.getElementById('rpt-unit').value = unit;
+    autoFillUnitTotalMembers();
+  }
+
+  function submitGerkoReportForm(e) {
+    e.preventDefault();
+    var fileInput = document.getElementById('rpt-opr-file');
+    var file = (fileInput.files && fileInput.files[0]) ? fileInput.files[0] : null;
+
+    if (file) {
+      var allowed = ['application/pdf', 'image/jpeg', 'image/png'];
+      if (allowed.indexOf(file.type) === -1) {
+        alert('Format fail OPR tidak sah! Hanya PDF, JPEG dan PNG sahaja diterima.');
+        return;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        alert('Saiz fail OPR melebihi had 10MB.');
+        return;
+      }
+    }
+
+    var btn = document.getElementById('btn-submit-gerko-rpt');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menghantar Laporan & Memuat Naik OPR...';
+
+    var tempatVal = document.getElementById('rpt-tempat').value.trim();
+    var ringkasanFull = (tempatVal ? '[Lokasi: ' + tempatVal + '] ' : '') + document.getElementById('rpt-ringkasan').value.trim();
+
+    var payload = {
+      sesi: document.getElementById('rpt-sesi').value,
+      tarikh: document.getElementById('rpt-tarikh').value,
+      kategori: document.getElementById('rpt-kategori').value,
+      unit: document.getElementById('rpt-unit').value,
+      tajuk: document.getElementById('rpt-tajuk').value.trim(),
+      guru: document.getElementById('rpt-guru').value.trim(),
+      hadir: document.getElementById('rpt-hadir').value,
+      jumlahAhli: document.getElementById('rpt-jumlah-ahli').value,
+      ringkasan: ringkasanFull,
+      fileData: null
+    };
+
+    var sendReport = function() {
+      google.script.run
+        .withSuccessHandler(function(res) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-paper-plane"></i> Hantar Laporan GERKO & Simpan Rekod';
+          if (res && res.status === 'success' && res.report) {
+            grkReportsList.push(res.report);
+            document.getElementById('form-gerko-report').reset();
+            onGerkoSessionSelect();
+            populateReportUnitOptions();
+            document.getElementById('grk-sync-status').innerHTML = '<i class="fas fa-check-circle"></i> i-GERKO Aktif (' + grkReportsList.length + ' laporan)';
+            refreshAllGerkoWidgets();
+            jumpToGrkTab('submissions');
+            alert('Laporan GERKO berjaya dihantar dan direkodkan!');
+          } else {
+            alert(res ? res.message : 'Gagal menghantar laporan.');
+          }
+        })
+        .withFailureHandler(function() {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-paper-plane"></i> Hantar Laporan GERKO & Simpan Rekod';
+          alert('Ralat sambungan semasa menghantar laporan.');
+        })
+        .submitGerkoReport(payload);
+    };
+
+    if (file) {
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        payload.fileData = {
+          fileName: file.name,
+          mimeType: file.type,
+          base64Data: ev.target.result.split(',')[1]
+        };
+        sendReport();
+      };
+      reader.readAsDataURL(file);
+    } else {
+      sendReport();
+    }
+  }
+
+  function renderLatestReportsPanel() {
+    var box = document.getElementById('grk-latest-reports-box');
+    if (grkReportsList.length === 0) {
+      box.innerHTML = '<div style="text-align:center;padding:28px 12px;color:#64748b;font-size:0.8rem;">' +
+        '<i class="fas fa-folder-open" style="font-size:2rem;color:#94a3b8;margin-bottom:8px;display:block;"></i>' +
+        'Belum ada laporan GERKO dihantar. Klik <strong>Isi Pelaporan GERKO</strong> untuk menghantar laporan pertama.' +
+      '</div>';
+      return;
+    }
+
+    var latest = grkReportsList.slice().reverse().slice(0, 5);
+    var html = '<div style="display:flex;flex-direction:column;gap:10px;">';
+    for (var i = 0; i < latest.length; i++) {
+      var r = latest[i];
+      html += '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #059669;border-radius:12px;padding:10px 12px;">' +
+        '<div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:3px;">' +
+          '<strong style="font-size:0.8rem;color:#0f172a;">' + escapeGrkHtml(r.unit) + ' (' + escapeGrkHtml(r.sesi) + ')</strong>' +
+          '<span style="font-size:0.7rem;font-weight:700;color:#059669;">' + r.peratus + '% Hadir</span>' +
+        '</div>' +
+        '<div style="font-size:0.74rem;color:#334155;margin-bottom:4px;">' + escapeGrkHtml(r.tajuk) + '</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;font-size:0.68rem;color:#64748b;">' +
+          '<span><i class="fas fa-calendar-day"></i> ' + formatGrkDate(r.tarikh) + '</span>' +
+          (r.oprUrl ? '<a href="' + r.oprUrl + '" target="_blank" style="color:#0284c7;font-weight:700;text-decoration:none;"><i class="fas fa-paperclip"></i> Lihat OPR</a>' : '<span>Tiada OPR</span>') +
+        '</div>' +
+      '</div>';
+    }
+    html += '</div>';
+    box.innerHTML = html;
+  }
+
+  function renderSubmissionsTable() {
+    var tbody = document.getElementById('submissions-table-tbody');
+    var q = (document.getElementById('grk-global-search').value || '').toLowerCase().trim();
+    var sesiF = document.getElementById('sub-sesi-filter').value;
+    var catF = document.getElementById('sub-cat-filter').value;
+
+    var filtered = grkReportsList.filter(function(r) {
+      if (sesiF !== 'ALL' && r.sesi !== sesiF) return false;
+      if (catF !== 'ALL' && r.kategori !== catF) return false;
+      if (q && (r.sesi + ' ' + r.unit + ' ' + r.tajuk + ' ' + r.guru + ' ' + r.tarikh).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="10" style="text-align:center;padding:24px;color:#64748b;">Tiada rekod penghantaran laporan ditemui.</td></tr>';
+      return;
+    }
+
+    var html = '';
+    var rev = filtered.slice().reverse();
+    for (var i = 0; i < rev.length; i++) {
+      var r = rev[i];
+      var oprCell = r.oprUrl
+        ? '<a href="' + r.oprUrl + '" target="_blank" style="background:#dcfce7;color:#15803d;padding:4px 9px;border-radius:8px;text-decoration:none;font-weight:700;font-size:0.72rem;display:inline-flex;align-items:center;gap:4px;"><i class="fas fa-file-check"></i> OPR</a>'
+        : '<span style="color:#94a3b8;font-size:0.72rem;">Tiada</span>';
+
+      html += '<tr>' +
+        '<td><strong>' + (i + 1) + '</strong></td>' +
+        '<td><span style="background:#e0f2fe;color:#0369a1;padding:3px 8px;border-radius:8px;font-weight:700;font-size:0.72rem;white-space:nowrap;">' + escapeGrkHtml(r.sesi) + '</span></td>' +
+        '<td style="white-space:nowrap;">' + formatGrkDate(r.tarikh) + '</td>' +
+        '<td><strong>' + escapeGrkHtml(r.unit) + '</strong><br><small style="color:#64748b;">' + escapeGrkHtml(r.kategori) + '</small></td>' +
+        '<td>' + escapeGrkHtml(r.tajuk) + '</td>' +
+        '<td>' + escapeGrkHtml(r.guru) + '</td>' +
+        '<td style="white-space:nowrap;"><strong>' + r.hadir + '/' + r.jumlahAhli + '</strong> (' + r.peratus + '%)</td>' +
+        '<td>' + oprCell + '</td>' +
+        '<td><span style="background:#dcfce7;color:#15803d;padding:3px 9px;border-radius:20px;font-weight:700;font-size:0.7rem;">Selesai</span></td>' +
+        '<td><button type="button" class="btn-grk-danger" onclick="deleteGerkoReportWithAdmin(\'' + r.id + '\')"><i class="fas fa-trash"></i></button></td>' +
+      '</tr>';
+    }
+    tbody.innerHTML = html;
+  }
+
+  function handleGrkGlobalSearch() {
+    renderUnitMembersTable();
+    renderSubmissionsTable();
+  }
+
+  // =========================================================================
+  // 5. ANALISIS, GRAF, CETAKAN DOKUMENTASI & MUAT TURUN CSV
+  // =========================================================================
+  function computeUnitAnalyticsRows() {
+    return ALL_14_UNITS.map(function(uObj) {
+      var memCnt = grkMembersList.filter(function(m) { return m.unit === uObj.name; }).length;
+      var uReps = grkReportsList.filter(function(r) { return r.unit === uObj.name; });
+      var repCnt = uReps.length;
+      var subPct = Math.round((repCnt / 24) * 1000) / 10;
+
+      var sH = 0, sT = 0, oprC = 0;
+      for (var i = 0; i < uReps.length; i++) {
+        sH += Number(uReps[i].hadir || 0);
+        sT += Number(uReps[i].jumlahAhli || 0);
+        if (uReps[i].oprUrl) oprC++;
+      }
+      var avgAtt = sT > 0 ? Math.round((sH / sT) * 1000) / 10 : 0;
+
+      return {
+        cat: uObj.cat,
+        unit: uObj.name,
+        color: uObj.color,
+        members: memCnt,
+        reports: repCnt,
+        subPct: subPct,
+        sumHadir: sH,
+        avgAtt: avgAtt,
+        oprCount: oprC
+      };
+    });
+  }
+
+  function renderAnalyticsSummaryTable() {
+    var rows = computeUnitAnalyticsRows();
+    var tbody = document.getElementById('grk-analytics-summary-tbody');
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      html += '<tr>' +
+        '<td>' + (i + 1) + '</td>' +
+        '<td>' + escapeGrkHtml(r.cat) + '</td>' +
+        '<td><strong style="color:' + r.color + ';">' + escapeGrkHtml(r.unit) + '</strong></td>' +
+        '<td><strong>' + r.members + '</strong></td>' +
+        '<td><strong>' + r.reports + ' / 24</strong></td>' +
+        '<td>' + r.subPct + '%</td>' +
+        '<td><span style="background:#d1fae5;color:#065f46;padding:2px 8px;border-radius:12px;font-weight:700;">' + r.avgAtt + '%</span></td>' +
+        '<td>' + r.oprCount + ' fail</td>' +
+      '</tr>';
+    }
+    tbody.innerHTML = html;
+  }
+
+  function renderGerkoCharts() {
+    if (typeof Chart === 'undefined') return;
+    var stats = computeUnitAnalyticsRows();
+
+    var labels = stats.map(function(s) { return s.unit; });
+    var colors = stats.map(function(s) { return s.color; });
+    var attCounts = stats.map(function(s) { return s.sumHadir; });
+    var attPcts = stats.map(function(s) { return s.avgAtt; });
+    var repCounts = stats.map(function(s) { return s.reports; });
+
+    var categories = ['Unit Beruniform', 'Kelab & Persatuan', 'Sukan & Permainan'];
+    var catColors = ['#059669', '#0284c7', '#d97706'];
+    var catAtt = [0, 0, 0];
+    var catRep = [0, 0, 0];
+
+    for (var i = 0; i < grkReportsList.length; i++) {
+      var idx = categories.indexOf(grkReportsList[i].kategori);
+      if (idx !== -1) {
+        catAtt[idx] += Number(grkReportsList[i].hadir || 0);
+        catRep[idx] += 1;
+      }
+    }
+    var hasCatAtt = catAtt.some(function(v) { return v > 0; });
+    var hasCatRep = catRep.some(function(v) { return v > 0; });
+
+    destroyChartIfExists('barAtt');
+    chartInstances.barAtt = new Chart(document.getElementById('chart-bar-attendance'), {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{ label: 'Jumlah Kehadiran', data: attCounts, backgroundColor: colors, borderRadius: 6 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                var idx = ctx.dataIndex;
+                return 'Hadir: ' + attCounts[idx] + ' murid (Purata ' + attPcts[idx] + '%)';
+              }
+            }
+          }
+        },
+        scales: {
+          x: { ticks: { font: { size: 9 }, maxRotation: 45, minRotation: 35 } },
+          y: { beginAtZero: true, ticks: { precision: 0 } }
+        }
+      }
+    });
+
+    destroyChartIfExists('pieAtt');
+    chartInstances.pieAtt = new Chart(document.getElementById('chart-pie-attendance'), {
+      type: 'doughnut',
+      data: {
+        labels: categories,
+        datasets: [{ data: hasCatAtt ? catAtt : [1, 1, 1], backgroundColor: catColors, borderWidth: 2, borderColor: '#fff' }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '58%',
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                var tot = catAtt.reduce(function(a, b) { return a + b; }, 0);
+                var v = catAtt[ctx.dataIndex];
+                var p = tot > 0 ? Math.round((v / tot) * 1000) / 10 : 0;
+                return ctx.label + ': ' + v + ' kehadiran (' + p + '%)';
+              }
+            }
+          }
+        }
+      }
+    });
+
+    destroyChartIfExists('barSub');
+    chartInstances.barSub = new Chart(document.getElementById('chart-bar-submissions'), {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{ label: 'Laporan Dihantar', data: repCounts, backgroundColor: colors, borderRadius: 6 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: function(ctx) {
+                var v = ctx.parsed.y || 0;
+                return 'Dihantar: ' + v + ' / 24 sesi (' + (Math.round((v / 24) * 1000) / 10) + '%)';
+              }
+            }
+          }
+        },
+        scales: {
+          x: { ticks: { font: { size: 9 }, maxRotation: 45, minRotation: 35 } },
+          y: { beginAtZero: true, max: 24, ticks: { precision: 0 } }
+        }
+      }
+    });
+
+    destroyChartIfExists('pieSub');
+    var pieSubCanvas = document.getElementById('chart-pie-submissions');
+    if (pieSubCanvas) {
+      chartInstances.pieSub = new Chart(pieSubCanvas, {
+        type: 'pie',
+        data: {
+          labels: categories,
+          datasets: [{ data: hasCatRep ? catRep : [1, 1, 1], backgroundColor: catColors, borderWidth: 2, borderColor: '#fff' }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    destroyChartIfExists('barAvgPct');
+    var avgCanvas = document.getElementById('chart-bar-avg-pct');
+    if (avgCanvas) {
+      chartInstances.barAvgPct = new Chart(avgCanvas, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{ label: 'Purata Kehadiran (%)', data: attPcts, backgroundColor: colors, borderRadius: 6 }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { font: { size: 9 }, maxRotation: 45, minRotation: 35 } },
+            y: { beginAtZero: true, max: 100 }
+          }
+        }
+      });
+    }
+  }
+
+  function destroyChartIfExists(key) {
+    if (chartInstances[key]) {
+      chartInstances[key].destroy();
+      chartInstances[key] = null;
+    }
+  }
+
+  function printOfficialGerkoDoc() {
+    var now = new Date();
+    document.getElementById('grk-print-timestamp').textContent = 'Tarikh Dijana: ' + now.toLocaleDateString('ms-MY') + ' ' + now.toLocaleTimeString('ms-MY');
+
+    document.getElementById('grk-print-kpis').innerHTML =
+      '<div class="grk-print-box"><strong style="font-size:13pt;">' + document.getElementById('grk-kpi-members').textContent + '</strong><br><small>Ahli Berdaftar</small></div>' +
+      '<div class="grk-print-box"><strong style="font-size:13pt;">' + document.getElementById('grk-kpi-reports').textContent + '</strong><br><small>Laporan Dihantar</small></div>' +
+      '<div class="grk-print-box"><strong style="font-size:13pt;">' + document.getElementById('grk-kpi-attendance').textContent + '</strong><br><small>Purata Kehadiran</small></div>' +
+      '<div class="grk-print-box"><strong style="font-size:13pt;">' + document.getElementById('grk-kpi-opr').textContent + '</strong><br><small>Lampiran OPR</small></div>';
+
+    var stats = computeUnitAnalyticsRows();
+    var uHtml = '';
+    for (var i = 0; i < stats.length; i++) {
+      var s = stats[i];
+      uHtml += '<tr><td>' + (i + 1) + '</td><td>' + s.cat + '</td><td><strong>' + s.unit + '</strong></td><td>' + s.members + '</td><td>' + s.reports + '/24</td><td>' + s.subPct + '%</td><td><strong>' + s.avgAtt + '%</strong></td><td>' + s.oprCount + '</td></tr>';
+    }
+    document.getElementById('grk-print-units-tbody').innerHTML = uHtml;
+
+    var lHtml = '';
+    if (grkReportsList.length === 0) {
+      lHtml = '<tr><td colspan="7" style="text-align:center;">Tiada rekod laporan GERKO dihantar setakat ini.</td></tr>';
+    } else {
+      for (var j = 0; j < grkReportsList.length; j++) {
+        var r = grkReportsList[j];
+        lHtml += '<tr><td>' + (j + 1) + '</td><td>' + escapeGrkHtml(r.sesi) + '</td><td>' + formatGrkDate(r.tarikh) + '</td><td><strong>' + escapeGrkHtml(r.unit) + '</strong></td><td>' + escapeGrkHtml(r.tajuk) + '</td><td>' + escapeGrkHtml(r.guru) + '</td><td>' + r.hadir + '/' + r.jumlahAhli + ' (' + r.peratus + '%)</td></tr>';
+      }
+    }
+    document.getElementById('grk-print-logs-tbody').innerHTML = lHtml;
+
+    window.print();
+  }
+
+  function exportGerkoReportsCSV() {
+    if (grkReportsList.length === 0) {
+      alert('Tiada rekod laporan GERKO untuk dimuat turun.');
+      return;
+    }
+    var headers = ['Bil', 'Sesi GERKO', 'Tarikh', 'Bidang', 'Nama Unit', 'Tajuk Aktiviti', 'Guru Penasihat', 'Hadir', 'Jumlah Ahli', 'Peratus (%)', 'Ringkasan', 'Pautan OPR'];
+    var rows = [headers.join(',')];
+
+    for (var i = 0; i < grkReportsList.length; i++) {
+      var r = grkReportsList[i];
+      var cols = [
+        i + 1, r.sesi, r.tarikh, r.kategori, r.unit, r.tajuk, r.guru,
+        r.hadir, r.jumlahAhli, r.peratus, r.ringkasan, r.oprUrl
+      ].map(function(v) { return '"' + String(v || '').replace(/"/g, '""') + '"'; });
+      rows.push(cols.join(','));
+    }
+
+    var blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'Dokumentasi_Laporan_iGERKO_SKSB_' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // =========================================================================
+  // 6. KAWALAN ADMIN i-GERKO ("sksb123")
+  // =========================================================================
+  function promptGrkAdminUnlock() {
+    if (grkAdminUnlocked) {
+      jumpToGrkTab('admin');
+      return;
+    }
+    var pwd = prompt('PENGESAHAN ADMIN i-GERKO\n\nMasukkan kata laluan Admin:');
+    if (pwd === null) return;
+    if (pwd === 'sksb123') {
+      grkAdminUnlocked = true;
+      grkAdminPwdCache = pwd;
+      var badge = document.getElementById('btn-grk-admin-status');
+      badge.classList.add('unlocked');
+      badge.innerHTML = '<i class="fas fa-unlock-alt"></i> Admin Aktif';
+      alert('Mod Admin i-GERKO berjaya diaktifkan!');
+    } else {
+      alert('Kata laluan Admin salah!');
+    }
+  }
+
+  function openGrkAdminTab(btnEl) {
+    if (!grkAdminUnlocked) {
+      promptGrkAdminUnlock();
+      if (!grkAdminUnlocked) return;
+    }
+    switchGrkTab('admin', btnEl);
+  }
+
+  function deleteGerkoReportWithAdmin(reportId) {
+    var pwd = grkAdminUnlocked ? grkAdminPwdCache : prompt('TINDAKAN ADMIN DIPERLUKAN\n\nMasukkan kata laluan Admin ("sksb123") untuk memadam laporan ini:');
+    if (pwd === null) return;
+    if (pwd !== 'sksb123') {
+      alert('Kata laluan salah! Laporan tidak dipadam.');
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (res && res.status === 'success') {
+          grkReportsList = grkReportsList.filter(function(r) { return r.id !== reportId; });
+          refreshAllGerkoWidgets();
+        } else {
+          alert(res ? res.message : 'Gagal memadam laporan.');
+        }
+      })
+      .deleteGerkoRecordAdmin('REPORT', reportId, pwd);
+  }
+
+  function resetGerkoDataAdmin(mode) {
+    var msg = mode === 'RESET_REPORTS'
+      ? 'AMARAN: Padam SEMUA rekod penghantaran laporan GERKO?'
+      : 'AMARAN: Padam SEMUA senarai nama murid GERKO?';
+    if (!confirm(msg)) return;
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (res && res.status === 'success') {
+          if (mode === 'RESET_REPORTS') grkReportsList = [];
+          if (mode === 'RESET_MEMBERS') grkMembersList = [];
+          refreshAllGerkoWidgets();
+          alert('Data berjaya dikosongkan.');
+        }
+      })
+      .deleteGerkoRecordAdmin(mode, '', grkAdminPwdCache);
+  }
+
+  function formatGrkDate(dateStr) {
+    if (!dateStr) return '-';
+    var p = String(dateStr).split('-');
+    if (p.length !== 3) return dateStr;
+    var mShort = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogos', 'Sep', 'Okt', 'Nov', 'Dis'];
+    return parseInt(p[2], 10) + ' ' + mShort[parseInt(p[1], 10) - 1] + ' ' + p[0];
+  }
+
+  function escapeGrkHtml(text) {
+    return String(text || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+</script>

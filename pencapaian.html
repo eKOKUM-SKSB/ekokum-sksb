@@ -1,0 +1,2363 @@
+<style>
+  /* --- GAYA DASHBOARD i-PENCAPAIAN (INSPIRASI SMARTTRAX + PAPAN LED KEJAYAAN) --- */
+  #pencapaian-view {
+    display: none;
+    min-height: 100vh;
+    background: #f3f4f8;
+    font-family: 'Poppins', sans-serif;
+    color: #1e293b;
+  }
+
+  .pcp-app-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  /* --- SIDEBAR KIRI (UNGU DIRAJA / INDIGO GELAP + EMAS) --- */
+  .pcp-sidebar {
+    width: 252px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #2e1065 0%, #1e1b4b 58%, #0f172a 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 14px 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1100;
+    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.2);
+    transition: transform 0.28s ease;
+  }
+
+  .pcp-brand-box {
+    text-align: center;
+    padding: 4px 8px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 16px;
+  }
+
+  .pcp-brand-box img {
+    width: 68px;
+    height: auto;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+  }
+
+  .pcp-brand-box h3 {
+    font-size: 0.98rem;
+    font-weight: 800;
+    color: #fde047;
+    letter-spacing: 0.4px;
+  }
+
+  .pcp-brand-box p {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.78);
+    margin-top: 2px;
+  }
+
+  .pcp-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .pcp-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.86);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s ease;
+  }
+
+  .pcp-nav-btn i {
+    width: 18px;
+    text-align: center;
+    font-size: 0.92rem;
+  }
+
+  .pcp-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+  }
+
+  .pcp-nav-btn.active {
+    background: linear-gradient(90deg, #f59e0b 0%, #fde047 100%);
+    color: #1e1b4b;
+    font-weight: 700;
+    box-shadow: 0 6px 14px rgba(250, 204, 21, 0.32);
+  }
+
+  .pcp-nav-btn.admin-locked {
+    border: 1px dashed rgba(253, 224, 71, 0.45);
+    margin-top: 6px;
+    color: #fde047;
+  }
+
+  .pcp-sidebar-footer {
+    margin-top: 18px;
+    padding: 14px 10px 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+  }
+
+  .pcp-motto-script {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #fde047;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+  }
+
+  .pcp-motto-sub {
+    font-size: 0.64rem;
+    letter-spacing: 1.4px;
+    color: rgba(255, 255, 255, 0.72);
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  .btn-pcp-home {
+    margin-top: 12px;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .btn-pcp-home:hover {
+    background: #ffffff;
+    color: #2e1065;
+  }
+
+  .pcp-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 1050;
+  }
+
+  /* --- KAWASAN KANDUNGAN UTAMA KANAN --- */
+  .pcp-main-area {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Bar Atas */
+  .pcp-topbar {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    flex-wrap: wrap;
+  }
+
+  .pcp-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .btn-pcp-mobile-menu {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #2e1065;
+    font-size: 1rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .pcp-search-box {
+    position: relative;
+    flex: 1;
+    max-width: 440px;
+  }
+
+  .pcp-search-box i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.85rem;
+  }
+
+  .pcp-search-box input {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    padding: 9px 14px 9px 36px;
+    border-radius: 25px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #1e293b;
+    outline: none;
+  }
+
+  .pcp-search-box input:focus {
+    border-color: #7c3aed;
+    background: #ffffff;
+  }
+
+  .pcp-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .pcp-sync-pill {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #f3e8ff;
+    color: #6d28d9;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-pcp-admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-pcp-admin-badge.unlocked {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #86efac;
+  }
+
+  .pcp-profile-chip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-left: 10px;
+    border-left: 1px solid #e2e8f0;
+  }
+
+  .pcp-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .pcp-profile-text strong {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+    letter-spacing: 0.3px;
+  }
+
+  .pcp-profile-text span {
+    display: block;
+    font-size: 0.68rem;
+    color: #64748b;
+  }
+
+  /* --- HERO BANNER --- */
+  .pcp-hero-banner {
+    background: linear-gradient(125deg, #f5f3ff 0%, #ede9fe 45%, #fef3c7 100%);
+    border-radius: 20px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border: 1px solid #ddd6fe;
+    box-shadow: 0 8px 22px rgba(124, 58, 237, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pcp-hero-content {
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .pcp-hero-greet {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #6d28d9;
+    margin-bottom: 2px;
+  }
+
+  .pcp-hero-title {
+    font-size: 1.62rem;
+    font-weight: 800;
+    color: #2e1065;
+    line-height: 1.18;
+  }
+
+  .pcp-hero-school {
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: #d97706;
+    margin-bottom: 6px;
+  }
+
+  .pcp-hero-desc {
+    font-size: 0.8rem;
+    color: #475569;
+    max-width: 560px;
+    margin-bottom: 14px;
+  }
+
+  .pcp-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pcp-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #334155;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+
+  .pcp-hero-art img {
+    width: 116px;
+    height: auto;
+    filter: drop-shadow(0 10px 16px rgba(109, 40, 217, 0.28));
+  }
+
+  /* --- BAR BUTANG TINDAKAN PANTAS GURU --- */
+  .pcp-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 10px;
+  }
+
+  .btn-pcp-action {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    transition: all 0.16s ease;
+    text-align: left;
+  }
+
+  .btn-pcp-action:hover {
+    transform: translateY(-2px);
+    border-color: #8b5cf6;
+    box-shadow: 0 8px 18px rgba(124, 58, 237, 0.14);
+  }
+
+  .pcp-act-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  /* --- PAPAN LED KEJAYAAN INTERAKTIF (LED VICTORY BOARD) --- */
+  .led-board-shell {
+    background: radial-gradient(circle at 20% 20%, #1e1b4b 0%, #090d16 70%, #020617 100%);
+    border-radius: 22px;
+    padding: 18px 20px;
+    border: 3px solid #eab308;
+    box-shadow:
+      0 0 24px rgba(234, 179, 8, 0.28),
+      inset 0 0 28px rgba(124, 58, 237, 0.35);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .led-board-shell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 8px 8px;
+    pointer-events: none;
+  }
+
+  .led-topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(250, 204, 21, 0.25);
+    flex-wrap: wrap;
+  }
+
+  .led-live-title {
+    font-family: 'Orbitron', 'Poppins', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #fde047;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-shadow: 0 0 10px rgba(253, 224, 71, 0.65);
+  }
+
+  .led-blink-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+    animation: ledPulse 1s infinite;
+  }
+
+  @keyframes ledPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.35; transform: scale(0.85); }
+  }
+
+  .led-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-led-ctrl {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(253, 224, 71, 0.4);
+    color: #fde047;
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-led-ctrl:hover {
+    background: #fde047;
+    color: #0f172a;
+  }
+
+  .led-stage {
+    position: relative;
+    z-index: 2;
+    min-height: 185px;
+    display: flex;
+    align-items: center;
+    perspective: 1000px;
+  }
+
+  .led-slide-card {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.82) 0%, rgba(46, 16, 101, 0.78) 100%);
+    border: 1px solid rgba(168, 85, 247, 0.45);
+    border-radius: 16px;
+    padding: 16px 20px;
+  }
+
+  .led-anim-zoom {
+    animation: ledZoomGlow 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .led-anim-flip {
+    animation: ledFlip3D 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .led-anim-slide {
+    animation: ledSlideNeon 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .led-anim-bounce {
+    animation: ledSpotlightBounce 0.68s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes ledZoomGlow {
+    0% { opacity: 0; transform: scale(0.88); filter: brightness(1.6); }
+    100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  }
+  @keyframes ledFlip3D {
+    0% { opacity: 0; transform: rotateX(-65deg); }
+    100% { opacity: 1; transform: rotateX(0deg); }
+  }
+  @keyframes ledSlideNeon {
+    0% { opacity: 0; transform: translateX(48px) skewX(-4deg); }
+    100% { opacity: 1; transform: translateX(0) skewX(0); }
+  }
+  @keyframes ledSpotlightBounce {
+    0% { opacity: 0; transform: translateY(26px) scale(0.94); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .led-photo-frame {
+    width: 132px;
+    height: 132px;
+    border-radius: 16px;
+    border: 3px solid #fde047;
+    box-shadow: 0 0 18px rgba(253, 224, 71, 0.45);
+    overflow: hidden;
+    flex-shrink: 0;
+    background: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .led-photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .led-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .led-badges-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .led-rank-pill {
+    background: linear-gradient(90deg, #f59e0b, #fde047);
+    color: #1e1b4b;
+    font-weight: 800;
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.5);
+  }
+
+  .led-level-pill {
+    background: rgba(56, 189, 248, 0.2);
+    border: 1px solid #38bdf8;
+    color: #7dd3fc;
+    font-weight: 700;
+    font-size: 0.74rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .led-cat-pill {
+    background: rgba(168, 85, 247, 0.25);
+    border: 1px solid #c084fc;
+    color: #e9d5ff;
+    font-weight: 600;
+    font-size: 0.72rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .led-winner-name {
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 2px 10px rgba(253, 224, 71, 0.35);
+    margin-bottom: 3px;
+    line-height: 1.25;
+  }
+
+  .led-event-title {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #fde047;
+    margin-bottom: 8px;
+  }
+
+  .led-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.76rem;
+    color: #cbd5e1;
+  }
+
+  .led-meta-line span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .led-ticker-bar {
+    position: relative;
+    z-index: 2;
+    margin-top: 12px;
+    background: rgba(2, 6, 23, 0.75);
+    border: 1px solid rgba(253, 224, 71, 0.25);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 0.74rem;
+    color: #fde047;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .led-ticker-text {
+    display: inline-block;
+    animation: tickerMove 24s linear infinite;
+  }
+
+  @keyframes tickerMove {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* --- 5 KAD KPI STATISTIK --- */
+  .pcp-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .pcp-kpi-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 14px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    border: 1px solid #f1f5f9;
+  }
+
+  .pcp-kpi-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .pcp-kpi-info h4 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+
+  .pcp-kpi-info p {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 2px;
+  }
+
+  .pcp-kpi-info span {
+    display: block;
+    font-size: 0.65rem;
+    color: #64748b;
+  }
+
+  /* --- 3 CARTA ANALISIS SEBARIS --- */
+  .pcp-charts-row {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1.15fr;
+    gap: 14px;
+  }
+
+  .pcp-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 16px 18px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    border: 1px solid #f1f5f9;
+  }
+
+  .pcp-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .pcp-card-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pcp-chart-holder {
+    position: relative;
+    height: 230px;
+    width: 100%;
+  }
+
+  /* --- BAHAGIAN BAWAH: GALERI WAKIL SEKOLAH (KIRI) + PANEL DETAIL (KANAN) --- */
+  .pcp-bottom-split {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .pcp-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .pcp-rep-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pcp-rep-card:hover,
+  .pcp-rep-card.selected {
+    border-color: #7c3aed;
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.16);
+    transform: translateY(-2px);
+  }
+
+  .pcp-rep-img-wrap {
+    position: relative;
+    height: 140px;
+    background: #1e1b4b;
+    overflow: hidden;
+  }
+
+  .pcp-rep-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .pcp-rep-level-chip {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #2e1065;
+    padding: 3px 8px;
+    border-radius: 8px;
+    font-size: 0.65rem;
+    font-weight: 800;
+  }
+
+  .pcp-rep-medal-chip {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #f59e0b;
+    color: #1e1b4b;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 0.64rem;
+    font-weight: 800;
+  }
+
+  .pcp-rep-body {
+    padding: 11px 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .pcp-rep-body h5 {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.3;
+  }
+
+  .pcp-rep-meta {
+    font-size: 0.7rem;
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .pcp-detail-panel {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 16px 18px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  }
+
+  .pcp-detail-cover {
+    width: 100%;
+    height: 180px;
+    border-radius: 12px;
+    object-fit: cover;
+    margin-bottom: 12px;
+    background: #ede9fe;
+  }
+
+  .pcp-detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 0.78rem;
+    color: #334155;
+  }
+
+  .pcp-detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .pcp-detail-row i {
+    width: 16px;
+    color: #7c3aed;
+    margin-top: 3px;
+    text-align: center;
+  }
+
+  /* --- SUBPAGES, JADUAL & BORANG --- */
+  .pcp-subpage {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .pcp-subpage.active {
+    display: flex;
+  }
+
+  .pcp-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .pcp-label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+
+  .pcp-input {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    padding: 9px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #0f172a;
+    outline: none;
+  }
+
+  .pcp-input:focus {
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+  }
+
+  .btn-pcp-primary {
+    background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 11px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .btn-pcp-gold {
+    background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+    color: #ffffff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .btn-pcp-danger {
+    background: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-pcp-danger:hover {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
+  .pcp-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+  }
+
+  .pcp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    min-width: 780px;
+  }
+
+  .pcp-table th {
+    background: #f8fafc;
+    color: #0f172a;
+    font-weight: 700;
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 2px solid #e2e8f0;
+    white-space: nowrap;
+  }
+
+  .pcp-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+  }
+
+  /* --- KAWASAN CETAKAN RASMI DOKUMENTASI PENCAPAIAN --- */
+  #pcp-printable-doc {
+    display: none;
+  }
+
+  @media print {
+    body * {
+      visibility: hidden !important;
+    }
+    #pcp-printable-doc,
+    #pcp-printable-doc * {
+      visibility: visible !important;
+    }
+    #pcp-printable-doc {
+      display: block !important;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      background: #ffffff;
+      padding: 20px 26px;
+      color: #000000;
+      font-family: 'Poppins', sans-serif;
+    }
+    .pcp-print-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 2px solid #000;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .pcp-print-header img {
+      width: 66px;
+      height: auto;
+    }
+    .pcp-print-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .pcp-print-box {
+      border: 1px solid #333;
+      padding: 8px 10px;
+      text-align: center;
+      border-radius: 6px;
+    }
+    .pcp-print-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9pt;
+      margin-top: 10px;
+    }
+    .pcp-print-table th,
+    .pcp-print-table td {
+      border: 1px solid #333;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    .pcp-print-table th {
+      background: #f1f5f9 !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+
+  /* --- RESPONSIF PENUH UNTUK SEMUA PERANTI --- */
+  @media (max-width: 1100px) {
+    .pcp-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .pcp-charts-row { grid-template-columns: 1fr; }
+    .pcp-bottom-split { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 860px) {
+    .pcp-sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      transform: translateX(-100%);
+    }
+    .pcp-sidebar.open { transform: translateX(0); }
+    .pcp-sidebar-backdrop.open { display: block; }
+    .btn-pcp-mobile-menu { display: inline-flex; }
+  }
+
+  @media (max-width: 600px) {
+    .pcp-main-area { padding: 12px 10px 32px; }
+    .pcp-topbar { padding: 10px 12px; gap: 8px; }
+    .pcp-topbar-left { min-width: 100%; }
+    .pcp-topbar-right { width: 100%; justify-content: space-between; gap: 6px; }
+    .pcp-profile-chip { padding-left: 8px; }
+    .pcp-avatar { width: 32px; height: 32px; font-size: 0.72rem; }
+    .pcp-profile-text strong { font-size: 0.72rem; }
+    .pcp-profile-text span { font-size: 0.62rem; }
+    .pcp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pcp-hero-banner { flex-direction: column; text-align: center; padding: 18px 16px; }
+    .pcp-hero-pills { justify-content: center; }
+    .led-slide-card { flex-direction: column; text-align: center; }
+    .led-badges-row, .led-meta-line { justify-content: center; }
+  }
+
+  @media (max-width: 380px) {
+    .pcp-sync-pill { font-size: 0.68rem; padding: 4px 8px; }
+    .btn-pcp-admin-badge { font-size: 0.68rem; padding: 5px 9px; }
+  }
+</style>
+
+<!-- PAPARAN DASHBOARD i-PENCAPAIAN -->
+<div id="pencapaian-view">
+  <div id="pcp-sidebar-backdrop" class="pcp-sidebar-backdrop" onclick="togglePcpMobileSidebar(false)"></div>
+
+  <div class="pcp-app-shell">
+    <!-- SIDEBAR KIRI -->
+    <aside id="pcp-sidebar" class="pcp-sidebar">
+      <div class="pcp-brand-box">
+        <img src="https://iili.io/oKLjfAN.png" alt="Logo SK Serudong Baru">
+        <h3>i-PENCAPAIAN SKSB</h3>
+        <p>SK Serudong Baru, Tawau</p>
+      </div>
+
+      <nav class="pcp-nav-list">
+        <button type="button" class="pcp-nav-btn active" data-tab="overview" onclick="switchPcpTab('overview', this)">
+          <i class="fas fa-home"></i> <span>Papan Utama &amp; LED</span>
+        </button>
+        <button type="button" class="pcp-nav-btn" data-tab="entry" onclick="switchPcpTab('entry', this)">
+          <i class="fas fa-plus-circle"></i> <span>Isi Pencapaian &amp; Wakil</span>
+        </button>
+        <button type="button" class="pcp-nav-btn" data-tab="directory" onclick="switchPcpTab('directory', this)">
+          <i class="fas fa-trophy"></i> <span>Senarai &amp; Galeri Wakil</span>
+        </button>
+        <button type="button" class="pcp-nav-btn" data-tab="analytics" onclick="switchPcpTab('analytics', this)">
+          <i class="fas fa-print"></i> <span>Analisis &amp; Dokumentasi</span>
+        </button>
+        <button type="button" class="pcp-nav-btn admin-locked" data-tab="admin" onclick="openPcpAdminTab(this)">
+          <i class="fas fa-user-lock"></i> <span>Kawalan Admin</span>
+        </button>
+      </nav>
+
+      <div class="pcp-sidebar-footer">
+        <div class="pcp-motto-script">#KebanggaanSERBA</div>
+        <div class="pcp-motto-sub">Cemerlang &bull; Gemilang &bull; Terbilang</div>
+        <button type="button" class="btn-pcp-home" onclick="backToHome()">
+          <i class="fas fa-arrow-left"></i> Menu Utama eKOKUM
+        </button>
+      </div>
+    </aside>
+
+    <!-- KAWASAN UTAMA KANAN -->
+    <main class="pcp-main-area">
+      
+      <!-- BAR ATAS -->
+      <header class="pcp-topbar">
+        <div class="pcp-topbar-left">
+          <button type="button" class="btn-pcp-mobile-menu" onclick="togglePcpMobileSidebar(true)">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="pcp-search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="pcp-global-search" placeholder="Cari nama murid, sukan/pertandingan, peringkat atau guru..." oninput="handlePcpSearch(this.value)">
+          </div>
+        </div>
+
+        <div class="pcp-topbar-right">
+          <span id="pcp-sync-pill" class="pcp-sync-pill">
+            <i class="fas fa-sync fa-spin"></i> Memuatkan Data...
+          </span>
+
+          <button type="button" id="btn-pcp-admin-status" class="btn-pcp-admin-badge" onclick="promptPcpAdminUnlock()">
+            <i class="fas fa-lock"></i> Mod Admin
+          </button>
+
+          <div class="pcp-profile-chip">
+            <div class="pcp-avatar">AD</div>
+            <div class="pcp-profile-text">
+              <strong>ADMIN</strong>
+              <span>Penyelaras Pencapaian</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: PAPAN UTAMA (HERO, PAPAN LED KEJAYAAN, KPI, GRAF & GALERI) -->
+      <!-- ================================================================= -->
+      <div id="pcp-tab-overview" class="pcp-subpage active">
+        
+        <!-- HERO BANNER -->
+        <section class="pcp-hero-banner">
+          <div class="pcp-hero-content">
+            <div class="pcp-hero-greet">Selamat Datang ke Galeri Kejayaan</div>
+            <div class="pcp-hero-title">i-PENCAPAIAN HALL OF FAME</div>
+            <div class="pcp-hero-school">SK SERUDONG BARU, TAWAU</div>
+            <p class="pcp-hero-desc">Rekod, raikan dan dokumentasikan setiap penyertaan serta kejayaan murid wakil sekolah daripada peringkat Sekolah hingga ke persada Antarabangsa.</p>
+            <div class="pcp-hero-pills">
+              <span class="pcp-hero-pill"><i class="fas fa-crown" style="color:#d97706;"></i> BERPRESTIJ</span>
+              <span class="pcp-hero-pill"><i class="fas fa-globe-asia" style="color:#0284c7;"></i> SEKOLAH KE ANTARABANGSA</span>
+              <span class="pcp-hero-pill"><i class="fas fa-bolt" style="color:#7c3aed;"></i> PAPAN LED LIVE</span>
+              <span class="pcp-hero-pill"><i class="fas fa-file-pdf" style="color:#059669;"></i> SEDIA CETAK</span>
+            </div>
+          </div>
+          <div class="pcp-hero-art">
+            <img src="https://iili.io/ofAc5KB.png" alt="Logo i-PENCAPAIAN">
+          </div>
+        </section>
+
+        <!-- BUTANG TINDAKAN PANTAS GURU -->
+        <section class="pcp-quick-actions">
+          <button type="button" class="btn-pcp-action" onclick="jumpToPcpTab('entry')">
+            <span class="pcp-act-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7);"><i class="fas fa-user-plus"></i></span>
+            <div>
+              <div>Rekod Pencapaian Murid</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Semua Guru Penasihat / Jurulatih</small>
+            </div>
+          </button>
+
+          <button type="button" class="btn-pcp-action" onclick="jumpToPcpTab('directory')">
+            <span class="pcp-act-icon" style="background:linear-gradient(135deg,#0284c7,#38bdf8);"><i class="fas fa-medal"></i></span>
+            <div>
+              <div>Senarai Wakil Sekolah</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Sekolah hingga Antarabangsa</small>
+            </div>
+          </button>
+
+          <button type="button" class="btn-pcp-action" onclick="jumpToPcpTab('analytics')">
+            <span class="pcp-act-icon" style="background:linear-gradient(135deg,#059669,#10b981);"><i class="fas fa-print"></i></span>
+            <div>
+              <div>Cetak Dokumentasi</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Laporan Rasmi &amp; Graf Analisis</small>
+            </div>
+          </button>
+
+          <button type="button" class="btn-pcp-action" onclick="exportPencapaianCSV()">
+            <span class="pcp-act-icon" style="background:linear-gradient(135deg,#d97706,#f59e0b);"><i class="fas fa-download"></i></span>
+            <div>
+              <div>Muat Turun Data (CSV)</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Fail Dokumentasi PAJSK / Fail Kokum</small>
+            </div>
+          </button>
+        </section>
+
+        <!-- PAPAN LED DIGITAL KEJAYAAN MURID (RANDOM & TRANSISI MENARIK) -->
+        <section class="led-board-shell">
+          <div class="led-topbar">
+            <div class="led-live-title">
+              <span class="led-blink-dot"></span>
+              <i class="fas fa-trophy"></i> PAPAN LED KEJAYAAN &amp; WAKIL SEKOLAH SKSB
+            </div>
+            <div class="led-controls">
+              <button type="button" class="btn-led-ctrl" onclick="triggerRandomLedSlide()">
+                <i class="fas fa-random"></i> Tayang Rawak
+              </button>
+              <button type="button" id="btn-led-pause" class="btn-led-ctrl" onclick="toggleLedAutoPlay()">
+                <i class="fas fa-pause"></i> Jeda
+              </button>
+            </div>
+          </div>
+
+          <div id="led-stage" class="led-stage"></div>
+
+          <div class="led-ticker-bar">
+            <span id="led-ticker-text" class="led-ticker-text">
+              🌟 TAHNIAH &amp; SYABAS KEPADA SEMUA WIRA DAN WIRAWATI KOKURIKULUM SK SERUDONG BARU, TAWAU! TERUSKAN MENGHARUMKAN NAMA SEKOLAH DARI PERINGKAT SEKOLAH HINGGA ANTARABANGSA! 🌟
+            </span>
+          </div>
+        </section>
+
+        <!-- 5 KAD STATISTIK KPI -->
+        <section class="pcp-kpi-grid">
+          <div class="pcp-kpi-card">
+            <div class="pcp-kpi-icon" style="background:linear-gradient(135deg,#7c3aed,#a855f7);"><i class="fas fa-trophy"></i></div>
+            <div class="pcp-kpi-info">
+              <h4 id="pcp-kpi-total">0</h4>
+              <p>Jumlah Pencapaian</p>
+              <span>Rekod Terkumpul</span>
+            </div>
+          </div>
+
+          <div class="pcp-kpi-card">
+            <div class="pcp-kpi-icon" style="background:linear-gradient(135deg,#d97706,#fbbf24);"><i class="fas fa-crown"></i></div>
+            <div class="pcp-kpi-info">
+              <h4 id="pcp-kpi-gold">0</h4>
+              <p>Johan / Emas</p>
+              <span>Kejuaraan Utama</span>
+            </div>
+          </div>
+
+          <div class="pcp-kpi-card">
+            <div class="pcp-kpi-icon" style="background:linear-gradient(135deg,#0284c7,#38bdf8);"><i class="fas fa-medal"></i></div>
+            <div class="pcp-kpi-info">
+              <h4 id="pcp-kpi-podium">0</h4>
+              <p>Podium (Top 3)</p>
+              <span>Johan, Naib Johan &amp; Ketiga</span>
+            </div>
+          </div>
+
+          <div class="pcp-kpi-card">
+            <div class="pcp-kpi-icon" style="background:linear-gradient(135deg,#059669,#34d399);"><i class="fas fa-globe-asia"></i></div>
+            <div class="pcp-kpi-info">
+              <h4 id="pcp-kpi-highlevel">0</h4>
+              <p>Negeri – Antarabangsa</p>
+              <span>Peringkat Tertinggi</span>
+            </div>
+          </div>
+
+          <div class="pcp-kpi-card">
+            <div class="pcp-kpi-icon" style="background:linear-gradient(135deg,#e11d48,#fb7185);"><i class="fas fa-camera"></i></div>
+            <div class="pcp-kpi-info">
+              <h4 id="pcp-kpi-photos">0</h4>
+              <p>Gambar Wakil</p>
+              <span>Dokumentasi Visual</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3 CARTA ANALISIS PENTING -->
+        <section class="pcp-charts-row">
+          <div class="pcp-card">
+            <div class="pcp-card-head">
+              <div class="pcp-card-title"><i class="fas fa-layer-group" style="color:#7c3aed;"></i> Pencapaian Mengikut Peringkat</div>
+            </div>
+            <div class="pcp-chart-holder">
+              <canvas id="pcp-chart-levels"></canvas>
+            </div>
+          </div>
+
+          <div class="pcp-card">
+            <div class="pcp-card-head">
+              <div class="pcp-card-title"><i class="fas fa-medal" style="color:#d97706;"></i> Pecahan Kedudukan &amp; Pingat</div>
+            </div>
+            <div class="pcp-chart-holder">
+              <canvas id="pcp-chart-medals"></canvas>
+            </div>
+          </div>
+
+          <div class="pcp-card">
+            <div class="pcp-card-head">
+              <div class="pcp-card-title"><i class="fas fa-chart-bar" style="color:#059669;"></i> Penyertaan Mengikut Bidang</div>
+            </div>
+            <div class="pcp-chart-holder">
+              <canvas id="pcp-chart-categories"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- BAHAGIAN BAWAH: GALERI GAMBAR WAKIL SEKOLAH + PANEL MAKLUMAT -->
+        <section class="pcp-bottom-split">
+          <div class="pcp-card">
+            <div class="pcp-card-head">
+              <div class="pcp-card-title"><i class="fas fa-user-astronaut" style="color:#7c3aed;"></i> Galeri Gambar Murid Wakil Sekolah</div>
+              <button type="button" onclick="jumpToPcpTab('entry')" style="background:none;border:none;color:#7c3aed;font-family:'Poppins',sans-serif;font-size:0.76rem;font-weight:700;cursor:pointer;">
+                + Tambah Rekod Wakil &rarr;
+              </button>
+            </div>
+            <div id="pcp-overview-gallery" class="pcp-gallery-grid"></div>
+          </div>
+
+          <div class="pcp-detail-panel">
+            <div class="pcp-card-head">
+              <div class="pcp-card-title"><i class="fas fa-award" style="color:#d97706;"></i> Profil Pencapaian Wakil</div>
+            </div>
+            <div id="pcp-selected-detail"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: BORANG KEMASUKAN PENCAPAIAN & GAMBAR WAKIL SEKOLAH         -->
+      <!-- ================================================================= -->
+      <div id="pcp-tab-entry" class="pcp-subpage">
+        <div class="pcp-card">
+          <div class="pcp-card-head">
+            <div class="pcp-card-title"><i class="fas fa-plus-circle" style="color:#7c3aed;"></i> Borang Pendaftaran Pencapaian &amp; Wakil Sekolah</div>
+          </div>
+
+          <form id="form-pcp-entry" onsubmit="submitPencapaianForm(event)" style="background:#f8fafc;padding:16px;border-radius:14px;border:1px solid #e2e8f0;">
+            <div class="pcp-form-grid">
+              <div>
+                <label class="pcp-label">Nama Murid / Nama Pasukan *</label>
+                <input type="text" id="pcp-nama" class="pcp-input" placeholder="Contoh: MUHAMMAD HAZIQ BIN ALI" required>
+              </div>
+              <div>
+                <label class="pcp-label">Tahun / Kelas *</label>
+                <input type="text" id="pcp-kelas" class="pcp-input" placeholder="Contoh: 6 Bestari / Pasukan B12" required>
+              </div>
+              <div>
+                <label class="pcp-label">Tarikh Kejohanan / Pertandingan *</label>
+                <input type="date" id="pcp-tarikh" class="pcp-input" required>
+              </div>
+              <div>
+                <label class="pcp-label">Bidang Kokurikulum *</label>
+                <select id="pcp-kategori" class="pcp-input" required>
+                  <option value="Sukan & Permainan">Sukan &amp; Permainan</option>
+                  <option value="Unit Beruniform">Unit Beruniform</option>
+                  <option value="Kelab & Persatuan">Kelab &amp; Persatuan (Ko-Akademik)</option>
+                  <option value="Kejohanan Khas / Terbuka">Kejohanan Khas / Terbuka</option>
+                </select>
+              </div>
+              <div>
+                <label class="pcp-label">Jenis Sukan / Unit / Acara *</label>
+                <input type="text" id="pcp-jenis" class="pcp-input" placeholder="Contoh: Olahraga (Lompat Jauh) / Pengakap / Bercerita STEM" required>
+              </div>
+              <div>
+                <label class="pcp-label">Nama Kejohanan / Pertandingan *</label>
+                <input type="text" id="pcp-kejohanan" class="pcp-input" placeholder="Contoh: Kejohanan Olahraga MSSD Tawau 2027" required>
+              </div>
+              <div>
+                <label class="pcp-label">Peringkat Pertandingan *</label>
+                <select id="pcp-peringkat" class="pcp-input" required>
+                  <option value="Sekolah">Peringkat Sekolah</option>
+                  <option value="Zon / Daerah">Peringkat Zon / Daerah (MSSD/PPD)</option>
+                  <option value="Bahagian">Peringkat Bahagian</option>
+                  <option value="Negeri">Peringkat Negeri (MSS Sabah / JPN)</option>
+                  <option value="Kebangsaan">Peringkat Kebangsaan (MSSM / KPM)</option>
+                  <option value="Antarabangsa">Peringkat Antarabangsa</option>
+                </select>
+              </div>
+              <div>
+                <label class="pcp-label">Kedudukan / Pencapaian *</label>
+                <select id="pcp-pencapaian" class="pcp-input" required>
+                  <option value="Johan (Emas)">Johan (Emas) 🥇</option>
+                  <option value="Naib Johan (Perak)">Naib Johan (Perak) 🥈</option>
+                  <option value="Ketiga (Gangsa)">Ketiga (Gangsa) 🥉</option>
+                  <option value="Keempat / Saguhati">Keempat / Saguhati</option>
+                  <option value="Anugerah Khas / Terbaik">Anugerah Khas / Peserta Terbaik 🌟</option>
+                  <option value="Wakil / Penyertaan">Wakil / Sijil Penyertaan</option>
+                </select>
+              </div>
+              <div>
+                <label class="pcp-label">Lokasi / Penganjur</label>
+                <input type="text" id="pcp-lokasi" class="pcp-input" placeholder="Contoh: Kompleks Sukan Tawau">
+              </div>
+              <div>
+                <label class="pcp-label">Guru Pembimbing / Jurulatih *</label>
+                <input type="text" id="pcp-guru" class="pcp-input" placeholder="Masukkan nama guru pembimbing / jurulatih" required>
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label class="pcp-label">Catatan Kejayaan / Rekod Istimewa</label>
+                <input type="text" id="pcp-catatan" class="pcp-input" placeholder="Contoh: Melayakkan diri mewakili Daerah Tawau ke peringkat Negeri Sabah">
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label class="pcp-label">Muat Naik Gambar Murid / Pasukan Wakil Sekolah (JPEG / PNG)</label>
+                <input type="file" id="pcp-file" class="pcp-input" accept="image/jpeg,image/png,image/webp">
+              </div>
+            </div>
+
+            <button type="submit" id="btn-save-pcp" class="btn-pcp-primary" style="margin-top:14px;">
+              <i class="fas fa-paper-plane"></i> Simpan Pencapaian &amp; Paparkan ke Papan LED
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: DIREKTORI LENGKAP SENARAI PENCAPAIAN & PENAPIS PERINGKAT   -->
+      <!-- ================================================================= -->
+      <div id="pcp-tab-directory" class="pcp-subpage">
+        <div class="pcp-card">
+          <div class="pcp-card-head">
+            <div class="pcp-card-title"><i class="fas fa-list-ul" style="color:#0284c7;"></i> Direktori Rekod Pencapaian &amp; Wakil Sekolah</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select id="pcp-filter-level" class="pcp-input" style="width:auto;padding:6px 10px;" onchange="renderPcpDirectoryTable()">
+                <option value="ALL">Semua Peringkat</option>
+                <option value="Sekolah">Sekolah</option>
+                <option value="Zon / Daerah">Zon / Daerah</option>
+                <option value="Bahagian">Bahagian</option>
+                <option value="Negeri">Negeri</option>
+                <option value="Kebangsaan">Kebangsaan</option>
+                <option value="Antarabangsa">Antarabangsa</option>
+              </select>
+              <select id="pcp-filter-cat" class="pcp-input" style="width:auto;padding:6px 10px;" onchange="renderPcpDirectoryTable()">
+                <option value="ALL">Semua Bidang</option>
+                <option value="Sukan & Permainan">Sukan &amp; Permainan</option>
+                <option value="Unit Beruniform">Unit Beruniform</option>
+                <option value="Kelab & Persatuan">Kelab &amp; Persatuan</option>
+                <option value="Kejohanan Khas / Terbuka">Kejohanan Khas / Terbuka</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pcp-table-wrap">
+            <table class="pcp-table">
+              <thead>
+                <tr>
+                  <th>Bil</th>
+                  <th>Gambar</th>
+                  <th>Tarikh</th>
+                  <th>Nama Murid / Kelas</th>
+                  <th>Sukan / Kejohanan</th>
+                  <th>Peringkat</th>
+                  <th>Pencapaian</th>
+                  <th>Guru Pembimbing</th>
+                  <th>Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="pcp-directory-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 4: ANALISIS & DOKUMENTASI BOLEH CETAK / MUAT TURUN            -->
+      <!-- ================================================================= -->
+      <div id="pcp-tab-analytics" class="pcp-subpage">
+        <div class="pcp-card">
+          <div class="pcp-card-head">
+            <div class="pcp-card-title"><i class="fas fa-file-invoice" style="color:#059669;"></i> Laporan Analisis &amp; Dokumentasi Pencapaian Kokurikulum</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-pcp-primary" onclick="printOfficialPencapaianReport()">
+                <i class="fas fa-print"></i> Cetak / Simpan PDF Dokumentasi
+              </button>
+              <button type="button" class="btn-pcp-gold" onclick="exportPencapaianCSV()">
+                <i class="fas fa-file-csv"></i> Muat Turun CSV (Excel)
+              </button>
+            </div>
+          </div>
+
+          <p style="font-size:0.8rem;color:#475569;margin-bottom:14px;">
+            Rumusan eksekutif di bawah dijana secara automatik mengikut peringkat dan pencapaian bagi tujuan pemantauan fail kokurikulum, mesyuarat pengurusan, dan dokumentasi tahunan SK Serudong Baru.
+          </p>
+
+          <!-- Jadual Rumusan Matriks Peringkat vs Pencapaian -->
+          <div class="pcp-table-wrap" style="margin-bottom:16px;">
+            <table class="pcp-table">
+              <thead>
+                <tr>
+                  <th>Peringkat Kejohanan</th>
+                  <th>Johan (Emas) 🥇</th>
+                  <th>Naib Johan (Perak) 🥈</th>
+                  <th>Ketiga (Gangsa) 🥉</th>
+                  <th>Anugerah Khas / Ke-4</th>
+                  <th>Wakil / Penyertaan</th>
+                  <th>Jumlah Keseluruhan</th>
+                  <th>Peratus (%)</th>
+                </tr>
+              </thead>
+              <tbody id="pcp-matrix-summary-tbody"></tbody>
+            </table>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">
+            <div class="pcp-card" style="background:#f8fafc;">
+              <div class="pcp-card-title" style="margin-bottom:10px;"><i class="fas fa-chart-bar" style="color:#7c3aed;"></i> Graf Dokumentasi: Peringkat Pencapaian</div>
+              <div class="pcp-chart-holder">
+                <canvas id="pcp-doc-chart-level"></canvas>
+              </div>
+            </div>
+            <div class="pcp-card" style="background:#f8fafc;">
+              <div class="pcp-card-title" style="margin-bottom:10px;"><i class="fas fa-chart-pie" style="color:#d97706;"></i> Graf Dokumentasi: Taburan Pingat &amp; Kedudukan</div>
+              <div class="pcp-chart-holder">
+                <canvas id="pcp-doc-chart-medal"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 5: KAWALAN KHAS ADMIN (PASSWORD: "sksb123")                   -->
+      <!-- ================================================================= -->
+      <div id="pcp-tab-admin" class="pcp-subpage">
+        <div class="pcp-card" style="border:2px solid #ddd6fe;">
+          <div class="pcp-card-head">
+            <div class="pcp-card-title"><i class="fas fa-user-shield" style="color:#6d28d9;"></i> Panel Kawalan Admin i-PENCAPAIAN</div>
+            <span style="background:#dcfce7;color:#15803d;padding:4px 10px;border-radius:20px;font-size:0.72rem;font-weight:700;">Akses Admin Aktif</span>
+          </div>
+
+          <p style="font-size:0.8rem;color:#475569;margin-bottom:16px;">
+            Sebagai Admin, anda mempunyai kebenaran penuh untuk memadam mana-mana rekod tersilap pada jadual Senarai Pencapaian atau mengosongkan rekod bagi permulaan sesi persekolahan baharu.
+          </p>
+
+          <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <div>
+              <strong style="color:#b91c1c;font-size:0.86rem;"><i class="fas fa-exclamation-triangle"></i> Kosongkan Semua Rekod Pencapaian Sesi Semasa</strong>
+              <p style="font-size:0.75rem;color:#7f1d1d;">Pastikan anda telah memuat turun salinan CSV atau mencetak dokumentasi sebelum mengosongkan rekod.</p>
+            </div>
+            <button type="button" class="btn-pcp-danger" style="padding:9px 14px;font-size:0.78rem;" onclick="resetAllPencapaianAdmin()">
+              <i class="fas fa-trash-alt"></i> Reset Semua Rekod
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- TEMPLAT CETAKAN RASMI DOKUMENTASI PENCAPAIAN KOKURIKULUM -->
+<div id="pcp-printable-doc">
+  <div class="pcp-print-header">
+    <img src="https://iili.io/oKLjfAN.png" alt="Logo SKSB">
+    <div>
+      <h2 style="font-size:15pt;margin-bottom:2px;">LAPORAN DOKUMENTASI PENCAPAIAN &amp; KEJAYAAN KOKURIKULUM</h2>
+      <p style="font-size:10pt;">SK SERUDONG BARU, TAWAU, SABAH | UNIT KOKURIKULUM (i-PENCAPAIAN)</p>
+      <p id="pcp-print-date" style="font-size:8.5pt;color:#475569;margin-top:2px;"></p>
+    </div>
+  </div>
+
+  <div id="pcp-print-kpis" class="pcp-print-summary-grid"></div>
+
+  <h4 style="font-size:10.5pt;margin:10px 0 4px;">A. RUMUSAN PENCAPAIAN MENGIKUT PERINGKAT</h4>
+  <table class="pcp-print-table">
+    <thead>
+      <tr>
+        <th>Peringkat</th>
+        <th>Johan (Emas)</th>
+        <th>Naib Johan (Perak)</th>
+        <th>Ketiga (Gangsa)</th>
+        <th>Anugerah Khas / Ke-4</th>
+        <th>Wakil / Penyertaan</th>
+        <th>Jumlah</th>
+      </tr>
+    </thead>
+    <tbody id="pcp-print-matrix-tbody"></tbody>
+  </table>
+
+  <h4 style="font-size:10.5pt;margin:16px 0 4px;">B. SENARAI TERPERINCI REKOD PENCAPAIAN &amp; WAKIL SEKOLAH</h4>
+  <table class="pcp-print-table">
+    <thead>
+      <tr>
+        <th>Bil</th>
+        <th>Tarikh</th>
+        <th>Nama Murid / Pasukan</th>
+        <th>Kelas</th>
+        <th>Bidang &amp; Acara</th>
+        <th>Kejohanan</th>
+        <th>Peringkat</th>
+        <th>Pencapaian</th>
+        <th>Guru Pembimbing</th>
+      </tr>
+    </thead>
+    <tbody id="pcp-print-records-tbody"></tbody>
+  </table>
+
+  <div style="margin-top:34px;display:flex;justify-content:space-between;font-size:9.5pt;">
+    <div>
+      <p>Disediakan oleh,</p><br><br>
+      <p>........................................................</p>
+      <p><strong>ADMIN / PENYELARAS PENCAPAIAN</strong><br>Unit Kokurikulum, SK Serudong Baru</p>
+    </div>
+    <div>
+      <p>Disemak &amp; Disahkan oleh,</p><br><br>
+      <p>........................................................</p>
+      <p><strong>PENOLONG KANAN KOKURIKULUM</strong><br>SK Serudong Baru, Tawau</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  var pcpLoaded = false;
+  var pcpAdminUnlocked = false;
+  var pcpAdminPwdCache = '';
+  var pcpRecords = [];
+  var pcpSelectedId = null;
+  var pcpCharts = {};
+
+  // Pembolehubah Papan LED Interaktif
+  var ledAutoTimer = null;
+  var ledIsPlaying = true;
+  var ledCurrentIndex = -1;
+  var LED_ANIM_CLASSES = ['led-anim-zoom', 'led-anim-flip', 'led-anim-slide', 'led-anim-bounce'];
+
+  var PCP_LEVELS = ['Sekolah', 'Zon / Daerah', 'Bahagian', 'Negeri', 'Kebangsaan', 'Antarabangsa'];
+
+  // Contoh paparan lalai tanpa nama guru individu
+  var DEFAULT_PCP_SHOWCASE = [
+    {
+      id: 'DEMO-1',
+      tarikh: '2027-07-29',
+      nama: 'PASUKAN OLAHRAGA SKSB',
+      kelas: 'Wakil Bawah 12 Tahun',
+      kategori: 'Sukan & Permainan',
+      jenisSukan: 'Olahraga Balapan & Padang',
+      kejohanan: 'Kejohanan Olahraga MSSD Tawau',
+      peringkat: 'Zon / Daerah',
+      pencapaian: 'Johan (Emas)',
+      lokasi: 'Kompleks Sukan Tawau',
+      guru: 'Jurulatih Olahraga SKSB',
+      catatan: 'Contoh paparan Papan LED Kejayaan. Sila tambah rekod sebenar melalui butang Isi Pencapaian.',
+      imageUrl: 'https://images.unsplash.com/photo-1569517282132-25d22f4573e6?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      id: 'DEMO-2',
+      tarikh: '2027-05-18',
+      nama: 'KONTINJEN PENGAKAP SKSB',
+      kelas: 'Tahun 5 & Tahun 6',
+      kategori: 'Unit Beruniform',
+      jenisSukan: 'Perkhemahan & Kemahiran Pengakap',
+      kejohanan: 'Jambori Pengakap Peringkat Negeri Sabah',
+      peringkat: 'Negeri',
+      pencapaian: 'Anugerah Khas / Terbaik',
+      lokasi: 'Kem Pengakap Sabah',
+      guru: 'Guru Penasihat Unit Beruniform',
+      catatan: 'Mencapai penarafan kontinjen berdisiplin dan kemahiran ikatan terbaik.',
+      imageUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80'
+    },
+    {
+      id: 'DEMO-3',
+      tarikh: '2027-08-12',
+      nama: 'PASUKAN INOVASI STEM SKSB',
+      kelas: 'Tahun 6',
+      kategori: 'Kelab & Persatuan',
+      jenisSukan: 'Reka Cipta & Inovasi STEM',
+      kejohanan: 'Karnival STEM Kebangsaan KPM',
+      peringkat: 'Kebangsaan',
+      pencapaian: 'Naib Johan (Perak)',
+      lokasi: 'Dalam Talian / KPM',
+      guru: 'Guru Pembimbing Kelab STEM',
+      catatan: 'Mengharumkan nama SK Serudong Baru di peringkat Kebangsaan.',
+      imageUrl: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80'
+    }
+  ];
+
+  function initPencapaianDashboard() {
+    var todayStr = new Date().toISOString().slice(0, 10);
+    if (!document.getElementById('pcp-tarikh').value) {
+      document.getElementById('pcp-tarikh').value = todayStr;
+    }
+
+    renderAllPencapaianUI();
+    startLedBoardRotation();
+
+    if (!pcpLoaded) {
+      fetchPencapaianData();
+    }
+  }
+
+  function fetchPencapaianData() {
+    var pill = document.getElementById('pcp-sync-pill');
+    pill.innerHTML = '<i class="fas fa-sync fa-spin"></i> Menyegerak Data...';
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (res && res.status === 'success') {
+          pcpRecords = res.records || [];
+          pcpLoaded = true;
+          pill.style.background = '#dcfce7';
+          pill.style.color = '#15803d';
+          pill.innerHTML = '<i class="fas fa-check-circle"></i> i-PENCAPAIAN Aktif (' + pcpRecords.length + ')';
+          renderAllPencapaianUI();
+          triggerRandomLedSlide();
+        } else {
+          pill.innerHTML = '<i class="fas fa-exclamation-circle"></i> Ralat Data';
+        }
+      })
+      .withFailureHandler(function() {
+        pill.innerHTML = '<i class="fas fa-exclamation-circle"></i> Gagal Sambung';
+      })
+      .getPencapaianDashboardData();
+  }
+
+  function togglePcpMobileSidebar(open) {
+    var sb = document.getElementById('pcp-sidebar');
+    var bd = document.getElementById('pcp-sidebar-backdrop');
+    if (open) {
+      sb.classList.add('open');
+      bd.classList.add('open');
+    } else {
+      sb.classList.remove('open');
+      bd.classList.remove('open');
+    }
+  }
+
+  function switchPcpTab(tabName, btnEl) {
+    togglePcpMobileSidebar(false);
+    var pages = document.querySelectorAll('#pencapaian-view .pcp-subpage');
+    for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
+
+    var target = document.getElementById('pcp-tab-' + tabName);
+    if (target) target.classList.add('active');
+
+    var btns = document.querySelectorAll('#pcp-sidebar .pcp-nav-btn');
+    for (var b = 0; b < btns.length; b++) btns[b].classList.remove('active');
+    if (btnEl) btnEl.classList.add('active');
+
+    if (tabName === 'overview' || tabName === 'analytics') {
+      renderPcpCharts();
+    }
+  }
+
+  function jumpToPcpTab(tabName) {
+    var btn = document.querySelector('#pcp-sidebar .pcp-nav-btn[data-tab="' + tabName + '"]');
+    switchPcpTab(tabName, btn);
+    window.scrollTo(0, 0);
+  }
+
+  // --- PAPAN LED KEJAYAAN INTERAKTIF (TAYANGAN RAWAK & TRANSISI PELBAGAI) ---
+  function getLedSourceItems() {
+    return pcpRecords.length > 0 ? pcpRecords : DEFAULT_PCP_SHOWCASE;
+  }
+
+  function startLedBoardRotation() {
+    if (ledAutoTimer) clearInterval(ledAutoTimer);
+    triggerRandomLedSlide();
+    ledAutoTimer = setInterval(function() {
+      if (ledIsPlaying) {
+        triggerRandomLedSlide();
+      }
+    }, 5200);
+  }
+
+  function toggleLedAutoPlay() {
+    ledIsPlaying = !ledIsPlaying;
+    var btn = document.getElementById('btn-led-pause');
+    btn.innerHTML = ledIsPlaying
+      ? '<i class="fas fa-pause"></i> Jeda'
+      : '<i class="fas fa-play"></i> Mainkan';
+  }
+
+  function triggerRandomLedSlide() {
+    var items = getLedSourceItems();
+    var stage = document.getElementById('led-stage');
+    if (!stage || items.length === 0) return;
+
+    var nextIdx = 0;
+    if (items.length > 1) {
+      do {
+        nextIdx = Math.floor(Math.random() * items.length);
+      } while (nextIdx === ledCurrentIndex);
+    }
+    ledCurrentIndex = nextIdx;
+
+    var animClass = LED_ANIM_CLASSES[Math.floor(Math.random() * LED_ANIM_CLASSES.length)];
+    var rec = items[ledCurrentIndex];
+
+    var fallbackImg = 'https://iili.io/ofAc5KB.png';
+    var imgTag = '<img src="' + (rec.imageUrl || fallbackImg) + '" alt="' + escPcp(rec.nama) + '" onerror="this.src=\'' + fallbackImg + '\'">';
+
+    stage.innerHTML =
+      '<div class="led-slide-card ' + animClass + '">' +
+        '<div class="led-photo-frame">' + imgTag + '</div>' +
+        '<div class="led-info">' +
+          '<div class="led-badges-row">' +
+            '<span class="led-rank-pill"><i class="fas fa-crown"></i> ' + escPcp(rec.pencapaian) + '</span>' +
+            '<span class="led-level-pill"><i class="fas fa-globe-asia"></i> Peringkat ' + escPcp(rec.peringkat) + '</span>' +
+            '<span class="led-cat-pill">' + escPcp(rec.kategori) + '</span>' +
+          '</div>' +
+          '<div class="led-winner-name">' + escPcp(rec.nama) + ' <span style="font-size:0.84rem;font-weight:500;color:#cbd5e1;">(' + escPcp(rec.kelas || 'Wakil SKSB') + ')</span></div>' +
+          '<div class="led-event-title"><i class="fas fa-medal"></i> ' + escPcp(rec.jenisSukan) + ' — ' + escPcp(rec.kejohanan) + '</div>' +
+          '<div class="led-meta-line">' +
+            '<span><i class="fas fa-calendar-check" style="color:#fde047;"></i> ' + escPcp(rec.tarikh || '2027') + '</span>' +
+            '<span><i class="fas fa-map-marker-alt" style="color:#38bdf8;"></i> ' + escPcp(rec.lokasi || 'SK Serudong Baru') + '</span>' +
+            '<span><i class="fas fa-chalkboard-teacher" style="color:#4ade80;"></i> Pembimbing: ' + escPcp(rec.guru || 'Unit Kokurikulum') + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    if (pcpRecords.length > 0) {
+      var tickerItems = pcpRecords.slice(0, 10).map(function(r) {
+        return '🏆 ' + r.nama + ' (' + r.pencapaian + ' - ' + r.kejohanan + ' [' + r.peringkat + '])';
+      });
+      document.getElementById('led-ticker-text').textContent = tickerItems.join('   •   ');
+    }
+  }
+
+  // --- PAPARAN KESELURUHAN UI, KPI, GALERI & JADUAL ---
+  function renderAllPencapaianUI() {
+    var total = pcpRecords.length;
+    var gold = pcpRecords.filter(function(r) { return r.pencapaian.indexOf('Johan (Emas)') !== -1; }).length;
+    var podium = pcpRecords.filter(function(r) {
+      return r.pencapaian.indexOf('Johan') !== -1 || r.pencapaian.indexOf('Ketiga') !== -1;
+    }).length;
+    var highLvl = pcpRecords.filter(function(r) {
+      return r.peringkat === 'Negeri' || r.peringkat === 'Kebangsaan' || r.peringkat === 'Antarabangsa';
+    }).length;
+    var withPhotos = pcpRecords.filter(function(r) { return !!r.imageUrl; }).length;
+
+    document.getElementById('pcp-kpi-total').textContent = total;
+    document.getElementById('pcp-kpi-gold').textContent = gold;
+    document.getElementById('pcp-kpi-podium').textContent = podium;
+    document.getElementById('pcp-kpi-highlevel').textContent = highLvl;
+    document.getElementById('pcp-kpi-photos').textContent = withPhotos;
+
+    renderPcpOverviewGallery();
+    renderPcpDirectoryTable();
+    renderPcpMatrixSummary();
+    renderPcpCharts();
+  }
+
+  function renderPcpOverviewGallery() {
+    var items = getLedSourceItems();
+    if (!pcpSelectedId || !items.some(function(x) { return x.id === pcpSelectedId; })) {
+      pcpSelectedId = items[0].id;
+    }
+
+    var fallbackImg = 'https://iili.io/ofAc5KB.png';
+    var grid = document.getElementById('pcp-overview-gallery');
+    var html = '';
+
+    var sliceItems = items.slice(0, 6);
+    for (var i = 0; i < sliceItems.length; i++) {
+      var it = sliceItems[i];
+      var selCls = (it.id === pcpSelectedId) ? 'selected' : '';
+      html += '<div class="pcp-rep-card ' + selCls + '" onclick="selectPcpGalleryCard(\'' + it.id + '\')">' +
+        '<div class="pcp-rep-img-wrap">' +
+          '<img src="' + (it.imageUrl || fallbackImg) + '" alt="' + escPcp(it.nama) + '" onerror="this.src=\'' + fallbackImg + '\'">' +
+          '<span class="pcp-rep-level-chip">' + escPcp(it.peringkat) + '</span>' +
+          '<span class="pcp-rep-medal-chip">' + escPcp(it.pencapaian.split(' ')[0]) + '</span>' +
+        '</div>' +
+        '<div class="pcp-rep-body">' +
+          '<h5>' + escPcp(it.nama) + '</h5>' +
+          '<div class="pcp-rep-meta"><i class="fas fa-running" style="color:#7c3aed;"></i> ' + escPcp(it.jenisSukan) + '</div>' +
+          '<div class="pcp-rep-meta"><i class="fas fa-trophy" style="color:#d97706;"></i> ' + escPcp(it.kejohanan) + '</div>' +
+        '</div>' +
+      '</div>';
+    }
+    grid.innerHTML = html;
+    renderPcpSelectedDetail();
+  }
+
+  function selectPcpGalleryCard(id) {
+    pcpSelectedId = id;
+    renderPcpOverviewGallery();
+  }
+
+  function renderPcpSelectedDetail() {
+    var items = getLedSourceItems();
+    var sel = items.find(function(x) { return x.id === pcpSelectedId; }) || items[0];
+    if (!sel) return;
+
+    var fallbackImg = 'https://iili.io/ofAc5KB.png';
+    document.getElementById('pcp-selected-detail').innerHTML =
+      '<img src="' + (sel.imageUrl || fallbackImg) + '" alt="' + escPcp(sel.nama) + '" class="pcp-detail-cover" onerror="this.src=\'' + fallbackImg + '\'">' +
+      '<h4 style="font-size:1rem;font-weight:800;color:#0f172a;">' + escPcp(sel.nama) + '</h4>' +
+      '<div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">' +
+        '<span style="background:#fef3c7;color:#b45309;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:800;">' + escPcp(sel.pencapaian) + '</span>' +
+        '<span style="background:#ede9fe;color:#6d28d9;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:700;">' + escPcp(sel.peringkat) + '</span>' +
+      '</div>' +
+      '<div class="pcp-detail-list">' +
+        '<div class="pcp-detail-row"><i class="fas fa-user-graduate"></i> <span><strong>Kelas / Kategori:</strong> ' + escPcp(sel.kelas || '-') + ' (' + escPcp(sel.kategori) + ')</span></div>' +
+        '<div class="pcp-detail-row"><i class="fas fa-medal"></i> <span><strong>Sukan / Acara:</strong> ' + escPcp(sel.jenisSukan) + '</span></div>' +
+        '<div class="pcp-detail-row"><i class="fas fa-flag-checkered"></i> <span><strong>Kejohanan:</strong> ' + escPcp(sel.kejohanan) + '</span></div>' +
+        '<div class="pcp-detail-row"><i class="fas fa-calendar-day"></i> <span><strong>Tarikh &amp; Lokasi:</strong> ' + escPcp(sel.tarikh || '-') + ' | ' + escPcp(sel.lokasi || '-') + '</span></div>' +
+        '<div class="pcp-detail-row"><i class="fas fa-chalkboard-teacher"></i> <span><strong>Guru Pembimbing:</strong> ' + escPcp(sel.guru || '-') + '</span></div>' +
+      '</div>' +
+      (sel.catatan ? '<div style="margin-top:10px;padding:9px 12px;background:#f5f3ff;border-left:3px solid #7c3aed;border-radius:8px;font-size:0.74rem;color:#4c1d95;">' + escPcp(sel.catatan) + '</div>' : '');
+  }
+
+  // --- BORANG SIMPAN PENCAPAIAN ---
+  function submitPencapaianForm(e) {
+    e.preventDefault();
+    var fileInput = document.getElementById('pcp-file');
+    var file = (fileInput.files && fileInput.files[0]) ? fileInput.files[0] : null;
+
+    if (file && file.size > 8 * 1024 * 1024) {
+      alert('Saiz fail gambar melebihi 8MB. Sila pilih gambar yang lebih kecil.');
+      return;
+    }
+
+    var btn = document.getElementById('btn-save-pcp');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan Pencapaian & Gambar...';
+
+    var payload = {
+      nama: document.getElementById('pcp-nama').value,
+      kelas: document.getElementById('pcp-kelas').value,
+      tarikh: document.getElementById('pcp-tarikh').value,
+      kategori: document.getElementById('pcp-kategori').value,
+      jenisSukan: document.getElementById('pcp-jenis').value,
+      kejohanan: document.getElementById('pcp-kejohanan').value,
+      peringkat: document.getElementById('pcp-peringkat').value,
+      pencapaian: document.getElementById('pcp-pencapaian').value,
+      lokasi: document.getElementById('pcp-lokasi').value,
+      guru: document.getElementById('pcp-guru').value,
+      catatan: document.getElementById('pcp-catatan').value,
+      fileData: null
+    };
+
+    var sendNow = function() {
+      google.script.run
+        .withSuccessHandler(function(res) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-paper-plane"></i> Simpan Pencapaian & Paparkan ke Papan LED';
+          if (res && res.status === 'success' && res.record) {
+            pcpRecords.unshift(res.record);
+            pcpSelectedId = res.record.id;
+            document.getElementById('form-pcp-entry').reset();
+            document.getElementById('pcp-tarikh').value = new Date().toISOString().slice(0, 10);
+            document.getElementById('pcp-sync-pill').innerHTML = '<i class="fas fa-check-circle"></i> i-PENCAPAIAN Aktif (' + pcpRecords.length + ')';
+            renderAllPencapaianUI();
+            jumpToPcpTab('overview');
+            triggerRandomLedSlide();
+            alert('Rekod pencapaian murid berjaya disimpan dan kini ditayangkan pada Papan LED Kejayaan!');
+          } else {
+            alert(res ? res.message : 'Gagal menyimpan rekod.');
+          }
+        })
+        .withFailureHandler(function() {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-paper-plane"></i> Simpan Pencapaian & Paparkan ke Papan LED';
+          alert('Ralat sambungan semasa menyimpan pencapaian.');
+        })
+        .addPencapaianRecord(payload);
+    };
+
+    if (file) {
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        payload.fileData = {
+          fileName: file.name,
+          mimeType: file.type,
+          base64Data: ev.target.result.split(',')[1]
+        };
+        sendNow();
+      };
+      reader.readAsDataURL(file);
+    } else {
+      sendNow();
+    }
+  }
+
+  // --- JADUAL DIREKTORI & PENAPIS ---
+  function handlePcpSearch() {
+    renderPcpDirectoryTable();
+  }
+
+  function renderPcpDirectoryTable() {
+    var tbody = document.getElementById('pcp-directory-tbody');
+    var q = (document.getElementById('pcp-global-search').value || '').toLowerCase().trim();
+    var lvl = document.getElementById('pcp-filter-level').value;
+    var cat = document.getElementById('pcp-filter-cat').value;
+
+    var filtered = pcpRecords.filter(function(r) {
+      if (lvl !== 'ALL' && r.peringkat !== lvl) return false;
+      if (cat !== 'ALL' && r.kategori !== cat) return false;
+      if (q) {
+        var hay = (r.nama + ' ' + r.kelas + ' ' + r.jenisSukan + ' ' + r.kejohanan + ' ' + r.peringkat + ' ' + r.pencapaian + ' ' + r.guru).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;color:#64748b;">Tiada rekod pencapaian ditemui.</td></tr>';
+      return;
+    }
+
+    var fallbackImg = 'https://iili.io/ofAc5KB.png';
+    var html = '';
+    for (var i = 0; i < filtered.length; i++) {
+      var r = filtered[i];
+      html += '<tr>' +
+        '<td><strong>' + (i + 1) + '</strong></td>' +
+        '<td><img src="' + (r.imageUrl || fallbackImg) + '" alt="Wakil" style="width:44px;height:44px;border-radius:10px;object-fit:cover;border:1px solid #cbd5e1;" onerror="this.src=\'' + fallbackImg + '\'"></td>' +
+        '<td style="white-space:nowrap;">' + escPcp(r.tarikh) + '</td>' +
+        '<td><strong>' + escPcp(r.nama) + '</strong><br><small style="color:#64748b;">' + escPcp(r.kelas) + '</small></td>' +
+        '<td><strong>' + escPcp(r.jenisSukan) + '</strong><br><small style="color:#64748b;">' + escPcp(r.kejohanan) + '</small></td>' +
+        '<td><span style="background:#ede9fe;color:#6d28d9;padding:3px 9px;border-radius:20px;font-size:0.71rem;font-weight:700;white-space:nowrap;">' + escPcp(r.peringkat) + '</span></td>' +
+        '<td><strong style="color:#b45309;">' + escPcp(r.pencapaian) + '</strong></td>' +
+        '<td>' + escPcp(r.guru || '-') + '</td>' +
+        '<td><button type="button" class="btn-pcp-danger" onclick="deletePcpRecordWithAdmin(\'' + r.id + '\')"><i class="fas fa-trash"></i></button></td>' +
+      '</tr>';
+    }
+    tbody.innerHTML = html;
+  }
+
+  // --- MATRIKS DOKUMENTASI, CETAKAN PDF & MUAT TURUN CSV ---
+  function computeLevelMatrix() {
+    var totalAll = pcpRecords.length;
+    return PCP_LEVELS.map(function(lv) {
+      var sub = pcpRecords.filter(function(r) { return r.peringkat === lv; });
+      var emas = sub.filter(function(r) { return r.pencapaian.indexOf('Johan (Emas)') !== -1; }).length;
+      var perak = sub.filter(function(r) { return r.pencapaian.indexOf('Naib Johan') !== -1; }).length;
+      var gangsa = sub.filter(function(r) { return r.pencapaian.indexOf('Ketiga') !== -1; }).length;
+      var khas = sub.filter(function(r) { return r.pencapaian.indexOf('Keempat') !== -1 || r.pencapaian.indexOf('Anugerah Khas') !== -1; }).length;
+      var wakil = sub.length - (emas + perak + gangsa + khas);
+      var pct = totalAll > 0 ? Math.round((sub.length / totalAll) * 1000) / 10 : 0;
+      return {
+        level: lv, emas: emas, perak: perak, gangsa: gangsa,
+        khas: khas, wakil: wakil, jumlah: sub.length, pct: pct
+      };
+    });
+  }
+
+  function renderPcpMatrixSummary() {
+    var matrix = computeLevelMatrix();
+    var tbody = document.getElementById('pcp-matrix-summary-tbody');
+    var html = '';
+    for (var i = 0; i < matrix.length; i++) {
+      var m = matrix[i];
+      html += '<tr>' +
+        '<td><strong>Peringkat ' + m.level + '</strong></td>' +
+        '<td><strong>' + m.emas + '</strong></td>' +
+        '<td><strong>' + m.perak + '</strong></td>' +
+        '<td><strong>' + m.gangsa + '</strong></td>' +
+        '<td>' + m.khas + '</td>' +
+        '<td>' + m.wakil + '</td>' +
+        '<td><strong>' + m.jumlah + '</strong></td>' +
+        '<td><span style="background:#f3e8ff;color:#6d28d9;padding:2px 8px;border-radius:12px;font-weight:700;">' + m.pct + '%</span></td>' +
+      '</tr>';
+    }
+    tbody.innerHTML = html;
+  }
+
+  function printOfficialPencapaianReport() {
+    var now = new Date();
+    document.getElementById('pcp-print-date').textContent = 'Tarikh Cetakan: ' + now.toLocaleDateString('ms-MY') + ' ' + now.toLocaleTimeString('ms-MY');
+
+    document.getElementById('pcp-print-kpis').innerHTML =
+      '<div class="pcp-print-box"><strong style="font-size:14pt;">' + document.getElementById('pcp-kpi-total').textContent + '</strong><br><small>Jumlah Pencapaian</small></div>' +
+      '<div class="pcp-print-box"><strong style="font-size:14pt;">' + document.getElementById('pcp-kpi-gold').textContent + '</strong><br><small>Johan / Emas</small></div>' +
+      '<div class="pcp-print-box"><strong style="font-size:14pt;">' + document.getElementById('pcp-kpi-podium').textContent + '</strong><br><small>Podium (Top 3)</small></div>' +
+      '<div class="pcp-print-box"><strong style="font-size:14pt;">' + document.getElementById('pcp-kpi-highlevel').textContent + '</strong><br><small>Negeri – Antarabangsa</small></div>';
+
+    var matrix = computeLevelMatrix();
+    var mHtml = '';
+    for (var i = 0; i < matrix.length; i++) {
+      var m = matrix[i];
+      mHtml += '<tr><td>' + m.level + '</td><td>' + m.emas + '</td><td>' + m.perak + '</td><td>' + m.gangsa + '</td><td>' + m.khas + '</td><td>' + m.wakil + '</td><td><strong>' + m.jumlah + ' (' + m.pct + '%)</strong></td></tr>';
+    }
+    document.getElementById('pcp-print-matrix-tbody').innerHTML = mHtml;
+
+    var rHtml = '';
+    if (pcpRecords.length === 0) {
+      rHtml = '<tr><td colspan="9" style="text-align:center;">Tiada rekod pencapaian dimasukkan.</td></tr>';
+    } else {
+      for (var j = 0; j < pcpRecords.length; j++) {
+        var r = pcpRecords[j];
+        rHtml += '<tr>' +
+          '<td>' + (j + 1) + '</td>' +
+          '<td>' + escPcp(r.tarikh) + '</td>' +
+          '<td><strong>' + escPcp(r.nama) + '</strong></td>' +
+          '<td>' + escPcp(r.kelas) + '</td>' +
+          '<td>' + escPcp(r.kategori) + ' - ' + escPcp(r.jenisSukan) + '</td>' +
+          '<td>' + escPcp(r.kejohanan) + '</td>' +
+          '<td>' + escPcp(r.peringkat) + '</td>' +
+          '<td><strong>' + escPcp(r.pencapaian) + '</strong></td>' +
+          '<td>' + escPcp(r.guru) + '</td>' +
+        '</tr>';
+      }
+    }
+    document.getElementById('pcp-print-records-tbody').innerHTML = rHtml;
+
+    window.print();
+  }
+
+  function exportPencapaianCSV() {
+    if (pcpRecords.length === 0) {
+      alert('Tiada rekod pencapaian untuk dimuat turun.');
+      return;
+    }
+    var headers = ['Bil', 'Tarikh', 'Nama Murid/Pasukan', 'Tahun/Kelas', 'Bidang', 'Jenis Sukan/Acara', 'Nama Kejohanan', 'Peringkat', 'Pencapaian', 'Lokasi', 'Guru Pembimbing', 'Catatan', 'Pautan Gambar'];
+    var csvRows = [headers.join(',')];
+
+    for (var i = 0; i < pcpRecords.length; i++) {
+      var r = pcpRecords[i];
+      var cols = [
+        i + 1, r.tarikh, r.nama, r.kelas, r.kategori, r.jenisSukan,
+        r.kejohanan, r.peringkat, r.pencapaian, r.lokasi, r.guru, r.catatan, r.imageUrl
+      ].map(function(val) {
+        return '"' + String(val || '').replace(/"/g, '""') + '"';
+      });
+      csvRows.push(cols.join(','));
+    }
+
+    var blob = new Blob(['\uFEFF' + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'Rekod_iPencapaian_SKSB_' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  // --- CARTA ANALISIS & GRAF ---
+  function renderPcpCharts() {
+    if (typeof Chart === 'undefined') return;
+
+    var lvlCounts = PCP_LEVELS.map(function(lv) {
+      return pcpRecords.filter(function(r) { return r.peringkat === lv; }).length;
+    });
+    var lvlColors = ['#94a3b8', '#38bdf8', '#6366f1', '#a855f7', '#f59e0b', '#ec4899'];
+
+    var medalLabels = ['Johan (Emas)', 'Naib Johan (Perak)', 'Ketiga (Gangsa)', 'Anugerah Khas / Ke-4', 'Wakil / Penyertaan'];
+    var medalCounts = [
+      pcpRecords.filter(function(r) { return r.pencapaian.indexOf('Johan (Emas)') !== -1; }).length,
+      pcpRecords.filter(function(r) { return r.pencapaian.indexOf('Naib Johan') !== -1; }).length,
+      pcpRecords.filter(function(r) { return r.pencapaian.indexOf('Ketiga') !== -1; }).length,
+      pcpRecords.filter(function(r) { return r.pencapaian.indexOf('Keempat') !== -1 || r.pencapaian.indexOf('Anugerah Khas') !== -1; }).length,
+      pcpRecords.filter(function(r) { return r.pencapaian.indexOf('Wakil') !== -1; }).length
+    ];
+    var hasMedals = medalCounts.some(function(v) { return v > 0; });
+    var medalColors = ['#eab308', '#94a3b8', '#d97706', '#8b5cf6', '#0ea5e9'];
+
+    var cats = ['Sukan & Permainan', 'Unit Beruniform', 'Kelab & Persatuan', 'Kejohanan Khas / Terbuka'];
+    var catCounts = cats.map(function(c) {
+      return pcpRecords.filter(function(r) { return r.kategori === c; }).length;
+    });
+
+    if (pcpCharts.lvl) pcpCharts.lvl.destroy();
+    pcpCharts.lvl = new Chart(document.getElementById('pcp-chart-levels'), {
+      type: 'bar',
+      data: {
+        labels: ['Sekolah', 'Daerah', 'Bahagian', 'Negeri', 'Kebangsaan', 'Antarabangsa'],
+        datasets: [{ label: 'Bilangan', data: lvlCounts, backgroundColor: lvlColors, borderRadius: 7 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+      }
+    });
+
+    if (pcpCharts.mdl) pcpCharts.mdl.destroy();
+    pcpCharts.mdl = new Chart(document.getElementById('pcp-chart-medals'), {
+      type: 'doughnut',
+      data: {
+        labels: medalLabels,
+        datasets: [{ data: hasMedals ? medalCounts : [1, 1, 1, 1, 1], backgroundColor: medalColors, borderWidth: 2, borderColor: '#fff' }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false, cutout: '60%',
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: function(ctx) { return ctx.label + ': ' + medalCounts[ctx.dataIndex] + ' rekod'; }
+            }
+          }
+        }
+      }
+    });
+
+    if (pcpCharts.cat) pcpCharts.cat.destroy();
+    pcpCharts.cat = new Chart(document.getElementById('pcp-chart-categories'), {
+      type: 'bar',
+      data: {
+        labels: ['Sukan', 'Beruniform', 'Kelab/Ko-Akad', 'Khas/Terbuka'],
+        datasets: [{ label: 'Rekod', data: catCounts, backgroundColor: ['#f59e0b', '#10b981', '#3b82f6', '#8b5cf6'], borderRadius: 7 }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+      }
+    });
+
+    if (pcpCharts.docLvl) pcpCharts.docLvl.destroy();
+    pcpCharts.docLvl = new Chart(document.getElementById('pcp-doc-chart-level'), {
+      type: 'bar',
+      data: {
+        labels: ['Sekolah', 'Daerah', 'Bahagian', 'Negeri', 'Kebangsaan', 'Antarabangsa'],
+        datasets: [{ label: 'Bilangan Wakil/Kejayaan', data: lvlCounts, backgroundColor: lvlColors, borderRadius: 7 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+    });
+
+    if (pcpCharts.docMdl) pcpCharts.docMdl.destroy();
+    pcpCharts.docMdl = new Chart(document.getElementById('pcp-doc-chart-medal'), {
+      type: 'pie',
+      data: {
+        labels: medalLabels,
+        datasets: [{ data: hasMedals ? medalCounts : [1, 1, 1, 1, 1], backgroundColor: medalColors, borderWidth: 2, borderColor: '#fff' }]
+      },
+      options: { responsive: true, maintainAspectRatio: false }
+    });
+  }
+
+  // --- AKSES & TINDAKAN ADMIN ("sksb123") ---
+  function promptPcpAdminUnlock() {
+    if (pcpAdminUnlocked) {
+      jumpToPcpTab('admin');
+      return;
+    }
+    var pwd = prompt('PENGESAHAN ADMIN i-PENCAPAIAN\n\nMasukkan kata laluan Admin:');
+    if (pwd === null) return;
+    if (pwd === 'sksb123') {
+      pcpAdminUnlocked = true;
+      pcpAdminPwdCache = pwd;
+      var badge = document.getElementById('btn-pcp-admin-status');
+      badge.classList.add('unlocked');
+      badge.innerHTML = '<i class="fas fa-unlock-alt"></i> Admin Aktif';
+      alert('Mod Admin i-PENCAPAIAN diaktifkan!');
+    } else {
+      alert('Kata laluan Admin salah!');
+    }
+  }
+
+  function openPcpAdminTab(btnEl) {
+    if (!pcpAdminUnlocked) {
+      promptPcpAdminUnlock();
+      if (!pcpAdminUnlocked) return;
+    }
+    switchPcpTab('admin', btnEl);
+  }
+
+  function deletePcpRecordWithAdmin(recordId) {
+    var pwd = pcpAdminUnlocked ? pcpAdminPwdCache : prompt('TINDAKAN ADMIN DIPERLUKAN\n\nMasukkan kata laluan Admin ("sksb123") untuk memadam rekod pencapaian ini:');
+    if (pwd === null) return;
+    if (pwd !== 'sksb123') {
+      alert('Kata laluan salah! Rekod tidak dipadam.');
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (res && res.status === 'success') {
+          pcpRecords = pcpRecords.filter(function(r) { return r.id !== recordId; });
+          renderAllPencapaianUI();
+          triggerRandomLedSlide();
+        } else {
+          alert(res ? res.message : 'Gagal memadam rekod.');
+        }
+      })
+      .deletePencapaianRecordAdmin('SINGLE', recordId, pwd);
+  }
+
+  function resetAllPencapaianAdmin() {
+    if (!confirm('AMARAN: Adakah anda pasti mahu memadam SEMUA rekod pencapaian murid dalam pangkalan data?')) return;
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (res && res.status === 'success') {
+          pcpRecords = [];
+          renderAllPencapaianUI();
+          triggerRandomLedSlide();
+          alert('Semua rekod pencapaian telah dikosongkan.');
+        }
+      })
+      .deletePencapaianRecordAdmin('RESET_ALL', '', pcpAdminPwdCache);
+  }
+
+  function escPcp(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+</script>

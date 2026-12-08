@@ -1,0 +1,25 @@
+{
+  "name": "eKOKUM SKSB - SK Serudong Baru",
+  "short_name": "eKOKUM SKSB",
+  "description": "Sistem Maklumat & Pengurusan Kokurikulum Bersepadu SK Serudong Baru, Tawau",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "https://iili.io/oKLjfAN.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://iili.io/oKLjfAN.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
