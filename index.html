@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="ms" style="background-color: #ffffff;">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
   <title>eKOKUM SKSB</title>
+
+  <!-- Pra-muat Ikon Aplikasi supaya keluar serta-merta pada Splash Screen -->
+  <link rel="preload" as="image" href="https://iili.io/oIqDuAF.png">
 
   <!-- Konfigurasi PWA & Android Chrome -->
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#0284c7">
+  <meta name="theme-color" content="#ffffff">
   <meta name="mobile-web-app-capable" content="yes">
 
   <!-- Konfigurasi Khas iOS / iPhone / iPad (Safari Add to Home Screen) -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="eKOKUM SKSB">
-  <link rel="apple-touch-icon" href="https://iili.io/oKLjfAN.png">
-  <link rel="icon" type="image/png" href="https://iili.io/oKLjfAN.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://iili.io/oIqDuAF.png">
+  <link rel="icon" type="image/png" href="https://iili.io/oIqDuAF.png">
   
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -26,10 +30,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Chart.js untuk Analisis & Graf -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
 
   <!-- SheetJS (XLSX) untuk Jana Templat & Muat Naik Senarai Murid Excel .XLSX -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
 
   <!-- Jambatan API Pintar ke Google Apps Script -->
   <script src="/api-bridge.js"></script>
@@ -42,37 +46,133 @@
       -webkit-tap-highlight-color: transparent;
     }
     
-    body {
-      font-family: 'Poppins', sans-serif;
+    html, body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       font-size: 16px;
+      background-color: #ffffff;
       background: linear-gradient(135deg, #ffffff 0%, #bce0fd 100%);
       min-height: 100vh;
       color: #1e293b;
     }
 
-    /* Skrin Pemuatan Awal Modul */
+    /* --- SKRIN PEMUATAN CERAH PINTAR (ANTI-SKRIN GELAP) --- */
     #app-boot-loader {
       position: fixed;
       inset: 0;
-      background: linear-gradient(135deg, #ffffff 0%, #dbeafe 100%);
-      z-index: 9999;
+      background: radial-gradient(circle at center, #ffffff 0%, #eff6ff 60%, #dbeafe 100%);
+      z-index: 99999;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      transition: opacity 0.3s ease;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
-    #app-boot-loader img {
-      width: 86px;
-      height: auto;
-      animation: pulseLogo 1.4s infinite ease-in-out;
+    .boot-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 320px;
+      width: 100%;
+    }
+
+    .boot-icon-wrapper {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .boot-spinner-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      border: 3px solid rgba(2, 132, 199, 0.14);
+      border-top-color: #0284c7;
+      border-right-color: #38bdf8;
+      animation: bootSpin 1.15s linear infinite;
+    }
+
+    .boot-app-icon {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 6px;
+      box-shadow: 0 10px 25px rgba(2, 132, 199, 0.18);
+      animation: pulseLogo 1.8s infinite ease-in-out;
+    }
+
+    @keyframes bootSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
     }
 
     @keyframes pulseLogo {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
+      50% { transform: scale(1.05); }
+    }
+
+    .boot-app-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .boot-status-main {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #0284c7;
+      margin-bottom: 12px;
+    }
+
+    .boot-progress-track {
+      width: 190px;
+      height: 5px;
+      background: #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .boot-progress-bar {
+      position: absolute;
+      top: 0;
+      left: -45%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #0284c7);
+      border-radius: 10px;
+      animation: bootSlide 1.25s infinite ease-in-out;
+    }
+
+    @keyframes bootSlide {
+      0% { left: -45%; }
+      100% { left: 100%; }
+    }
+
+    .boot-slow-notice {
+      margin-top: 14px;
+      font-size: 0.76rem;
+      color: #64748b;
+      line-height: 1.45;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      min-height: 34px;
+    }
+
+    .boot-slow-notice.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     /* Wrapper Paparan Utama (Biolink) */
@@ -97,7 +197,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       border: 1.5px solid #bae6fd;
       border-radius: 14px;
       padding: 9px 13px;
@@ -113,17 +213,21 @@
     .pwa-strip-info {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       font-size: 0.74rem;
       color: #0f172a;
       line-height: 1.3;
     }
 
     .pwa-strip-info img {
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
       object-fit: contain;
       flex-shrink: 0;
+      background: #f8fafc;
+      padding: 2px;
+      border: 1px solid #e2e8f0;
     }
 
     .btn-pwa-install {
@@ -354,7 +458,7 @@
       line-height: 1.5;
     }
 
-    /* --- TETAPAN RESPONSIF --- */
+    /* --- TETAPAN RESPONSIF SEMUA PERANTI --- */
     @media (max-width: 600px) {
       #home-view { padding: 12px 12px 18px; }
       .header-brand { margin-bottom: 10px; }
@@ -367,6 +471,8 @@
       .btn-title { font-size: 0.96rem; }
       .btn-sub { font-size: 0.65rem; }
       .btn-arrow { width: 16px; font-size: 0.88rem; }
+      .boot-icon-wrapper { width: 96px; height: 96px; }
+      .boot-app-icon { width: 72px; height: 72px; }
     }
 
     @media (max-width: 360px) {
@@ -376,16 +482,27 @@
       .btn-logo { max-width: 54px; }
       .btn-title { font-size: 0.9rem; }
       .btn-sub { font-size: 0.61rem; }
+      .pwa-strip-info span { font-size: 0.68rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Skrin Pemuatan Awal -->
-  <div id="app-boot-loader">
-    <img src="https://iili.io/oKLjfAN.png" alt="Logo SKSB">
-    <div style="font-size:0.85rem;font-weight:700;color:#0369a1;">
-      <i class="fas fa-circle-notch fa-spin"></i> Memuatkan Sistem eKOKUM SKSB...
+  <!-- SKRIN PEMUATAN CERAH PINTAR (TIADA LAGI SKRIN GELAP SEMASA AKSES PERLAHAN) -->
+  <div id="app-boot-loader" role="status" aria-live="polite">
+    <div class="boot-card">
+      <div class="boot-icon-wrapper">
+        <div class="boot-spinner-ring"></div>
+        <img src="https://iili.io/oIqDuAF.png" alt="eKOKUM SKSB Icon" class="boot-app-icon">
+      </div>
+      <div class="boot-app-name">eKOKUM SKSB</div>
+      <div id="boot-status-main" class="boot-status-main">Connecting to server...</div>
+      <div class="boot-progress-track">
+        <div class="boot-progress-bar"></div>
+      </div>
+      <div id="boot-slow-notice" class="boot-slow-notice">
+        Establishing secure connection.<br>Please wait a moment...
+      </div>
     </div>
   </div>
 
@@ -396,17 +513,18 @@
       <!-- Bar Pintar Pasang Aplikasi ke Skrin Utama (Android & iPhone) -->
       <div id="pwa-install-strip" class="pwa-install-strip">
         <div class="pwa-strip-info">
-          <img src="https://iili.io/oKLjfAN.png" alt="Ikon App">
+          <img src="https://iili.io/oIqDuAF.png" alt="Ikon App eKOKUM">
           <div>
-            <strong style="display:block;color:#0369a1;">Aplikasi eKOKUM SKSB</strong>
-            <span>Pasang pintasan aplikasi ke telefon anda</span>
+            <strong style="display:block;color:#0369a1;">eKOKUM SKSB App</strong>
+            <span>Install shortcut to your device</span>
           </div>
         </div>
         <button type="button" class="btn-pwa-install" onclick="handleInstallClick()">
-          <i class="fas fa-download"></i> Pasang App
+          <i class="fas fa-download"></i> Install
         </button>
       </div>
       
+      <!-- Logo Rasmi Sekolah & Tajuk Sistem Kekal Di Dalam Paparan -->
       <div class="header-brand">
         <img src="https://iili.io/oKLjfAN.png" alt="Logo SK Serudong Baru" class="logo">
         <img src="https://iili.io/oBpV0b4.webp" alt="eKOKUM SKSB - Sistem Maklumat Kokurikulum SK Serudong Baru, Tawau" class="title-banner">
@@ -461,34 +579,60 @@
       SK Serudong Baru, Tawau | v1.0 <br>
       
       <div id="db-status-container" class="db-status" style="color: #64748b;">
-        <i class="fas fa-spinner fa-spin"></i> Menyemak Pangkalan Data...
+        <i class="fas fa-spinner fa-spin"></i> Connecting...
       </div>
     </div>
   </div>
 
-  <!-- BEKAS MODUL DINAMIK (DIMUATKAN SECARA AUTOMATIK DARIPADA FAIL HTML) -->
+  <!-- BEKAS MODUL DINAMIK -->
   <div id="modules-mount-point"></div>
 
   <!-- MODAL PANDUAN KHAS iOS (IPHONE / IPAD SAFARI) -->
   <div id="ios-guide-modal" class="ios-guide-overlay" onclick="if(event.target.id==='ios-guide-modal') this.classList.remove('show')">
     <div class="ios-guide-card">
-      <img src="https://iili.io/oKLjfAN.png" alt="Logo SKSB" style="width:58px;margin-bottom:8px;">
-      <h3 style="font-size:1rem;color:#0f172a;">Pasang ke Skrin Utama iPhone / iPad</h3>
-      <p style="font-size:0.75rem;color:#64748b;margin-top:4px;">Ikuti 2 langkah mudah ini di pelayar <strong>Safari</strong>:</p>
+      <img src="https://iili.io/oIqDuAF.png" alt="Ikon eKOKUM SKSB" style="width:62px;height:62px;border-radius:14px;margin-bottom:8px;box-shadow:0 4px 12px rgba(0,0,0,0.12);">
+      <h3 style="font-size:1rem;color:#0f172a;">Add to Home Screen</h3>
+      <p style="font-size:0.75rem;color:#64748b;margin-top:4px;">Follow these 2 steps in <strong>Safari</strong> (iPhone / iPad):</p>
       <div class="ios-step-box">
-        <strong>1.</strong> Tekan ikon <strong>Kongsi (Share)</strong> <i class="fas fa-arrow-up-from-bracket" style="color:#0284c7;"></i> di bar bawah pelayar Safari anda.
+        <strong>1.</strong> Tap the <strong>Share</strong> icon <i class="fas fa-arrow-up-from-bracket" style="color:#0284c7;"></i> at the bottom bar of Safari.
       </div>
       <div class="ios-step-box">
-        <strong>2.</strong> Tatal ke bawah dan pilih <strong>"Add to Home Screen"</strong> (Tambah ke Skrin Utama) <i class="far fa-plus-square" style="color:#0284c7;"></i>, kemudian tekan <strong>Add</strong>.
+        <strong>2.</strong> Scroll down and tap <strong>"Add to Home Screen"</strong> <i class="far fa-plus-square" style="color:#0284c7;"></i>, then tap <strong>Add</strong>.
       </div>
       <button type="button" onclick="document.getElementById('ios-guide-modal').classList.remove('show')" style="margin-top:14px;width:100%;padding:10px;border:none;border-radius:10px;background:#0284c7;color:#fff;font-family:'Poppins',sans-serif;font-weight:700;cursor:pointer;">
-        Faham, Tutup
+        Got it
       </button>
     </div>
   </div>
 
   <script>
-    // --- 1. PEMUAT MODUL DINAMIK (PENGGANTI <?!= include() ?> APPS SCRIPT) ---
+    // --- PEMASA MESEJ SAMBUNGAN PERLAHAN (HANYA KELUAR JIKA LOADING > 3.5 SAAT) ---
+    var slowTimer1 = setTimeout(function() {
+      var notice = document.getElementById('boot-slow-notice');
+      var mainTxt = document.getElementById('boot-status-main');
+      if (notice) notice.classList.add('visible');
+      if (mainTxt) mainTxt.textContent = 'Still connecting...';
+    }, 3500);
+
+    var slowTimer2 = setTimeout(function() {
+      var notice = document.getElementById('boot-slow-notice');
+      if (notice) {
+        notice.innerHTML = 'Taking slightly longer than usual.<br>Almost there, thank you for your patience...';
+      }
+    }, 9000);
+
+    function dismissBootLoader() {
+      clearTimeout(slowTimer1);
+      clearTimeout(slowTimer2);
+      var loader = document.getElementById('app-boot-loader');
+      if (loader) {
+        loader.style.opacity = '0';
+        loader.style.visibility = 'hidden';
+        setTimeout(function() { loader.style.display = 'none'; }, 360);
+      }
+    }
+
+    // --- 1. PEMUAT MODUL SERENTAK (PARALLEL FETCH SUPAYA JAUH LEBIH LAJU) ---
     var MODULE_FILES = [
       '/calendar.html',
       '/gerko.html',
@@ -498,25 +642,29 @@
 
     async function loadAllModules() {
       var mount = document.getElementById('modules-mount-point');
-      for (var i = 0; i < MODULE_FILES.length; i++) {
-        try {
-          var res = await fetch(MODULE_FILES[i]);
-          if (!res.ok) throw new Error('Gagal memuatkan ' + MODULE_FILES[i]);
-          var htmlText = await res.text();
-          injectHtmlAndExecuteScripts(mount, htmlText);
-        } catch (err) {
-          console.error(err);
+      try {
+        // Muat turun kesemua 4 modul secara serentak supaya masa menunggu minimum
+        var responses = await Promise.all(
+          MODULE_FILES.map(function(url) {
+            return fetch(url).then(function(r) {
+              return r.ok ? r.text() : '';
+            }).catch(function() { return ''; });
+          })
+        );
+
+        for (var i = 0; i < responses.length; i++) {
+          if (responses[i]) {
+            injectHtmlAndExecuteScripts(mount, responses[i]);
+          }
         }
+      } catch (err) {
+        console.error(err);
       }
 
-      // Sembunyikan skrin boot loader selepas semua modul sedia
-      var loader = document.getElementById('app-boot-loader');
-      if (loader) {
-        loader.style.opacity = '0';
-        setTimeout(function() { loader.style.display = 'none'; }, 300);
-      }
+      // Tutup skrin loading sebaik sahaja antaramuka siap dimuatkan
+      dismissBootLoader();
 
-      // Semak sambungan API Google Sheet
+      // Semak sambungan API Google Sheet di latar belakang
       google.script.run
         .withSuccessHandler(updateStatus)
         .withFailureHandler(function() { updateStatus({ status: 'error' }); })
@@ -555,10 +703,10 @@
       var statusContainer = document.getElementById('db-status-container');
       if (response && response.status === 'success') {
         statusContainer.style.color = '#059669';
-        statusContainer.innerHTML = '<i class="fas fa-check-circle"></i> Pangkalan Data: Aktif';
+        statusContainer.innerHTML = '<i class="fas fa-check-circle"></i> Database: Connected';
       } else {
         statusContainer.style.color = '#dc2626';
-        statusContainer.innerHTML = '<i class="fas fa-times-circle"></i> Pangkalan Data: Gagal';
+        statusContainer.innerHTML = '<i class="fas fa-times-circle"></i> Database: Offline';
       }
     }
 
@@ -608,18 +756,16 @@
     function initPwaFeatures() {
       if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js').catch(function(err) {
-          console.warn('SW gagal didaftarkan:', err);
+          console.warn('SW registration skipped:', err);
         });
       }
 
       if (isInStandaloneMode) return;
 
-      // Jika pengguna iPhone/iPad (Safari), terus paparkan butang panduan Add to Home Screen
       if (isIosDevice) {
         document.getElementById('pwa-install-strip').classList.add('show');
       }
 
-      // Jika pengguna Android/Desktop Chrome, tangkap event beforeinstallprompt
       window.addEventListener('beforeinstallprompt', function(e) {
         e.preventDefault();
         deferredInstallPrompt = e;
@@ -641,7 +787,7 @@
       } else if (isIosDevice) {
         document.getElementById('ios-guide-modal').classList.add('show');
       } else {
-        alert('Untuk memasang pintasan aplikasi: Klik menu 3 titik di penjuru kanan atas pelayar Chrome anda dan pilih "Install app" atau "Add to Home screen".');
+        alert('To install app shortcut: Tap the 3-dots menu in your Chrome browser and select "Install app" or "Add to Home screen".');
       }
     }
   </script>
