@@ -1,9 +1,10 @@
-const CACHE_NAME = "ekokum-sksb-pwa-v1";
+const CACHE_NAME = "ekokum-sksb-pwa-v2";
 const CORE_ASSETS = [
   "/",
   "/index.html",
   "/manifest.json",
-  "/api-bridge.js"
+  "/api-bridge.js",
+  "https://iili.io/oIqDuAF.png"
 ];
 
 self.addEventListener("install", function (event) {
@@ -31,14 +32,18 @@ self.addEventListener("activate", function (event) {
 });
 
 self.addEventListener("fetch", function (event) {
-  // Jangan cache panggilan POST API ke Google Apps Script supaya data sentiasa terkini (real-time)
   if (event.request.method !== "GET" || event.request.url.indexOf("script.google.com") !== -1) {
     return;
   }
 
+  // Utamakan versi terkini dari rangkaian (Network First), guna cache jika talian perlahan/terputus
   event.respondWith(
-    fetch(event.request).catch(function () {
-      return caches.match(event.request);
-    })
+    fetch(event.request)
+      .then(function (networkResponse) {
+        return networkResponse;
+      })
+      .catch(function () {
+        return caches.match(event.request);
+      })
   );
 });
