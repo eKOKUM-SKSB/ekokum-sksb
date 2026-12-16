@@ -1,0 +1,2111 @@
+<style>
+  /* --- GAYA DASHBOARD MODUL UTAMA (TEMA MERAH KRIMSON / ROSE SMARTTRAX) --- */
+  #utama-view {
+    display: none;
+    min-height: 100vh;
+    background: #f1f5f9;
+    font-family: 'Poppins', sans-serif;
+    color: #1e293b;
+  }
+
+  .utm-app-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+  }
+
+  /* --- SIDEBAR KIRI (KRIMSON GELAP / MAROON + EMAS) --- */
+  .utm-sidebar {
+    width: 254px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, #881337 0%, #4c0519 58%, #1f030b 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 14px 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1100;
+    box-shadow: 4px 0 24px rgba(76, 5, 25, 0.22);
+    transition: transform 0.28s ease;
+  }
+
+  .utm-brand-box {
+    text-align: center;
+    padding: 4px 8px 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    margin-bottom: 16px;
+  }
+
+  .utm-brand-box img {
+    width: 68px;
+    height: auto;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+  }
+
+  .utm-brand-box h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: #fecdd3;
+    letter-spacing: 0.4px;
+  }
+
+  .utm-brand-box p {
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.78);
+    margin-top: 2px;
+  }
+
+  .utm-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+  }
+
+  .utm-nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.86);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.81rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s ease;
+  }
+
+  .utm-nav-btn i {
+    width: 18px;
+    text-align: center;
+    font-size: 0.92rem;
+  }
+
+  .utm-nav-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+
+  .utm-nav-btn.active {
+    background: linear-gradient(90deg, #fb7185 0%, #fda4af 100%);
+    color: #4c0519;
+    font-weight: 700;
+    box-shadow: 0 6px 14px rgba(251, 113, 133, 0.36);
+  }
+
+  .utm-nav-btn.admin-locked {
+    border: 1px dashed rgba(253, 164, 175, 0.48);
+    margin-top: 6px;
+    color: #fde047;
+  }
+
+  .utm-sidebar-footer {
+    margin-top: 18px;
+    padding: 14px 10px 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    text-align: center;
+  }
+
+  .utm-motto-script {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #fda4af;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+  }
+
+  .utm-motto-sub {
+    font-size: 0.64rem;
+    letter-spacing: 1.4px;
+    color: rgba(255, 255, 255, 0.72);
+    text-transform: uppercase;
+    line-height: 1.5;
+  }
+
+  .btn-utm-home {
+    margin-top: 12px;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  .btn-utm-home:hover {
+    background: #ffffff;
+    color: #881337;
+  }
+
+  .utm-sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    z-index: 1050;
+  }
+
+  /* --- KAWASAN UTAMA KANAN --- */
+  .utm-main-area {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 20px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .utm-topbar {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    flex-wrap: wrap;
+  }
+
+  .utm-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .btn-utm-mobile-menu {
+    display: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #881337;
+    font-size: 1rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .utm-search-box {
+    position: relative;
+    flex: 1;
+    max-width: 440px;
+  }
+
+  .utm-search-box i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 0.85rem;
+  }
+
+  .utm-search-box input {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    padding: 9px 14px 9px 36px;
+    border-radius: 25px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #1e293b;
+    outline: none;
+  }
+
+  .utm-search-box input:focus {
+    border-color: #e11d48;
+    background: #ffffff;
+  }
+
+  .utm-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .utm-sync-pill {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #ffe4e6;
+    color: #be123c;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-utm-admin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .btn-utm-admin-badge.unlocked {
+    background: #dcfce7;
+    color: #15803d;
+    border-color: #86efac;
+  }
+
+  .utm-profile-chip {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-left: 10px;
+    border-left: 1px solid #e2e8f0;
+  }
+
+  .utm-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e11d48, #fb7185);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .utm-profile-text strong {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.15;
+    letter-spacing: 0.3px;
+  }
+
+  .utm-profile-text span {
+    display: block;
+    font-size: 0.68rem;
+    color: #64748b;
+  }
+
+  /* --- HERO BANNER KRIMSON / ROSE --- */
+  .utm-hero-banner {
+    background: linear-gradient(125deg, #fff1f2 0%, #ffe4e6 48%, #fef3c7 100%);
+    border-radius: 20px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border: 1px solid #fecdd3;
+    box-shadow: 0 8px 22px rgba(225, 29, 72, 0.08);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .utm-hero-content {
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .utm-hero-greet {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #be123c;
+    margin-bottom: 2px;
+  }
+
+  .utm-hero-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #881337;
+    line-height: 1.18;
+  }
+
+  .utm-hero-school {
+    font-size: 1.04rem;
+    font-weight: 800;
+    color: #d97706;
+    margin-bottom: 6px;
+  }
+
+  .utm-hero-desc {
+    font-size: 0.8rem;
+    color: #475569;
+    max-width: 560px;
+    margin-bottom: 14px;
+  }
+
+  .utm-hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .utm-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #ffffff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #334155;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  }
+
+  .utm-hero-art img {
+    width: 112px;
+    height: auto;
+    filter: drop-shadow(0 10px 16px rgba(190, 18, 60, 0.25));
+  }
+
+  /* --- BUTANG TINDAKAN PANTAS --- */
+  .utm-quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 10px;
+  }
+
+  .btn-utm-action {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #0f172a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    transition: all 0.16s ease;
+    text-align: left;
+  }
+
+  .btn-utm-action:hover {
+    transform: translateY(-2px);
+    border-color: #fb7185;
+    box-shadow: 0 8px 18px rgba(225, 29, 72, 0.14);
+  }
+
+  .utm-act-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  /* --- PAPAN LED INFORMASI & PENGUMUMAN RASMI --- */
+  .utm-led-shell {
+    background: radial-gradient(circle at 20% 20%, #881337 0%, #3b0617 65%, #130207 100%);
+    border-radius: 22px;
+    padding: 18px 20px;
+    border: 3px solid #fb7185;
+    box-shadow: 0 0 24px rgba(225, 29, 72, 0.25), inset 0 0 28px rgba(225, 29, 72, 0.3);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .utm-led-shell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 8px 8px;
+    pointer-events: none;
+  }
+
+  .utm-led-topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(253, 164, 175, 0.25);
+    flex-wrap: wrap;
+  }
+
+  .utm-led-title {
+    font-family: 'Orbitron', 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #fecdd3;
+    letter-spacing: 0.8px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-shadow: 0 0 10px rgba(251, 113, 133, 0.6);
+  }
+
+  .utm-led-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fde047;
+    box-shadow: 0 0 10px #fde047;
+    animation: utmBlink 1s infinite;
+  }
+
+  @keyframes utmBlink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.85); }
+  }
+
+  .btn-utm-led {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(253, 164, 175, 0.45);
+    color: #fecdd3;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .btn-utm-led:hover {
+    background: #fb7185;
+    color: #ffffff;
+  }
+
+  .utm-led-card {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(135deg, rgba(136, 19, 55, 0.78) 0%, rgba(15, 23, 42, 0.85) 100%);
+    border: 1px solid rgba(251, 113, 133, 0.45);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    animation: utmSlideFade 0.55s ease;
+  }
+
+  @keyframes utmSlideFade {
+    0% { opacity: 0; transform: translateY(12px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .utm-led-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    border: 2px solid #fda4af;
+    background: rgba(225, 29, 72, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.7rem;
+    color: #fde047;
+    flex-shrink: 0;
+  }
+
+  /* --- 4 KAD KPI STATISTIK --- */
+  .utm-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .utm-kpi-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 14px 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    border: 1px solid #f1f5f9;
+  }
+
+  .utm-kpi-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .utm-kpi-info h4 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+  }
+
+  .utm-kpi-info p {
+    font-size: 0.73rem;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 2px;
+  }
+
+  .utm-kpi-info span {
+    display: block;
+    font-size: 0.65rem;
+    color: #64748b;
+  }
+
+  /* --- KAD VISI, MISI & MOTO KOKURIKULUM --- */
+  .utm-vmm-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .utm-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 16px 18px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    border: 1px solid #f1f5f9;
+  }
+
+  .utm-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .utm-card-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* --- SUBPAGES --- */
+  .utm-subpage {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .utm-subpage.active {
+    display: flex;
+  }
+
+  /* --- SENARAI KAD PENGUMUMAN & BORANG RASMI --- */
+  .utm-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .utm-info-item {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #e11d48;
+    border-radius: 14px;
+    padding: 14px 16px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .utm-info-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+  }
+
+  .utm-forms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
+  }
+
+  .utm-form-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    transition: all 0.16s ease;
+  }
+
+  .utm-form-card:hover {
+    border-color: #fb7185;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(225, 29, 72, 0.1);
+  }
+
+  .utm-file-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  /* --- PAPARAN CARTA ORGANISASI --- */
+  .utm-org-frame {
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .utm-org-img {
+    max-width: 100%;
+    max-height: 680px;
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+    cursor: zoom-in;
+    object-fit: contain;
+  }
+
+  /* Lightbox Zum Penuh Carta Organisasi */
+  .utm-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.88);
+    z-index: 6000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .utm-lightbox.show {
+    display: flex;
+  }
+
+  .utm-lightbox img {
+    max-width: 96vw;
+    max-height: 92vh;
+    border-radius: 10px;
+    object-fit: contain;
+  }
+
+  /* --- BORANG & JADUAL DIREKTORI GURU --- */
+  .utm-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .utm-label {
+    display: block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 4px;
+  }
+
+  .utm-input {
+    width: 100%;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    padding: 9px 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #0f172a;
+    outline: none;
+  }
+
+  .utm-input:focus {
+    border-color: #e11d48;
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+  }
+
+  .btn-utm-primary {
+    background: linear-gradient(135deg, #e11d48 0%, #fb7185 100%);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 11px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    text-decoration: none;
+  }
+
+  .btn-utm-blue {
+    background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+    color: #ffffff;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+
+  .btn-utm-danger {
+    background: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-utm-danger:hover {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
+  .utm-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+  }
+
+  .utm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    min-width: 800px;
+  }
+
+  .utm-table th {
+    background: #fff1f2;
+    color: #881337;
+    font-weight: 700;
+    text-align: left;
+    padding: 11px 12px;
+    border-bottom: 2px solid #fecdd3;
+    white-space: nowrap;
+  }
+
+  .utm-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+  }
+
+  /* --- RESPONSIF PENUH SEMUA PERANTI --- */
+  @media (max-width: 1100px) {
+    .utm-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .utm-vmm-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 860px) {
+    .utm-sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      transform: translateX(-100%);
+    }
+    .utm-sidebar.open { transform: translateX(0); }
+    .utm-sidebar-backdrop.open { display: block; }
+    .btn-utm-mobile-menu { display: inline-flex; }
+  }
+
+  @media (max-width: 600px) {
+    .utm-main-area { padding: 12px 10px 32px; }
+    .utm-topbar { padding: 10px 12px; gap: 8px; }
+    .utm-topbar-left { min-width: 100%; }
+    .utm-topbar-right { width: 100%; justify-content: space-between; gap: 6px; }
+    .utm-profile-chip { padding-left: 8px; }
+    .utm-avatar { width: 32px; height: 32px; font-size: 0.72rem; }
+    .utm-profile-text strong { font-size: 0.72rem; }
+    .utm-profile-text span { font-size: 0.62rem; }
+    .utm-hero-banner { flex-direction: column; text-align: center; padding: 18px 16px; }
+    .utm-hero-pills { justify-content: center; }
+    .utm-led-card { flex-direction: column; align-items: center; text-align: center; }
+  }
+</style>
+
+<!-- PAPARAN DASHBOARD MODUL UTAMA -->
+<div id="utama-view">
+  <div id="utm-sidebar-backdrop" class="utm-sidebar-backdrop" onclick="toggleUtmMobileSidebar(false)"></div>
+
+  <div class="utm-app-shell">
+    <!-- SIDEBAR KIRI (TEMA MERAH KRIMSON) -->
+    <aside id="utm-sidebar" class="utm-sidebar">
+      <div class="utm-brand-box">
+        <img src="https://iili.io/oKLjfAN.png" alt="Logo SK Serudong Baru">
+        <h3>PORTAL UTAMA KOKUM</h3>
+        <p>SK Serudong Baru, Tawau</p>
+      </div>
+
+      <nav class="utm-nav-list">
+        <button type="button" class="utm-nav-btn active" data-tab="overview" onclick="switchUtmTab('overview', this)">
+          <i class="fas fa-bullhorn"></i> <span>Pusat Informasi</span>
+        </button>
+        <button type="button" class="utm-nav-btn" data-tab="teachers" onclick="switchUtmTab('teachers', this)">
+          <i class="fas fa-chalkboard-teacher"></i> <span>Direktori Guru</span>
+        </button>
+        <button type="button" class="utm-nav-btn" data-tab="orgchart" onclick="switchUtmTab('orgchart', this)">
+          <i class="fas fa-sitemap"></i> <span>Carta Organisasi</span>
+        </button>
+        <button type="button" class="utm-nav-btn" data-tab="forms" onclick="switchUtmTab('forms', this)">
+          <i class="fas fa-file-download"></i> <span>Muat Turun Borang</span>
+        </button>
+        <button type="button" class="utm-nav-btn admin-locked" data-tab="admin" onclick="openUtmAdminTab(this)">
+          <i class="fas fa-user-lock"></i> <span>Kawalan Admin</span>
+        </button>
+      </nav>
+
+      <div class="utm-sidebar-footer">
+        <div class="utm-motto-script">#SERBAOneKokum</div>
+        <div class="utm-motto-sub">Informasi &bull; Tadbir Urus &bull; Rasmi</div>
+        <button type="button" class="btn-utm-home" onclick="backToHome()">
+          <i class="fas fa-arrow-left"></i> Menu Utama eKOKUM
+        </button>
+      </div>
+    </aside>
+
+    <!-- KAWASAN UTAMA KANAN -->
+    <main class="utm-main-area">
+
+      <!-- BAR ATAS -->
+      <header class="utm-topbar">
+        <div class="utm-topbar-left">
+          <button type="button" class="btn-utm-mobile-menu" onclick="toggleUtmMobileSidebar(true)">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="utm-search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="utm-global-search" placeholder="Cari info kokurikulum, nama guru, unit atau borang rasmi..." oninput="handleUtmGlobalSearch(this.value)">
+          </div>
+        </div>
+
+        <div class="utm-topbar-right">
+          <span id="utm-sync-pill" class="utm-sync-pill">
+            <i class="fas fa-sync fa-spin"></i> Memuatkan...
+          </span>
+
+          <button type="button" id="btn-utm-admin-status" class="btn-utm-admin-badge" onclick="promptUtmAdminUnlock()">
+            <i class="fas fa-lock"></i> Mod Admin
+          </button>
+
+          <div class="utm-profile-chip">
+            <div class="utm-avatar">AD</div>
+            <div class="utm-profile-text">
+              <strong>ADMIN</strong>
+              <span>Penyelaras Kokurikulum</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: PUSAT INFORMASI KOKURIKULUM (HERO, LED, VISI/MISI, HEBAHAN) -->
+      <!-- ================================================================= -->
+      <div id="utm-tab-overview" class="utm-subpage active">
+
+        <!-- HERO BANNER -->
+        <section class="utm-hero-banner">
+          <div class="utm-hero-content">
+            <div class="utm-hero-greet">Selamat Datang ke Hab Induk</div>
+            <div class="utm-hero-title">PUSAT INFORMASI KOKURIKULUM</div>
+            <div class="utm-hero-school">SK SERUDONG BARU, TAWAU</div>
+            <p class="utm-hero-desc">Rujukan sehenti maklumat pentadbiran kokurikulum, direktori tugasan guru penasihat, carta organisasi induk, serta pusat muat turun dokumen dan borang rasmi sekolah.</p>
+            <div class="utm-hero-pills">
+              <span class="utm-hero-pill"><i class="fas fa-bullhorn" style="color:#e11d48;"></i> INFO SEMASA</span>
+              <span class="utm-hero-pill"><i class="fas fa-address-book" style="color:#0284c7;"></i> DIREKTORI GURU</span>
+              <span class="utm-hero-pill"><i class="fas fa-sitemap" style="color:#059669;"></i> CARTA ORGANISASI</span>
+              <span class="utm-hero-pill"><i class="fas fa-folder-open" style="color:#d97706;"></i> BORANG RASMI</span>
+            </div>
+          </div>
+          <div class="utm-hero-art">
+            <img src="https://iili.io/ouZQR5b.png" alt="Logo Modul UTAMA">
+          </div>
+        </section>
+
+        <!-- BAR TINDAKAN PANTAS -->
+        <section class="utm-quick-actions">
+          <button type="button" class="btn-utm-action" onclick="jumpToUtmTab('teachers')">
+            <span class="utm-act-icon" style="background:linear-gradient(135deg,#e11d48,#fb7185);"><i class="fas fa-chalkboard-teacher"></i></span>
+            <div>
+              <div>Direktori Guru Penasihat</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Semak Agihan Unit &amp; Rumah Sukan</small>
+            </div>
+          </button>
+
+          <button type="button" class="btn-utm-action" onclick="jumpToUtmTab('orgchart')">
+            <span class="utm-act-icon" style="background:linear-gradient(135deg,#0284c7,#38bdf8);"><i class="fas fa-sitemap"></i></span>
+            <div>
+              <div>Carta Organisasi Induk</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Jawatankuasa Kokurikulum SKSB</small>
+            </div>
+          </button>
+
+          <button type="button" class="btn-utm-action" onclick="jumpToUtmTab('forms')">
+            <span class="utm-act-icon" style="background:linear-gradient(135deg,#059669,#34d399);"><i class="fas fa-file-download"></i></span>
+            <div>
+              <div>Muat Turun Borang Rasmi</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Kebenaran, Pelaporan &amp; Kertas Kerja</small>
+            </div>
+          </button>
+
+          <button type="button" class="btn-utm-action" onclick="openUtmAdminShortcut()">
+            <span class="utm-act-icon" style="background:linear-gradient(135deg,#d97706,#f59e0b);"><i class="fas fa-sliders-h"></i></span>
+            <div>
+              <div>Kemaskini Kandungan</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Panel Khas Admin Kokurikulum</small>
+            </div>
+          </button>
+        </section>
+
+        <!-- PAPAN LED PENGUMUMAN & MAKLUMAN RASMI -->
+        <section class="utm-led-shell">
+          <div class="utm-led-topbar">
+            <div class="utm-led-title">
+              <span class="utm-led-dot"></span>
+              <i class="fas fa-broadcast-tower"></i> PAPAN LED HEBAHAN &amp; KETETAPAN KOKURIKULUM
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn-utm-led" onclick="stepUtmAnnouncement(-1)"><i class="fas fa-chevron-left"></i></button>
+              <button type="button" class="btn-utm-led" onclick="stepUtmAnnouncement(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+          <div id="utm-led-stage"></div>
+        </section>
+
+        <!-- 4 KAD RINGKASAN KPI -->
+        <section class="utm-kpi-grid">
+          <div class="utm-kpi-card">
+            <div class="utm-kpi-icon" style="background:linear-gradient(135deg,#e11d48,#fb7185);"><i class="fas fa-bullhorn"></i></div>
+            <div class="utm-kpi-info">
+              <h4 id="utm-kpi-info">0</h4>
+              <p>Hebahan &amp; Info</p>
+              <span>Makluman Rasmi Aktif</span>
+            </div>
+          </div>
+
+          <div class="utm-kpi-card">
+            <div class="utm-kpi-icon" style="background:linear-gradient(135deg,#0284c7,#38bdf8);"><i class="fas fa-user-tie"></i></div>
+            <div class="utm-kpi-info">
+              <h4 id="utm-kpi-guru">0</h4>
+              <p>Direktori Guru</p>
+              <span>Guru Penasihat Berdaftar</span>
+            </div>
+          </div>
+
+          <div class="utm-kpi-card">
+            <div class="utm-kpi-icon" style="background:linear-gradient(135deg,#059669,#10b981);"><i class="fas fa-layer-group"></i></div>
+            <div class="utm-kpi-info">
+              <h4>14</h4>
+              <p>Unit Kokurikulum</p>
+              <span>3 UB &bull; 7 KP &bull; 4 SP</span>
+            </div>
+          </div>
+
+          <div class="utm-kpi-card">
+            <div class="utm-kpi-icon" style="background:linear-gradient(135deg,#d97706,#f59e0b);"><i class="fas fa-file-pdf"></i></div>
+            <div class="utm-kpi-info">
+              <h4 id="utm-kpi-borang">0</h4>
+              <p>Borang Rasmi</p>
+              <span>Sedia Dimuat Turun</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- VISI, MISI & MOTO UNIT KOKURIKULUM -->
+        <section class="utm-vmm-grid">
+          <div class="utm-card" style="border-top:4px solid #e11d48;">
+            <div class="utm-card-title" style="margin-bottom:8px;color:#be123c;">
+              <i class="fas fa-eye"></i> Visi Kokurikulum SKSB
+            </div>
+            <p id="utm-text-visi" style="font-size:0.8rem;color:#334155;line-height:1.6;"></p>
+          </div>
+
+          <div class="utm-card" style="border-top:4px solid #0284c7;">
+            <div class="utm-card-title" style="margin-bottom:8px;color:#0369a1;">
+              <i class="fas fa-bullseye"></i> Misi Kokurikulum SKSB
+            </div>
+            <p id="utm-text-misi" style="font-size:0.8rem;color:#334155;line-height:1.6;"></p>
+          </div>
+
+          <div class="utm-card" style="border-top:4px solid #d97706;">
+            <div class="utm-card-title" style="margin-bottom:8px;color:#b45309;">
+              <i class="fas fa-fire"></i> Moto &amp; Slogan Kokurikulum
+            </div>
+            <p id="utm-text-moto" style="font-size:0.95rem;font-weight:800;color:#881337;line-height:1.5;"></p>
+            <span style="display:inline-block;margin-top:8px;font-size:0.72rem;background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-weight:700;">
+              Unit Kokurikulum SK Serudong Baru
+            </span>
+          </div>
+        </section>
+
+        <!-- SENARAI PENUH PAPAN KENYATAAN & INFORMASI -->
+        <section class="utm-card">
+          <div class="utm-card-head">
+            <div class="utm-card-title"><i class="fas fa-clipboard-list" style="color:#e11d48;"></i> Papan Kenyataan &amp; Informasi Kokurikulum</div>
+          </div>
+          <div id="utm-announcements-container" class="utm-info-list"></div>
+        </section>
+
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: DIREKTORI GURU KOKURIKULUM                                 -->
+      <!-- ================================================================= -->
+      <div id="utm-tab-teachers" class="utm-subpage">
+        <div class="utm-card">
+          <div class="utm-card-head">
+            <div class="utm-card-title"><i class="fas fa-chalkboard-teacher" style="color:#e11d48;"></i> Direktori Guru &amp; Agihan Tugas Kokurikulum</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select id="utm-filter-rumah" class="utm-input" style="width:auto;padding:6px 12px;" onchange="renderUtmTeachersTable()">
+                <option value="ALL">Semua Rumah Sukan</option>
+                <option value="Merah">Rumah Merah</option>
+                <option value="Biru">Rumah Biru</option>
+                <option value="Kuning">Rumah Kuning</option>
+                <option value="Hijau">Rumah Hijau</option>
+              </select>
+            </div>
+          </div>
+
+          <p style="font-size:0.79rem;color:#475569;margin-bottom:14px;">
+            Senarai penuh guru penasihat mengikut jawatan induk, Unit Beruniform, Kelab &amp; Persatuan, Sukan &amp; Permainan, serta Rumah Sukan. (Untuk menambah atau memuat naik senarai guru melalui Excel, sila buka tab <strong>Kawalan Admin</strong>).
+          </p>
+
+          <div class="utm-table-wrap">
+            <table class="utm-table">
+              <thead>
+                <tr>
+                  <th style="width:45px;">Bil</th>
+                  <th>Nama Guru</th>
+                  <th>Jawatan Kokurikulum</th>
+                  <th>Unit Beruniform</th>
+                  <th>Kelab &amp; Persatuan</th>
+                  <th>Sukan &amp; Permainan</th>
+                  <th>Rumah Sukan</th>
+                  <th>Catatan / Kontak</th>
+                  <th id="utm-th-guru-act" style="display:none;">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="utm-teachers-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: CARTA ORGANISASI UNIT KOKURIKULUM                          -->
+      <!-- ================================================================= -->
+      <div id="utm-tab-orgchart" class="utm-subpage">
+        <div class="utm-card">
+          <div class="utm-card-head">
+            <div>
+              <div id="utm-org-title-display" class="utm-card-title"><i class="fas fa-sitemap" style="color:#e11d48;"></i> Carta Organisasi Induk Unit Kokurikulum SK Serudong Baru</div>
+              <small id="utm-org-sesi-display" style="color:#64748b;font-size:0.75rem;">Sesi Persekolahan 2026 / 2027</small>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-utm-blue" onclick="openOrgLightbox()">
+                <i class="fas fa-search-plus"></i> Zum Skrin Penuh
+              </button>
+              <button type="button" class="btn-utm-primary" onclick="printUtmOrgChart()">
+                <i class="fas fa-print"></i> Cetak Carta
+              </button>
+            </div>
+          </div>
+
+          <div id="utm-org-frame" class="utm-org-frame"></div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 4: PUSAT MUAT TURUN BORANG RASMI                              -->
+      <!-- ================================================================= -->
+      <div id="utm-tab-forms" class="utm-subpage">
+        <div class="utm-card">
+          <div class="utm-card-head">
+            <div class="utm-card-title"><i class="fas fa-file-download" style="color:#e11d48;"></i> Pusat Muat Turun Borang &amp; Dokumen Rasmi Kokurikulum</div>
+            <select id="utm-filter-formcat" class="utm-input" style="width:auto;padding:6px 12px;" onchange="renderUtmFormsGrid()">
+              <option value="ALL">Semua Kategori Dokumen</option>
+              <option value="Borang Kebenaran & Murid">Borang Kebenaran &amp; Murid</option>
+              <option value="Borang Pelaporan & OPR">Borang Pelaporan &amp; OPR</option>
+              <option value="Kertas Kerja & Kewangan">Kertas Kerja &amp; Kewangan</option>
+              <option value="Pekeliling & Panduan">Pekeliling &amp; Panduan</option>
+            </select>
+          </div>
+
+          <p style="font-size:0.79rem;color:#475569;margin-bottom:14px;">
+            Klik butang <strong>Muat Turun / Buka</strong> pada mana-mana dokumen di bawah untuk mendapatkan borang rasmi Unit Kokurikulum SK Serudong Baru.
+          </p>
+
+          <div id="utm-forms-grid" class="utm-forms-grid"></div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- TAB 5: PANEL KAWALAN KHAS ADMIN ("sksb123")                       -->
+      <!-- ================================================================= -->
+      <div id="utm-tab-admin" class="utm-subpage">
+
+        <!-- Seksyen Admin 1: Kemaskini Visi, Misi & Moto -->
+        <div class="utm-card" style="border:2px solid #fecdd3;">
+          <div class="utm-card-head">
+            <div class="utm-card-title"><i class="fas fa-sliders-h" style="color:#e11d48;"></i> 1. Tetapan Visi, Misi &amp; Moto Kokurikulum</div>
+            <span style="background:#dcfce7;color:#15803d;padding:4px 10px;border-radius:20px;font-size:0.72rem;font-weight:700;">Mod Admin Aktif</span>
+          </div>
+          <form onsubmit="submitUtmVisiMisiAdmin(event)">
+            <div class="utm-form-grid">
+              <div style="grid-column: 1 / -1;">
+                <label class="utm-label">Visi Kokurikulum</label>
+                <textarea id="adm-visi" class="utm-input" rows="2" required></textarea>
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label class="utm-label">Misi Kokurikulum</label>
+                <textarea id="adm-misi" class="utm-input" rows="2" required></textarea>
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label class="utm-label">Moto / Slogan Kokurikulum</label>
+                <input type="text" id="adm-moto" class="utm-input" required>
+              </div>
+            </div>
+            <button type="submit" id="btn-save-vmm" class="btn-utm-primary" style="margin-top:12px;">
+              <i class="fas fa-save"></i> Simpan Visi, Misi &amp; Moto
+            </button>
+          </form>
+        </div>
+
+        <!-- Seksyen Admin 2: Tambah Hebahan / Informasi Baharu -->
+        <div class="utm-card">
+          <div class="utm-card-head">
+            <div class="utm-card-title"><i class="fas fa-bullhorn" style="color:#e11d48;"></i> 2. Tambah Hebahan / Informasi Kokurikulum Baharu</div>
+          </div>
+          <form id="form-adm-info" onsubmit="submitUtmInfoAdmin(event)">
+            <div class="utm-form-grid">
+              <div>
+                <label class="utm-label">Tarikh *</label>
+                <input type="date" id="adm-info-tarikh" class="utm-input" required>
+              </div>
+              <div>
+                <label class="utm-label">Kategori *</label>
+                <select id="adm-info-kategori" class="utm-input">
+                  <option value="Pengumuman Rasmi">Pengumuman Rasmi</option>
+                  <option value="Ketetapan Kokurikulum">Ketetapan Kokurikulum</option>
+                  <option value="Peringatan Mesyuarat">Peringatan Mesyuarat</option>
+                  <option value="Info Kejohanan">Info Kejohanan</option>
+                </select>
+              </div>
+              <div>
+                <label class="utm-label">Tahap Keutamaan</label>
+                <select id="adm-info-keutamaan" class="utm-input">
+                  <option value="Penting">Penting (Merah)</option>
+                  <option value="Info">Info Semasa (Biru)</option>
+                </select>
+              </div>
+              <div>
+                <label class="utm-label">Dikeluarkan Oleh</label>
+                <input type="text" id="adm-info-oleh" class="utm-input" value="ADMIN / Penyelaras Kokurikulum">
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label class="utm-label">Tajuk Hebahan / Makluman *</label>
+                <input type="text" id="adm-info-tajuk" class="utm-input" placeholder="Contoh: Pemakaian Baju Uniform Lengkap Setiap Hari Rabu" required>
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label class="utm-label">Butiran Lengkap *</label>
+                <textarea id="adm-info-butiran" class="utm-input" rows="3" placeholder="Taip maklumat terperinci hebahan di sini..." required></textarea>
+              </div>
+            </div>
+            <button type="submit" id="btn-save-info" class="btn-utm-primary" style="margin-top:12px;">
+              <i class="fas fa-plus-circle"></i> Siarkan Hebahan ke Papan Info
+            </button>
+          </form>
+        </div>
+
+        <!-- Seksyen Admin 3: Tambah & Import Excel Direktori Guru -->
+        <div class="utm-card">
+          <div class="utm-card-head">
+            <div class="utm-card-title"><i class="fas fa-user-plus" style="color:#0284c7;"></i> 3. Pengurusan Direktori Guru (Individu &amp; Import Excel .XLSX)</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-utm-blue" onclick="downloadUtmTeacherTemplate()">
+                <i class="fas fa-download"></i> Templat Guru .XLSX
+              </button>
+              <input type="file" id="utm-guru-xlsx" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleUtmTeacherExcelUpload(this)">
+              <button type="button" id="btn-utm-xlsx" class="btn-utm-primary" onclick="document.getElementById('utm-guru-xlsx').click()">
+                <i class="fas fa-file-excel"></i> Muat Naik Excel Guru
+              </button>
+            </div>
+          </div>
+
+          <form id="form-adm-guru" onsubmit="submitUtmTeacherAdmin(event)" style="background:#f8fafc;padding:14px;border-radius:14px;border:1px solid #e2e8f0;">
+            <div class="utm-form-grid">
+              <div>
+                <label class="utm-label">Nama Penuh Guru *</label>
+                <input type="text" id="adm-guru-nama" class="utm-input" placeholder="Contoh: CIKGU SABRINA" required>
+              </div>
+              <div>
+                <label class="utm-label">Jawatan Utama Kokurikulum</label>
+                <input type="text" id="adm-guru-jawatan" class="utm-input" placeholder="Contoh: Setiausaha Kokurikulum / Guru Penasihat">
+              </div>
+              <div>
+                <label class="utm-label">Unit Beruniform</label>
+                <input type="text" id="adm-guru-ub" class="utm-input" placeholder="Pengakap / KRS / PPM / -">
+              </div>
+              <div>
+                <label class="utm-label">Kelab &amp; Persatuan</label>
+                <input type="text" id="adm-guru-kp" class="utm-input" placeholder="STEM / BM / BI / PAI / -">
+              </div>
+              <div>
+                <label class="utm-label">Sukan &amp; Permainan</label>
+                <input type="text" id="adm-guru-sp" class="utm-input" placeholder="Olahraga / Bola Sepak / -">
+              </div>
+              <div>
+                <label class="utm-label">Rumah Sukan</label>
+                <select id="adm-guru-rumah" class="utm-input">
+                  <option value="-">- Tiada / Kecuali -</option>
+                  <option value="Merah">Merah</option>
+                  <option value="Biru">Biru</option>
+                  <option value="Kuning">Kuning</option>
+                  <option value="Hijau">Hijau</option>
+                </select>
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <label class="utm-label">No. Telefon / Emel / Catatan Tugas Khas</label>
+                <input type="text" id="adm-guru-kontak" class="utm-input" placeholder="Pilihan: No. telefon atau jawatan khas">
+              </div>
+            </div>
+            <button type="submit" id="btn-save-guru" class="btn-utm-primary" style="margin-top:12px;">
+              <i class="fas fa-user-check"></i> Simpan ke Direktori Guru
+            </button>
+          </form>
+        </div>
+
+        <!-- Seksyen Admin 4: Muat Naik Carta Organisasi -->
+        <div class="utm-card">
+          <div class="utm-card-head">
+            <div class="utm-card-title"><i class="fas fa-sitemap" style="color:#059669;"></i> 4. Muat Naik / Kemas Kini Imej Carta Organisasi</div>
+          </div>
+          <form id="form-adm-org" onsubmit="submitUtmOrgChartAdmin(event)">
+            <div class="utm-form-grid">
+              <div>
+                <label class="utm-label">Tajuk Carta Organisasi</label>
+                <input type="text" id="adm-org-tajuk" class="utm-input" value="Carta Organisasi Induk Unit Kokurikulum SK Serudong Baru" required>
+              </div>
+              <div>
+                <label class="utm-label">Sesi Persekolahan</label>
+                <input type="text" id="adm-org-sesi" class="utm-input" value="Sesi Persekolahan 2026 / 2027" required>
+              </div>
+              <div>
+                <label class="utm-label">Pilih Fail Gambar Carta (JPEG / PNG)</label>
+                <input type="file" id="adm-org-file" class="utm-input" accept="image/jpeg,image/png,image/webp">
+              </div>
+              <div>
+                <label class="utm-label">Atau Tampal URL Gambar Carta (Pilihan)</label>
+                <input type="url" id="adm-org-url" class="utm-input" placeholder="https://...">
+              </div>
+            </div>
+            <button type="submit" id="btn-save-org" class="btn-utm-primary" style="margin-top:12px;">
+              <i class="fas fa-cloud-upload-alt"></i> Simpan &amp; Paparkan Carta Organisasi
+            </button>
+          </form>
+        </div>
+
+        <!-- Seksyen Admin 5: Muat Naik Borang Rasmi -->
+        <div class="utm-card">
+          <div class="utm-card-head">
+            <div class="utm-card-title"><i class="fas fa-file-upload" style="color:#d97706;"></i> 5. Muat Naik Borang &amp; Dokumen Rasmi ke Google Drive</div>
+          </div>
+          <form id="form-adm-borang" onsubmit="submitUtmBorangAdmin(event)">
+            <div class="utm-form-grid">
+              <div>
+                <label class="utm-label">Nama Borang / Dokumen Rasmi *</label>
+                <input type="text" id="adm-brg-nama" class="utm-input" placeholder="Contoh: Borang Kebenaran Ibu Bapa Menyertai Aktiviti" required>
+              </div>
+              <div>
+                <label class="utm-label">Kategori Dokumen *</label>
+                <select id="adm-brg-kategori" class="utm-input">
+                  <option value="Borang Kebenaran & Murid">Borang Kebenaran &amp; Murid</option>
+                  <option value="Borang Pelaporan & OPR">Borang Pelaporan &amp; OPR</option>
+                  <option value="Kertas Kerja & Kewangan">Kertas Kerja &amp; Kewangan</option>
+                  <option value="Pekeliling & Panduan">Pekeliling &amp; Panduan</option>
+                </select>
+              </div>
+              <div>
+                <label class="utm-label">Format Dokumen</label>
+                <select id="adm-brg-format" class="utm-input">
+                  <option value="PDF">PDF</option>
+                  <option value="DOCX">WORD (DOCX)</option>
+                  <option value="XLSX">EXCEL (XLSX)</option>
+                  <option value="PAUTAN">PAUTAN DRIVE</option>
+                </select>
+              </div>
+              <div>
+                <label class="utm-label">Penerangan Ringkas</label>
+                <input type="text" id="adm-brg-desc" class="utm-input" placeholder="Contoh: Wajib diisi sebelum membawa murid keluar">
+              </div>
+              <div>
+                <label class="utm-label">Muat Naik Fail Dokumen (PDF / Word / Excel)</label>
+                <input type="file" id="adm-brg-file" class="utm-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg">
+              </div>
+              <div>
+                <label class="utm-label">Atau Pautan Google Drive Sedia Ada (Pilihan)</label>
+                <input type="url" id="adm-brg-url" class="utm-input" placeholder="https://drive.google.com/...">
+              </div>
+            </div>
+            <button type="submit" id="btn-save-brg" class="btn-utm-primary" style="margin-top:12px;">
+              <i class="fas fa-upload"></i> Simpan &amp; Terbitkan Borang Rasmi
+            </button>
+          </form>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- LIGHTBOX ZUM PENUH CARTA ORGANISASI -->
+  <div id="utm-org-lightbox" class="utm-lightbox" onclick="this.classList.remove('show')">
+    <img id="utm-org-lightbox-img" src="" alt="Carta Organisasi Penuh">
+  </div>
+</div>
+
+<script>
+  var utmLoaded = false;
+  var utmAdminUnlocked = false;
+  var utmAdminPwdCache = '';
+
+  var utmConfig = {
+    VISI_KOKUM: 'Melahirkan murid SK Serudong Baru yang cergas, berdisiplin, berdaya saing dan cemerlang dalam bidang kokurikulum serta sukan di peringkat daerah, negeri dan kebangsaan.',
+    MISI_KOKUM: 'Memastikan penglibatan 100% murid secara aktif, terancang dan holistik melalui pengurusan kokurikulum digital yang cekap, telus serta berimpak tinggi.',
+    MOTO_KOKUM: 'SERBA Tangkas, Berdisiplin & Juara',
+    CARTA_ORG_URL: '',
+    CARTA_ORG_TAJUK: 'Carta Organisasi Induk Unit Kokurikulum SK Serudong Baru',
+    CARTA_ORG_SESI: 'Sesi Persekolahan 2026 / 2027'
+  };
+  var utmAnnouncements = [];
+  var utmTeachers = [];
+  var utmForms = [];
+
+  var utmLedIdx = 0;
+  var utmLedTimer = null;
+
+  function initUtamaDashboard() {
+    var dInput = document.getElementById('adm-info-tarikh');
+    if (dInput && !dInput.value) {
+      dInput.value = new Date().toISOString().slice(0, 10);
+    }
+
+    renderAllUtamaWidgets();
+
+    if (!utmLoaded) {
+      fetchUtamaServerData();
+    }
+  }
+
+  function fetchUtamaServerData() {
+    var pill = document.getElementById('utm-sync-pill');
+    pill.innerHTML = '<i class="fas fa-sync fa-spin"></i> Menyegerak...';
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (res && res.status === 'success') {
+          utmConfig = res.config || utmConfig;
+          utmAnnouncements = res.announcements || [];
+          utmTeachers = res.teachers || [];
+          utmForms = res.forms || [];
+          utmLoaded = true;
+
+          pill.style.background = '#dcfce7';
+          pill.style.color = '#15803d';
+          pill.innerHTML = '<i class="fas fa-check-circle"></i> Portal Utama Aktif';
+
+          populateUtmAdminInputs();
+          renderAllUtamaWidgets();
+        } else {
+          pill.innerHTML = '<i class="fas fa-exclamation-circle"></i> Ralat Data';
+        }
+      })
+      .withFailureHandler(function() {
+        pill.innerHTML = '<i class="fas fa-exclamation-circle"></i> Gagal Sambung';
+      })
+      .getUtamaDashboardData();
+  }
+
+  function toggleUtmMobileSidebar(open) {
+    var sb = document.getElementById('utm-sidebar');
+    var bd = document.getElementById('utm-sidebar-backdrop');
+    if (open) { sb.classList.add('open'); bd.classList.add('open'); }
+    else { sb.classList.remove('open'); bd.classList.remove('open'); }
+  }
+
+  function switchUtmTab(tabName, btnEl) {
+    toggleUtmMobileSidebar(false);
+    var pages = document.querySelectorAll('#utama-view .utm-subpage');
+    for (var i = 0; i < pages.length; i++) pages[i].classList.remove('active');
+
+    var target = document.getElementById('utm-tab-' + tabName);
+    if (target) target.classList.add('active');
+
+    var btns = document.querySelectorAll('#utm-sidebar .utm-nav-btn');
+    for (var b = 0; b < btns.length; b++) btns[b].classList.remove('active');
+    if (btnEl) btnEl.classList.add('active');
+  }
+
+  function jumpToUtmTab(tabName) {
+    var btn = document.querySelector('#utm-sidebar .utm-nav-btn[data-tab="' + tabName + '"]');
+    switchUtmTab(tabName, btn);
+    window.scrollTo(0, 0);
+  }
+
+  function openUtmAdminShortcut() {
+    var btn = document.querySelector('#utm-sidebar .utm-nav-btn[data-tab="admin"]');
+    openUtmAdminTab(btn);
+  }
+
+  function populateUtmAdminInputs() {
+    document.getElementById('adm-visi').value = utmConfig.VISI_KOKUM || '';
+    document.getElementById('adm-misi').value = utmConfig.MISI_KOKUM || '';
+    document.getElementById('adm-moto').value = utmConfig.MOTO_KOKUM || '';
+    document.getElementById('adm-org-tajuk').value = utmConfig.CARTA_ORG_TAJUK || '';
+    document.getElementById('adm-org-sesi').value = utmConfig.CARTA_ORG_SESI || '';
+  }
+
+  function renderAllUtamaWidgets() {
+    document.getElementById('utm-kpi-info').textContent = utmAnnouncements.length;
+    document.getElementById('utm-kpi-guru').textContent = utmTeachers.length;
+    document.getElementById('utm-kpi-borang').textContent = utmForms.length;
+
+    document.getElementById('utm-text-visi').textContent = utmConfig.VISI_KOKUM || '-';
+    document.getElementById('utm-text-misi').textContent = utmConfig.MISI_KOKUM || '-';
+    document.getElementById('utm-text-moto').textContent = '"' + (utmConfig.MOTO_KOKUM || 'SERBA Tangkas, Berdisiplin & Juara') + '"';
+
+    renderUtmLedAnnouncement();
+    renderUtmAnnouncementsList();
+    renderUtmTeachersTable();
+    renderUtmOrgChartSection();
+    renderUtmFormsGrid();
+
+    if (utmLedTimer) clearInterval(utmLedTimer);
+    if (utmAnnouncements.length > 1) {
+      utmLedTimer = setInterval(function() {
+        utmLedIdx = (utmLedIdx + 1) % utmAnnouncements.length;
+        renderUtmLedAnnouncement();
+      }, 5500);
+    }
+  }
+
+  // --- 1. PAPAN LED & SENARAI PENGUMUMAN ---
+  function stepUtmAnnouncement(dir) {
+    if (utmAnnouncements.length <= 1) return;
+    utmLedIdx = (utmLedIdx + dir + utmAnnouncements.length) % utmAnnouncements.length;
+    renderUtmLedAnnouncement();
+  }
+
+  function renderUtmLedAnnouncement() {
+    var stage = document.getElementById('utm-led-stage');
+    if (!utmAnnouncements.length) {
+      stage.innerHTML =
+        '<div class="utm-led-card">' +
+          '<div class="utm-led-icon"><i class="fas fa-info-circle"></i></div>' +
+          '<div>' +
+            '<div style="font-size:1.05rem;font-weight:800;margin-bottom:4px;">Selamat Datang ke Portal SERBAOne eKOKUM SKSB</div>' +
+            '<p style="font-size:0.78rem;color:#fecdd3;">Semua makluman rasmi, ketetapan pakaian kokurikulum dan info mesyuarat terkini akan dipaparkan di sini.</p>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
+
+    var list = utmAnnouncements.slice().reverse();
+    if (utmLedIdx >= list.length) utmLedIdx = 0;
+    var item = list[utmLedIdx];
+
+    var badgeBg = item.keutamaan === 'Penting' ? 'linear-gradient(90deg,#dc2626,#ef4444)' : 'linear-gradient(90deg,#0284c7,#38bdf8)';
+
+    stage.innerHTML =
+      '<div class="utm-led-card">' +
+        '<div class="utm-led-icon"><i class="fas fa-bullhorn"></i></div>' +
+        '<div style="flex:1;min-width:0;">' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+            '<span style="background:' + badgeBg + ';padding:3px 11px;border-radius:20px;font-size:0.7rem;font-weight:800;">' + escUtm(item.keutamaan.toUpperCase()) + '</span>' +
+            '<span style="background:rgba(255,255,255,0.16);padding:3px 11px;border-radius:20px;font-size:0.7rem;font-weight:700;color:#fecdd3;">' + escUtm(item.kategori) + '</span>' +
+            '<span style="font-size:0.72rem;color:#fde047;font-weight:600;"><i class="fas fa-calendar-alt"></i> ' + escUtm(item.tarikh) + '</span>' +
+          '</div>' +
+          '<div style="font-size:1.15rem;font-weight:800;margin-bottom:5px;line-height:1.3;">' + escUtm(item.tajuk) + '</div>' +
+          '<p style="font-size:0.8rem;color:#f1f5f9;line-height:1.55;">' + escUtm(item.butiran) + '</p>' +
+        '</div>' +
+      '</div>';
+  }
+
+  function renderUtmAnnouncementsList() {
+    var box = document.getElementById('utm-announcements-container');
+    var q = (document.getElementById('utm-global-search').value || '').toLowerCase().trim();
+
+    var filtered = utmAnnouncements.slice().reverse().filter(function(a) {
+      if (!q) return true;
+      return (a.tajuk + ' ' + a.butiran + ' ' + a.kategori).toLowerCase().indexOf(q) !== -1;
+    });
+
+    if (!filtered.length) {
+      box.innerHTML = '<div style="text-align:center;padding:24px;color:#64748b;font-size:0.8rem;">Tiada makluman ditemui.</div>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < filtered.length; i++) {
+      var a = filtered[i];
+      var borderCol = a.keutamaan === 'Penting' ? '#e11d48' : '#0284c7';
+      html += '<div class="utm-info-item" style="border-left-color:' + borderCol + ';">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+          '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
+            '<span style="background:#ffe4e6;color:#be123c;padding:3px 10px;border-radius:20px;font-size:0.7rem;font-weight:700;">' + escUtm(a.kategori) + '</span>' +
+            '<span style="font-size:0.73rem;color:#64748b;"><i class="fas fa-calendar-day"></i> ' + escUtm(a.tarikh) + ' &bull; Oleh: ' + escUtm(a.oleh) + '</span>' +
+          '</div>' +
+          (utmAdminUnlocked ? '<button type="button" class="btn-utm-danger" onclick="deleteUtmItemAdmin(\'INFO\', \'' + a.id + '\')"><i class="fas fa-trash"></i> Padam</button>' : '') +
+        '</div>' +
+        '<h4 style="font-size:0.94rem;font-weight:800;color:#0f172a;margin-bottom:4px;">' + escUtm(a.tajuk) + '</h4>' +
+        '<p style="font-size:0.8rem;color:#334155;line-height:1.6;">' + escUtm(a.butiran) + '</p>' +
+      '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  // --- 2. DIREKTORI GURU KOKURIKULUM & IMPORT EXCEL ---
+  function renderUtmTeachersTable() {
+    var tbody = document.getElementById('utm-teachers-tbody');
+    var thAct = document.getElementById('utm-th-guru-act');
+    thAct.style.display = utmAdminUnlocked ? '' : 'none';
+
+    var q = (document.getElementById('utm-global-search').value || '').toLowerCase().trim();
+    var rumahF = document.getElementById('utm-filter-rumah').value;
+
+    var list = utmTeachers.filter(function(t) {
+      if (rumahF !== 'ALL' && t.rumah.toLowerCase() !== rumahF.toLowerCase()) return false;
+      if (q && (t.nama + ' ' + t.jawatan + ' ' + t.ub + ' ' + t.kp + ' ' + t.sp + ' ' + t.rumah).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;color:#64748b;">Belum ada senarai guru dimasukkan atau tiada padanan carian. Admin boleh memuat naik senarai guru melalui fail Excel (.XLSX) di tab Kawalan Admin.</td></tr>';
+      return;
+    }
+
+    var houseBadgeColors = { Merah: '#dc2626', Biru: '#2563eb', Kuning: '#d97706', Hijau: '#059669' };
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var t = list[i];
+      var hCol = houseBadgeColors[t.rumah] || '#64748b';
+      html += '<tr>' +
+        '<td><strong>' + (i + 1) + '</strong></td>' +
+        '<td><strong style="color:#0f172a;">' + escUtm(t.nama) + '</strong></td>' +
+        '<td><span style="background:#ffe4e6;color:#be123c;padding:3px 9px;border-radius:12px;font-size:0.71rem;font-weight:700;">' + escUtm(t.jawatan) + '</span></td>' +
+        '<td>' + escUtm(t.ub) + '</td>' +
+        '<td>' + escUtm(t.kp) + '</td>' +
+        '<td>' + escUtm(t.sp) + '</td>' +
+        '<td><strong style="color:' + hCol + ';">' + escUtm(t.rumah) + '</strong></td>' +
+        '<td>' + escUtm(t.kontak || '-') + '</td>' +
+        (utmAdminUnlocked ? '<td><button type="button" class="btn-utm-danger" onclick="deleteUtmItemAdmin(\'GURU\', \'' + t.id + '\')"><i class="fas fa-trash"></i></button></td>' : '') +
+      '</tr>';
+    }
+    tbody.innerHTML = html;
+  }
+
+  function downloadUtmTeacherTemplate() {
+    if (typeof XLSX === 'undefined') {
+      alert('Pustaka Excel sedang dimuatkan, sila cuba sebentar lagi.');
+      return;
+    }
+    var rows = [
+      ['Nama_Guru', 'Jawatan_Utama', 'Unit_Beruniform', 'Kelab_Persatuan', 'Sukan_Permainan', 'Rumah_Sukan', 'Catatan_Kontak'],
+      ['CONTOH: CIKGU AHMAD BIN ALI', 'Setiausaha Sukan', 'Pengakap', 'STEM', 'Olahraga', 'Merah', '013-8889999']
+    ];
+    var wb = XLSX.utils.book_new();
+    var ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!cols'] = [{ wch: 32 }, { wch: 24 }, { wch: 22 }, { wch: 22 }, { wch: 20 }, { wch: 15 }, { wch: 22 }];
+    XLSX.utils.book_append_sheet(wb, ws, 'Direktori_Guru');
+    XLSX.writeFile(wb, 'Templat_Direktori_Guru_eKOKUM_SKSB.xlsx');
+  }
+
+  function handleUtmTeacherExcelUpload(inputEl) {
+    if (!inputEl.files || !inputEl.files[0]) return;
+    var file = inputEl.files[0];
+    var btn = document.getElementById('btn-utm-xlsx');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        var wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+        var json = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: '' });
+        var payload = [];
+
+        for (var i = 0; i < json.length; i++) {
+          var r = json[i];
+          var nm = String(r['Nama_Guru'] || r['Nama Guru'] || r['Nama'] || '').trim();
+          if (!nm || nm.toUpperCase().indexOf('CONTOH:') === 0) continue;
+          payload.push({
+            nama: nm,
+            jawatan: r['Jawatan_Utama'] || r['Jawatan'] || 'Guru Penasihat',
+            ub: r['Unit_Beruniform'] || r['Unit Beruniform'] || '-',
+            kp: r['Kelab_Persatuan'] || r['Kelab & Persatuan'] || '-',
+            sp: r['Sukan_Permainan'] || r['Sukan & Permainan'] || '-',
+            rumah: r['Rumah_Sukan'] || r['Rumah Sukan'] || '-',
+            kontak: r['Catatan_Kontak'] || r['Kontak'] || ''
+          });
+        }
+
+        if (!payload.length) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-file-excel"></i> Muat Naik Excel Guru';
+          inputEl.value = '';
+          alert('Tiada baris nama guru yang sah ditemui dalam fail Excel tersebut.');
+          return;
+        }
+
+        google.script.run
+          .withSuccessHandler(function(res) {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-file-excel"></i> Muat Naik Excel Guru';
+            inputEl.value = '';
+            if (res && res.status === 'success') {
+              utmTeachers = utmTeachers.concat(res.teachers || []);
+              renderAllUtamaWidgets();
+              jumpToUtmTab('teachers');
+              alert('Berjaya memuat naik ' + res.count + ' rekod Direktori Guru!');
+            } else {
+              alert(res ? res.message : 'Gagal memuat naik.');
+            }
+          })
+          .addUtamaTeachersBulkAdmin(payload, utmAdminPwdCache);
+      } catch (err) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-file-excel"></i> Muat Naik Excel Guru';
+        alert('Ralat membaca fail Excel: ' + err.message);
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  // --- 3. CARTA ORGANISASI INDUK ---
+  function renderUtmOrgChartSection() {
+    document.getElementById('utm-org-title-display').innerHTML =
+      '<i class="fas fa-sitemap" style="color:#e11d48;"></i> ' + escUtm(utmConfig.CARTA_ORG_TAJUK || 'Carta Organisasi Induk Unit Kokurikulum SK Serudong Baru');
+    document.getElementById('utm-org-sesi-display').textContent = utmConfig.CARTA_ORG_SESI || 'Sesi Persekolahan 2026 / 2027';
+
+    var frame = document.getElementById('utm-org-frame');
+    if (!utmConfig.CARTA_ORG_URL) {
+      frame.innerHTML =
+        '<i class="fas fa-sitemap" style="font-size:3rem;color:#cbd5e1;margin-bottom:12px;"></i>' +
+        '<h4 style="font-size:0.95rem;color:#334155;margin-bottom:4px;">Imej Carta Organisasi Belum Dimuat Naik</h4>' +
+        '<p style="font-size:0.78rem;color:#64748b;max-width:440px;">Admin boleh memuat naik poster/gambar Carta Organisasi Unit Kokurikulum (JPEG/PNG) terus melalui tab <strong>Kawalan Admin</strong>.</p>';
+      return;
+    }
+
+    frame.innerHTML =
+      '<img src="' + utmConfig.CARTA_ORG_URL + '" alt="Carta Organisasi Kokurikulum SKSB" class="utm-org-img" onclick="openOrgLightbox()">' +
+      '<p style="font-size:0.73rem;color:#64748b;margin-top:10px;"><i class="fas fa-hand-pointer"></i> Klik pada gambar carta untuk zum paparan skrin penuh.</p>';
+  }
+
+  function openOrgLightbox() {
+    if (!utmConfig.CARTA_ORG_URL) {
+      alert('Tiada gambar Carta Organisasi dimuat naik setakat ini.');
+      return;
+    }
+    document.getElementById('utm-org-lightbox-img').src = utmConfig.CARTA_ORG_URL;
+    document.getElementById('utm-org-lightbox').classList.add('show');
+  }
+
+  function printUtmOrgChart() {
+    if (!utmConfig.CARTA_ORG_URL) {
+      alert('Sila muat naik Carta Organisasi terlebih dahulu.');
+      return;
+    }
+    var w = window.open('', '_blank');
+    w.document.write(
+      '<html><head><title>' + escUtm(utmConfig.CARTA_ORG_TAJUK) + '</title></head>' +
+      '<body style="text-align:center;font-family:sans-serif;padding:20px;">' +
+      '<h2 style="margin-bottom:4px;">' + escUtm(utmConfig.CARTA_ORG_TAJUK) + '</h2>' +
+      '<p style="margin-top:0;color:#555;">' + escUtm(utmConfig.CARTA_ORG_SESI) + '</p>' +
+      '<img src="' + utmConfig.CARTA_ORG_URL + '" style="max-width:100%;max-height:90vh;" onload="window.print();">' +
+      '</body></html>'
+    );
+    w.document.close();
+  }
+
+  // --- 4. PUSAT MUAT TURUN BORANG RASMI ---
+  function renderUtmFormsGrid() {
+    var grid = document.getElementById('utm-forms-grid');
+    var catF = document.getElementById('utm-filter-formcat').value;
+    var q = (document.getElementById('utm-global-search').value || '').toLowerCase().trim();
+
+    var list = utmForms.slice().reverse().filter(function(f) {
+      if (catF !== 'ALL' && f.kategori !== catF) return false;
+      if (q && (f.nama + ' ' + f.kategori + ' ' + f.penerangan).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    });
+
+    if (!list.length) {
+      grid.innerHTML =
+        '<div style="grid-column:1/-1;text-align:center;padding:32px;color:#64748b;background:#f8fafc;border-radius:14px;border:1px dashed #cbd5e1;">' +
+          '<i class="fas fa-folder-open" style="font-size:2.2rem;color:#94a3b8;margin-bottom:8px;display:block;"></i>' +
+          'Belum ada dokumen atau borang rasmi dimuat naik dalam kategori ini. Admin boleh memuat naik fail PDF, Word atau Excel melalui tab <strong>Kawalan Admin</strong>.' +
+        '</div>';
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var f = list[i];
+      var fmt = String(f.format || 'PDF').toUpperCase();
+      var iconCls = 'fa-file-pdf';
+      var badgeBg = '#fee2e2';
+      var badgeCol = '#dc2626';
+
+      if (fmt.indexOf('DOC') !== -1 || fmt.indexOf('WORD') !== -1) {
+        iconCls = 'fa-file-word'; badgeBg = '#dbeafe'; badgeCol = '#1d4ed8';
+      } else if (fmt.indexOf('XLS') !== -1 || fmt.indexOf('EXCEL') !== -1) {
+        iconCls = 'fa-file-excel'; badgeBg = '#dcfce7'; badgeCol = '#15803d';
+      } else if (fmt.indexOf('PAUTAN') !== -1) {
+        iconCls = 'fa-link'; badgeBg = '#fef3c7'; badgeCol = '#b45309';
+      }
+
+      html += '<div class="utm-form-card">' +
+        '<div style="display:flex;gap:12px;align-items:flex-start;">' +
+          '<div class="utm-file-badge" style="background:' + badgeBg + ';color:' + badgeCol + ';"><i class="fas ' + iconCls + '"></i></div>' +
+          '<div style="flex:1;min-width:0;">' +
+            '<span style="font-size:0.66rem;font-weight:700;color:#be123c;background:#ffe4e6;padding:2px 8px;border-radius:10px;">' + escUtm(f.kategori) + '</span>' +
+            '<h5 style="font-size:0.86rem;font-weight:700;color:#0f172a;margin-top:5px;line-height:1.35;">' + escUtm(f.nama) + '</h5>' +
+            '<p style="font-size:0.73rem;color:#64748b;margin-top:3px;">' + escUtm(f.penerangan || 'Dokumen rasmi Unit Kokurikulum SKSB') + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid #f1f5f9;">' +
+          '<span style="font-size:0.68rem;color:#94a3b8;font-weight:600;">' + fmt + ' &bull; ' + escUtm(f.tarikh || '') + '</span>' +
+          '<div style="display:flex;gap:6px;">' +
+            (utmAdminUnlocked ? '<button type="button" class="btn-utm-danger" onclick="deleteUtmItemAdmin(\'BORANG\', \'' + f.id + '\')"><i class="fas fa-trash"></i></button>' : '') +
+            '<a href="' + f.url + '" target="_blank" rel="noopener" class="btn-utm-primary" style="padding:7px 13px;font-size:0.74rem;">' +
+              '<i class="fas fa-download"></i> Muat Turun' +
+            '</a>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+    grid.innerHTML = html;
+  }
+
+  function handleUtmGlobalSearch() {
+    renderUtmAnnouncementsList();
+    renderUtmTeachersTable();
+    renderUtmFormsGrid();
+  }
+
+  // --- 5. FUNGSI PANEL KAWALAN ADMIN ("sksb123") ---
+  function promptUtmAdminUnlock() {
+    if (utmAdminUnlocked) {
+      jumpToUtmTab('admin');
+      return;
+    }
+    var pwd = prompt('PENGESAHAN ADMIN PORTAL UTAMA\n\nMasukkan kata laluan Admin:');
+    if (pwd === null) return;
+    if (pwd === 'sksb123') {
+      utmAdminUnlocked = true;
+      utmAdminPwdCache = pwd;
+      var badge = document.getElementById('btn-utm-admin-status');
+      badge.classList.add('unlocked');
+      badge.innerHTML = '<i class="fas fa-unlock-alt"></i> Admin Aktif';
+      populateUtmAdminInputs();
+      renderAllUtamaWidgets();
+      alert('Mod Admin Portal Utama diaktifkan!');
+    } else {
+      alert('Kata laluan Admin salah!');
+    }
+  }
+
+  function openUtmAdminTab(btnEl) {
+    if (!utmAdminUnlocked) {
+      promptUtmAdminUnlock();
+      if (!utmAdminUnlocked) return;
+    }
+    populateUtmAdminInputs();
+    switchUtmTab('admin', btnEl);
+  }
+
+  function submitUtmVisiMisiAdmin(e) {
+    e.preventDefault();
+    var btn = document.getElementById('btn-save-vmm');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+
+    var cfg = {
+      VISI_KOKUM: document.getElementById('adm-visi').value.trim(),
+      MISI_KOKUM: document.getElementById('adm-misi').value.trim(),
+      MOTO_KOKUM: document.getElementById('adm-moto').value.trim()
+    };
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-save"></i> Simpan Visi, Misi & Moto';
+        if (res && res.status === 'success') {
+          utmConfig = res.config || utmConfig;
+          renderAllUtamaWidgets();
+          alert('Visi, Misi dan Moto Kokurikulum berjaya dikemaskini!');
+        } else {
+          alert(res ? res.message : 'Gagal menyimpan tetapan.');
+        }
+      })
+      .saveUtamaGeneralConfigAdmin(cfg, utmAdminPwdCache);
+  }
+
+  function submitUtmInfoAdmin(e) {
+    e.preventDefault();
+    var btn = document.getElementById('btn-save-info');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyiarkan...';
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-plus-circle"></i> Siarkan Hebahan ke Papan Info';
+        if (res && res.status === 'success' && res.item) {
+          utmAnnouncements.push(res.item);
+          utmLedIdx = 0;
+          document.getElementById('adm-info-tajuk').value = '';
+          document.getElementById('adm-info-butiran').value = '';
+          renderAllUtamaWidgets();
+          jumpToUtmTab('overview');
+          alert('Hebahan baharu berjaya disiarkan!');
+        } else {
+          alert(res ? res.message : 'Gagal menyiarkan hebahan.');
+        }
+      })
+      .addUtamaAnnouncementAdmin({
+        tarikh: document.getElementById('adm-info-tarikh').value,
+        kategori: document.getElementById('adm-info-kategori').value,
+        keutamaan: document.getElementById('adm-info-keutamaan').value,
+        oleh: document.getElementById('adm-info-oleh').value,
+        tajuk: document.getElementById('adm-info-tajuk').value,
+        butiran: document.getElementById('adm-info-butiran').value
+      }, utmAdminPwdCache);
+  }
+
+  function submitUtmTeacherAdmin(e) {
+    e.preventDefault();
+    var btn = document.getElementById('btn-save-guru');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-user-check"></i> Simpan ke Direktori Guru';
+        if (res && res.status === 'success' && res.teacher) {
+          utmTeachers.push(res.teacher);
+          document.getElementById('form-adm-guru').reset();
+          renderAllUtamaWidgets();
+          alert('Rekod guru berjaya ditambah ke Direktori Guru!');
+        } else {
+          alert(res ? res.message : 'Gagal menambah guru.');
+        }
+      })
+      .addUtamaTeacherAdmin({
+        nama: document.getElementById('adm-guru-nama').value,
+        jawatan: document.getElementById('adm-guru-jawatan').value,
+        ub: document.getElementById('adm-guru-ub').value,
+        kp: document.getElementById('adm-guru-kp').value,
+        sp: document.getElementById('adm-guru-sp').value,
+        rumah: document.getElementById('adm-guru-rumah').value,
+        kontak: document.getElementById('adm-guru-kontak').value
+      }, utmAdminPwdCache);
+  }
+
+  function submitUtmOrgChartAdmin(e) {
+    e.preventDefault();
+    var fileEl = document.getElementById('adm-org-file');
+    var file = (fileEl.files && fileEl.files[0]) ? fileEl.files[0] : null;
+    var extUrl = document.getElementById('adm-org-url').value.trim();
+
+    var btn = document.getElementById('btn-save-org');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memuat Naik Carta...';
+
+    var payload = {
+      tajuk: document.getElementById('adm-org-tajuk').value,
+      sesi: document.getElementById('adm-org-sesi').value,
+      externalUrl: extUrl,
+      fileData: null
+    };
+
+    var sendOrg = function() {
+      google.script.run
+        .withSuccessHandler(function(res) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-cloud-upload-alt"></i> Simpan & Paparkan Carta Organisasi';
+          if (res && res.status === 'success') {
+            utmConfig = res.config || utmConfig;
+            fileEl.value = '';
+            renderAllUtamaWidgets();
+            jumpToUtmTab('orgchart');
+            alert('Carta Organisasi berjaya dikemaskini!');
+          } else {
+            alert(res ? res.message : 'Gagal menyimpan Carta Organisasi.');
+          }
+        })
+        .uploadUtamaOrgChartAdmin(payload, utmAdminPwdCache);
+    };
+
+    if (file) {
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        payload.fileData = {
+          fileName: file.name,
+          mimeType: file.type,
+          base64Data: ev.target.result.split(',')[1]
+        };
+        sendOrg();
+      };
+      reader.readAsDataURL(file);
+    } else {
+      sendOrg();
+    }
+  }
+
+  function submitUtmBorangAdmin(e) {
+    e.preventDefault();
+    var fileEl = document.getElementById('adm-brg-file');
+    var file = (fileEl.files && fileEl.files[0]) ? fileEl.files[0] : null;
+    var extUrl = document.getElementById('adm-brg-url').value.trim();
+
+    if (!file && !extUrl) {
+      alert('Sila pilih fail dokumen untuk dimuat naik atau masukkan pautan URL Google Drive.');
+      return;
+    }
+    if (file && file.size > 12 * 1024 * 1024) {
+      alert('Saiz dokumen melebihi 12MB. Sila gunakan pautan Google Drive bagi fail besar.');
+      return;
+    }
+
+    var btn = document.getElementById('btn-save-brg');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memuat Naik Dokumen...';
+
+    var payload = {
+      nama: document.getElementById('adm-brg-nama').value,
+      kategori: document.getElementById('adm-brg-kategori').value,
+      format: document.getElementById('adm-brg-format').value,
+      penerangan: document.getElementById('adm-brg-desc').value,
+      externalUrl: extUrl,
+      fileData: null
+    };
+
+    var sendDoc = function() {
+      google.script.run
+        .withSuccessHandler(function(res) {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fas fa-upload"></i> Simpan & Terbitkan Borang Rasmi';
+          if (res && res.status === 'success' && res.form) {
+            utmForms.push(res.form);
+            document.getElementById('form-adm-borang').reset();
+            renderAllUtamaWidgets();
+            jumpToUtmTab('forms');
+            alert('Borang rasmi berjaya dimuat naik dan diterbitkan!');
+          } else {
+            alert(res ? res.message : 'Gagal memuat naik borang.');
+          }
+        })
+        .addUtamaFormDocumentAdmin(payload, utmAdminPwdCache);
+    };
+
+    if (file) {
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        payload.fileData = {
+          fileName: file.name,
+          mimeType: file.type || 'application/octet-stream',
+          base64Data: ev.target.result.split(',')[1]
+        };
+        sendDoc();
+      };
+      reader.readAsDataURL(file);
+    } else {
+      sendDoc();
+    }
+  }
+
+  function deleteUtmItemAdmin(type, id) {
+    if (!confirm('Padam rekod ini daripada pangkalan data Portal Utama?')) return;
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (res && res.status === 'success') {
+          if (type === 'INFO') utmAnnouncements = utmAnnouncements.filter(function(x) { return x.id !== id; });
+          if (type === 'GURU') utmTeachers = utmTeachers.filter(function(x) { return x.id !== id; });
+          if (type === 'BORANG') utmForms = utmForms.filter(function(x) { return x.id !== id; });
+          renderAllUtamaWidgets();
+        } else {
+          alert(res ? res.message : 'Gagal memadam rekod.');
+        }
+      })
+      .deleteUtamaRecordAdmin(type, id, utmAdminPwdCache);
+  }
+
+  function escUtm(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+</script>
