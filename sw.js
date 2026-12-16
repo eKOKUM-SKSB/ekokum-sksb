@@ -1,10 +1,11 @@
-const CACHE_NAME = "ekokum-sksb-pwa-v2";
+const CACHE_NAME = "ekokum-sksb-pwa-v3";
 const CORE_ASSETS = [
   "/",
   "/index.html",
   "/manifest.json",
   "/api-bridge.js",
-  "https://iili.io/oIqDuAF.png"
+  "https://iili.io/oIqDuAF.png",
+  "https://iili.io/ouZQR5b.png"
 ];
 
 self.addEventListener("install", function (event) {
@@ -36,7 +37,6 @@ self.addEventListener("fetch", function (event) {
     return;
   }
 
-  // Utamakan versi terkini dari rangkaian (Network First), guna cache jika talian perlahan/terputus
   event.respondWith(
     fetch(event.request)
       .then(function (networkResponse) {
