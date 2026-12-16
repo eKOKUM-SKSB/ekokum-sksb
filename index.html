@@ -53,6 +53,7 @@
       background: linear-gradient(135deg, #ffffff 0%, #bce0fd 100%);
       min-height: 100vh;
       color: #1e293b;
+      overscroll-behavior-y: none;
     }
 
     /* --- SKRIN PEMUATAN CERAH PINTAR (ANTI-SKRIN GELAP) --- */
@@ -531,7 +532,7 @@
         </button>
       </div>
       
-      <!-- Logo Rasmi Sekolah & Tajuk Sistem (Jika anda sudah tukar URL imej banner SERBAOne, gantikan src pada class="title-banner" di bawah) -->
+      <!-- Logo Rasmi Sekolah & Tajuk Sistem -->
       <div class="header-brand">
         <img src="https://iili.io/oKLjfAN.png" alt="Logo SK Serudong Baru" class="logo">
         <img src="https://iili.io/oBpV0b4.webp" alt="SERBAOne eKOKUM SKSB - Sistem Pengurusan Kokurikulum Bersepadu" class="title-banner">
@@ -605,7 +606,7 @@
   <div id="modules-mount-point"></div>
 
   <!-- MODAL PANDUAN KHAS iOS (IPHONE / IPAD SAFARI) -->
-  <div id="ios-guide-modal" class="ios-guide-overlay" onclick="if(event.target.id==='ios-guide-modal') this.classList.remove('show')">
+  <div id="ios-guide-modal" class="ios-guide-overlay" onclick="if(event.target.id==='ios-guide-modal') closeIosGuideModal()">
     <div class="ios-guide-card">
       <img src="https://iili.io/oIqDuAF.png" alt="Ikon eKOKUM SKSB" style="width:62px;height:62px;border-radius:14px;margin-bottom:8px;box-shadow:0 4px 12px rgba(0,0,0,0.12);">
       <h3 style="font-size:1rem;color:#0f172a;">Add to Home Screen</h3>
@@ -616,13 +617,256 @@
       <div class="ios-step-box">
         <strong>2.</strong> Scroll down and tap <strong>"Add to Home Screen"</strong> <i class="far fa-plus-square" style="color:#0284c7;"></i>, then tap <strong>Add</strong>.
       </div>
-      <button type="button" onclick="document.getElementById('ios-guide-modal').classList.remove('show')" style="margin-top:14px;width:100%;padding:10px;border:none;border-radius:10px;background:#0284c7;color:#fff;font-family:'Poppins',sans-serif;font-weight:700;cursor:pointer;">
+      <button type="button" onclick="closeIosGuideModal()" style="margin-top:14px;width:100%;padding:10px;border:none;border-radius:10px;background:#0284c7;color:#fff;font-family:'Poppins',sans-serif;font-weight:700;cursor:pointer;">
         Got it
       </button>
     </div>
   </div>
 
   <script>
+    // =========================================================================
+    // ENJIN SEJARAH NAVIGASI PINTAR (UNIVERSAL DEVICE BACK-BUTTON ROUTER)
+    // Memastikan butang "Back" pada Android, iPhone/iPad (swipe back), & Desktop
+    // sentiasa berpatah balik ke paparan/tab sebelumnya tanpa keluar dari sistem.
+    // =========================================================================
+    var EKOKUM_NAV = {
+      isHandlingPopState: false,
+      currentState: { view: 'HOME', module: null, tab: null, overlay: null }
+    };
+
+    function initDeviceBackNavigation() {
+      // Tetapkan tapak sejarah awal (HOME) dengan pelindung supaya pengguna tidak terkeluar secara tidak sengaja
+      var baseState = { ekokum: true, view: 'HOME', module: null, tab: null, overlay: null };
+      try {
+        window.history.replaceState(baseState, '', window.location.pathname + window.location.search);
+      } catch (e) {}
+      EKOKUM_NAV.currentState = baseState;
+
+      // Dengar acara apabila pengguna menekan butang "Back" peranti / swipe back
+      window.addEventListener('popstate', function(event) {
+        // 1. Jika ada menu sidebar telefon bimbit sedang terbuka, tutup sidebar dahulu & kekalkan halaman
+        if (closeAnyOpenMobileSidebar()) {
+          try {
+            window.history.pushState(EKOKUM_NAV.currentState, '', window.location.pathname + window.location.search);
+          } catch (e) {}
+          return;
+        }
+
+        // 2. Tutup sebarang modal / zum gambar / pop-up yang mungkin sedang terbuka
+        closeAllKnownOverlaysRaw();
+
+        var st = (event.state && event.state.ekokum) ? event.state : { ekokum: true, view: 'HOME', module: null, tab: null, overlay: null };
+
+        EKOKUM_NAV.isHandlingPopState = true;
+        try {
+          applyNavigationStateToUI(st);
+          EKOKUM_NAV.currentState = st;
+        } finally {
+          EKOKUM_NAV.isHandlingPopState = false;
+        }
+      });
+    }
+
+    function pushEkokumState(newState) {
+      if (EKOKUM_NAV.isHandlingPopState) return;
+
+      var fullState = {
+        ekokum: true,
+        view: newState.view || 'HOME',
+        module: newState.module || null,
+        tab: newState.tab || null,
+        overlay: newState.overlay || null
+      };
+
+      // Elakkan pushState bertindih jika pengguna menekan tab/menu yang sama berulang kali
+      var cur = EKOKUM_NAV.currentState;
+      if (
+        cur &&
+        cur.view === fullState.view &&
+        cur.module === fullState.module &&
+        cur.tab === fullState.tab &&
+        cur.overlay === fullState.overlay
+      ) {
+        return;
+      }
+
+      try {
+        window.history.pushState(fullState, '', window.location.pathname + window.location.search);
+      } catch (e) {}
+      EKOKUM_NAV.currentState = fullState;
+    }
+
+    // Tutup sidebar mudah alih jika sedang terbuka apabila pengguna tekan Back
+    function closeAnyOpenMobileSidebar() {
+      var closedAny = false;
+      var sidebars = [
+        { sb: 'utm-sidebar', bd: 'utm-sidebar-backdrop' },
+        { sb: 'grk-sidebar', bd: 'grk-sidebar-backdrop' },
+        { sb: 'skn-sidebar', bd: 'skn-sidebar-backdrop' },
+        { sb: 'pcp-sidebar', bd: 'pcp-sidebar-backdrop' }
+      ];
+      for (var i = 0; i < sidebars.length; i++) {
+        var sbEl = document.getElementById(sidebars[i].sb);
+        var bdEl = document.getElementById(sidebars[i].bd);
+        if (sbEl && sbEl.classList.contains('open')) {
+          sbEl.classList.remove('open');
+          if (bdEl) bdEl.classList.remove('open');
+          closedAny = true;
+        }
+      }
+      return closedAny;
+    }
+
+    // Tutup semua overlay/lightbox/modal tanpa mencetuskan history baharu
+    function closeAllKnownOverlaysRaw() {
+      var iosModal = document.getElementById('ios-guide-modal');
+      if (iosModal) iosModal.classList.remove('show');
+
+      var orgLb = document.getElementById('utm-org-lightbox');
+      if (orgLb) orgLb.classList.remove('show');
+
+      // Tutup sebarang modal dalam modul i-Takwim KOKUM (calendar.html) jika sedang terbuka
+      var calOverlays = document.querySelectorAll('#calendar-view .modal-overlay, #calendar-view [id*="modal"]');
+      for (var i = 0; i < calOverlays.length; i++) {
+        var el = calOverlays[i];
+        if (el.classList.contains('active') || el.classList.contains('show') || el.classList.contains('open')) {
+          el.classList.remove('active', 'show', 'open');
+        }
+        if (el.style && el.style.display === 'flex') {
+          el.style.display = 'none';
+        }
+      }
+    }
+
+    // Terjemahkan state sejarah kembali kepada paparan sebenar di skrin
+    function applyNavigationStateToUI(st) {
+      if (!st || st.view === 'HOME' || !st.module) {
+        renderHomeRaw();
+        return;
+      }
+
+      // Paparkan modul yang berkaitan terlebih dahulu
+      renderModuleRaw(st.module, false);
+
+      // Kemudian aktifkan sub-tab dalaman modul tersebut (contoh: overview / orgchart / teachers / forms)
+      var targetTab = st.tab || 'overview';
+      activateModuleSubTabRaw(st.module, targetTab);
+      window.scrollTo(0, 0);
+    }
+
+    function activateModuleSubTabRaw(moduleName, tabName) {
+      if (moduleName === 'UTAMA' && typeof window._orig_switchUtmTab === 'function') {
+        var btnU = document.querySelector('#utm-sidebar .utm-nav-btn[data-tab="' + tabName + '"]');
+        window._orig_switchUtmTab(tabName, btnU);
+      } else if (moduleName === 'i-GERKO' && typeof window._orig_switchGrkTab === 'function') {
+        var btnG = document.querySelector('#grk-sidebar .grk-nav-btn[data-tab="' + tabName + '"]');
+        window._orig_switchGrkTab(tabName, btnG);
+      } else if (moduleName === 'i-SUKAN' && typeof window._orig_switchSukanTab === 'function') {
+        var btnS = document.querySelector('#skn-sidebar .skn-nav-btn[data-tab="' + tabName + '"]');
+        window._orig_switchSukanTab(tabName, btnS);
+      } else if (moduleName === 'i-PENCAPAIAN' && typeof window._orig_switchPcpTab === 'function') {
+        var btnP = document.querySelector('#pcp-sidebar .pcp-nav-btn[data-tab="' + tabName + '"]');
+        window._orig_switchPcpTab(tabName, btnP);
+      }
+    }
+
+    // Pasang pemintas automatik (Wrapper) pada semua fungsi pertukaran tab & modal dalam setiap modul
+    // supaya setiap klik tab dalaman direkod ke dalam sejarah "Back" peranti!
+    function wireModuleInternalHistoryHooks() {
+      // 1. Hook Tab Dalaman Modul UTAMA
+      if (typeof window.switchUtmTab === 'function' && !window._orig_switchUtmTab) {
+        window._orig_switchUtmTab = window.switchUtmTab;
+        window.switchUtmTab = function(tabName, btnEl) {
+          window._orig_switchUtmTab(tabName, btnEl);
+          pushEkokumState({ view: 'MODULE', module: 'UTAMA', tab: tabName });
+        };
+      }
+
+      // Hook Lightbox Zum Carta Organisasi dalam Modul UTAMA
+      if (typeof window.openOrgLightbox === 'function' && !window._orig_openOrgLightbox) {
+        window._orig_openOrgLightbox = window.openOrgLightbox;
+        window.openOrgLightbox = function() {
+          window._orig_openOrgLightbox();
+          var lb = document.getElementById('utm-org-lightbox');
+          if (lb && lb.classList.contains('show')) {
+            pushEkokumState({
+              view: 'MODULE',
+              module: 'UTAMA',
+              tab: EKOKUM_NAV.currentState.tab || 'orgchart',
+              overlay: 'utm-org-lightbox'
+            });
+          }
+        };
+        var orgLbEl = document.getElementById('utm-org-lightbox');
+        if (orgLbEl) {
+          orgLbEl.onclick = function() {
+            orgLbEl.classList.remove('show');
+            if (EKOKUM_NAV.currentState && EKOKUM_NAV.currentState.overlay === 'utm-org-lightbox') {
+              window.history.back();
+            }
+          };
+        }
+      }
+
+      // 2. Hook Tab Dalaman Modul i-GERKO
+      if (typeof window.switchGrkTab === 'function' && !window._orig_switchGrkTab) {
+        window._orig_switchGrkTab = window.switchGrkTab;
+        window.switchGrkTab = function(tabName, btnEl) {
+          window._orig_switchGrkTab(tabName, btnEl);
+          pushEkokumState({ view: 'MODULE', module: 'i-GERKO', tab: tabName });
+        };
+      }
+
+      // 3. Hook Tab Dalaman Modul i-SUKAN
+      if (typeof window.switchSukanTab === 'function' && !window._orig_switchSukanTab) {
+        window._orig_switchSukanTab = window.switchSukanTab;
+        window.switchSukanTab = function(tabName, btnEl) {
+          window._orig_switchSukanTab(tabName, btnEl);
+          pushEkokumState({ view: 'MODULE', module: 'i-SUKAN', tab: tabName });
+        };
+      }
+
+      // 4. Hook Tab Dalaman Modul i-PENCAPAIAN
+      if (typeof window.switchPcpTab === 'function' && !window._orig_switchPcpTab) {
+        window._orig_switchPcpTab = window.switchPcpTab;
+        window.switchPcpTab = function(tabName, btnEl) {
+          window._orig_switchPcpTab(tabName, btnEl);
+          pushEkokumState({ view: 'MODULE', module: 'i-PENCAPAIAN', tab: tabName });
+        };
+      }
+
+      // 5. Hook Modal Aktiviti dalam Modul i-Takwim KOKUM (calendar.html) jika wujud
+      var calModalOpenFns = ['openDayModal', 'openActivityModal', 'openAddActivityModal'];
+      for (var c = 0; c < calModalOpenFns.length; c++) {
+        (function(fnName) {
+          if (typeof window[fnName] === 'function' && !window['_orig_' + fnName]) {
+            window['_orig_' + fnName] = window[fnName];
+            window[fnName] = function() {
+              var res = window['_orig_' + fnName].apply(this, arguments);
+              pushEkokumState({ view: 'MODULE', module: 'i-Takwim KOKUM', tab: 'overview', overlay: fnName });
+              return res;
+            };
+          }
+        })(calModalOpenFns[c]);
+      }
+
+      var calModalCloseFns = ['closeDayModal', 'closeActivityModal', 'closeAddActivityModal'];
+      for (var k = 0; k < calModalCloseFns.length; k++) {
+        (function(closeFn) {
+          if (typeof window[closeFn] === 'function' && !window['_orig_' + closeFn]) {
+            window['_orig_' + closeFn] = window[closeFn];
+            window[closeFn] = function() {
+              var res = window['_orig_' + closeFn].apply(this, arguments);
+              if (!EKOKUM_NAV.isHandlingPopState && EKOKUM_NAV.currentState && EKOKUM_NAV.currentState.overlay) {
+                window.history.back();
+              }
+              return res;
+            };
+          }
+        })(calModalCloseFns[k]);
+      }
+    }
+
     // --- PEMASA MESEJ SAMBUNGAN PERLAHAN (HANYA KELUAR JIKA LOADING > 3.5 SAAT) ---
     var slowTimer1 = setTimeout(function() {
       var notice = document.getElementById('boot-slow-notice');
@@ -649,7 +893,7 @@
       }
     }
 
-    // --- 1. PEMUAT MODUL SERENTAK (TERMASUK MODUL BAHARU /utama.html) ---
+    // --- 1. PEMUAT MODUL SERENTAK ---
     var MODULE_FILES = [
       '/utama.html',
       '/calendar.html',
@@ -674,6 +918,9 @@
             injectHtmlAndExecuteScripts(mount, responses[i]);
           }
         }
+
+        // Sambungkan semua tab dalaman modul dengan sistem butang "Back" peranti
+        wireModuleInternalHistoryHooks();
       } catch (err) {
         console.error(err);
       }
@@ -709,11 +956,12 @@
     }
 
     document.addEventListener("DOMContentLoaded", function() {
+      initDeviceBackNavigation();
       loadAllModules();
       initPwaFeatures();
     });
 
-    // --- 2. NAVIGASI ANTARA MODUL ---
+    // --- 2. NAVIGASI ANTARA MODUL DENGAN SOKONGAN SEJARAH "BACK" PENUH ---
     function updateStatus(response) {
       var statusContainer = document.getElementById('db-status-container');
       if (response && response.status === 'success') {
@@ -733,44 +981,67 @@
       }
     }
 
-    function openModule(moduleName) {
+    function renderHomeRaw() {
+      closeAnyOpenMobileSidebar();
+      closeAllKnownOverlaysRaw();
+      hideAllModuleViews();
+      var homeEl = document.getElementById('home-view');
+      if (homeEl) homeEl.style.display = 'flex';
+      window.scrollTo(0, 0);
+    }
+
+    function renderModuleRaw(moduleName, resetToOverviewTab) {
       if (moduleName === 'UTAMA') {
         var utamaEl = document.getElementById('utama-view');
         if (!utamaEl) {
-          alert('Modul UTAMA sedang disediakan (Sila lengkapkan fail utama.html pada Peringkat 2).');
-          return;
+          alert('Modul UTAMA sedang dimuatkan, sila cuba sebentar lagi.');
+          return false;
         }
         hideAllModuleViews();
         utamaEl.style.display = 'block';
-        window.scrollTo(0, 0);
+        if (resetToOverviewTab) activateModuleSubTabRaw('UTAMA', 'overview');
         if (typeof initUtamaDashboard === 'function') initUtamaDashboard();
+        return true;
       } else if (moduleName === 'i-Takwim KOKUM') {
         hideAllModuleViews();
         document.getElementById('calendar-view').style.display = 'block';
-        window.scrollTo(0, 0);
         if (typeof initCalendarModule === 'function') initCalendarModule();
+        return true;
       } else if (moduleName === 'i-GERKO') {
         hideAllModuleViews();
         document.getElementById('gerko-view').style.display = 'block';
-        window.scrollTo(0, 0);
+        if (resetToOverviewTab) activateModuleSubTabRaw('i-GERKO', 'overview');
         if (typeof initGerkoDashboard === 'function') initGerkoDashboard();
+        return true;
       } else if (moduleName === 'i-SUKAN') {
         hideAllModuleViews();
         document.getElementById('sukan-view').style.display = 'block';
-        window.scrollTo(0, 0);
+        if (resetToOverviewTab) activateModuleSubTabRaw('i-SUKAN', 'overview');
         if (typeof initSukanDashboard === 'function') initSukanDashboard();
+        return true;
       } else if (moduleName === 'i-PENCAPAIAN') {
         hideAllModuleViews();
         document.getElementById('pencapaian-view').style.display = 'block';
-        window.scrollTo(0, 0);
+        if (resetToOverviewTab) activateModuleSubTabRaw('i-PENCAPAIAN', 'overview');
         if (typeof initPencapaianDashboard === 'function') initPencapaianDashboard();
+        return true;
+      }
+      return false;
+    }
+
+    // Dipanggil apabila pengguna menekan salah satu daripada 5 butang 3D di Menu Utama
+    function openModule(moduleName) {
+      var ok = renderModuleRaw(moduleName, true);
+      if (ok) {
+        window.scrollTo(0, 0);
+        pushEkokumState({ view: 'MODULE', module: moduleName, tab: 'overview' });
       }
     }
 
+    // Dipanggil apabila pengguna menekan butang "<- Menu Utama eKOKUM" di dalam mana-mana modul
     function backToHome() {
-      hideAllModuleViews();
-      document.getElementById('home-view').style.display = 'flex';
-      window.scrollTo(0, 0);
+      renderHomeRaw();
+      pushEkokumState({ view: 'HOME', module: null, tab: null });
     }
 
     // --- 3. LOGIK PEMASANGAN PWA (ANDROID CHROME & IOS SAFARI) ---
@@ -811,8 +1082,17 @@
         });
       } else if (isIosDevice) {
         document.getElementById('ios-guide-modal').classList.add('show');
+        pushEkokumState({ view: 'HOME', module: null, tab: null, overlay: 'ios-guide' });
       } else {
         alert('To install app shortcut: Tap the 3-dots menu in your Chrome browser and select "Install app" or "Add to Home screen".');
+      }
+    }
+
+    function closeIosGuideModal() {
+      var modal = document.getElementById('ios-guide-modal');
+      if (modal) modal.classList.remove('show');
+      if (EKOKUM_NAV.currentState && EKOKUM_NAV.currentState.overlay === 'ios-guide') {
+        window.history.back();
       }
     }
   </script>
