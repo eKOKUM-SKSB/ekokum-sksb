@@ -1,4 +1,4 @@
-const CACHE_NAME = "ekokum-sksb-pwa-v4";
+const CACHE_NAME = "ekokum-sksb-pwa-v5";
 const CORE_ASSETS = [
   "/",
   "/index.html",
