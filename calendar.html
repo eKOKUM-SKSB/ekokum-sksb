@@ -1,5 +1,5 @@
 <style>
-  /* --- GAYA MODUL i-TAKWIM KOKUM 2027 (RESPONSIF SEMUA PERANTI) --- */
+  /* --- GAYA MODUL i-TAKWIM KOKUM 2027 DENGAN FUNGSI UBAH SUAI & JEJAK AUDIT --- */
   #calendar-view {
     display: none;
     min-height: 100vh;
@@ -128,6 +128,26 @@
     box-shadow: 0 5px 14px rgba(37, 99, 235, 0.25);
   }
 
+  .btn-cal-amber {
+    background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+    color: #ffffff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 5px 14px rgba(217, 119, 6, 0.26);
+  }
+
+  .btn-cal-amber.show {
+    display: inline-flex;
+  }
+
   .cal-sync-badge {
     font-size: 0.75rem;
     font-weight: 600;
@@ -211,14 +231,14 @@
   .cal-legend {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: wrap;
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     padding: 9px 14px;
     margin-bottom: 14px;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 600;
     color: #334155;
   }
@@ -325,6 +345,16 @@
     color: #dc2626;
   }
 
+  .cal-day-edit-dot {
+    font-size: 0.62rem;
+    font-weight: 800;
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #f59e0b;
+    padding: 0px 5px;
+    border-radius: 8px;
+  }
+
   .cal-badge {
     display: block;
     width: 100%;
@@ -342,6 +372,13 @@
     background: #e0f2fe;
     color: #0369a1;
     border-left: 3px solid #0284c7;
+  }
+
+  /* Penanda Khas pada Kalendar jika Aktiviti Diubah oleh Guru Selain PK KO */
+  .cal-badge.kokum.edited-guru {
+    background: #fef3c7;
+    color: #92400e;
+    border-left: 3px solid #ea580c;
   }
 
   .cal-badge.kokum.done {
@@ -363,9 +400,9 @@
   }
 
   .cal-badge.school-hol {
-    background: #fef3c7;
-    color: #b45309;
-    border-left: 3px solid #d97706;
+    background: #ffedd5;
+    color: #c2410c;
+    border-left: 3px solid #f97316;
   }
 
   .cal-more-tag {
@@ -388,7 +425,7 @@
     line-height: 1.55;
   }
 
-  /* --- MODAL POP-UP (MAKLUMAT TARIKH, TAMBAH AKTIVITI & SENARAI PENUH) --- */
+  /* --- MODAL POP-UP (MAKLUMAT TARIKH, TAMBAH, SENARAI PENUH & UBAH SUAI) --- */
   .cal-modal-overlay {
     display: none;
     position: fixed;
@@ -398,11 +435,15 @@
     z-index: 4500;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 14px;
   }
 
   .cal-modal-overlay.active {
     display: flex;
+  }
+
+  #cal-edit-modal {
+    z-index: 4800;
   }
 
   .cal-modal-card {
@@ -418,7 +459,7 @@
   }
 
   .cal-modal-card.wide {
-    max-width: 960px;
+    max-width: 1080px;
   }
 
   .cal-modal-head {
@@ -448,6 +489,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
 
   .cal-modal-body {
@@ -466,6 +508,12 @@
     background: #f8fafc;
   }
 
+  .cal-act-detail-card.edited-row {
+    background: #fffbeb;
+    border-color: #fde68a;
+    border-left-color: #ea580c;
+  }
+
   .cal-input {
     width: 100%;
     font-family: 'Poppins', sans-serif;
@@ -474,10 +522,13 @@
     border-radius: 10px;
     border: 1px solid #cbd5e1;
     outline: none;
+    background: #ffffff;
+    color: #0f172a;
   }
 
   .cal-input:focus {
     border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
   }
 
   .cal-table-wrap {
@@ -491,7 +542,7 @@
     width: 100%;
     border-collapse: collapse;
     font-size: 0.77rem;
-    min-width: 680px;
+    min-width: 820px;
   }
 
   .cal-table th {
@@ -500,11 +551,128 @@
     padding: 10px 12px;
     text-align: left;
     font-weight: 700;
+    white-space: nowrap;
   }
 
   .cal-table td {
-    padding: 9px 12px;
+    padding: 10px 12px;
     border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+  }
+
+  .cal-table tr.row-edited-guru {
+    background: #fffbeb;
+  }
+
+  /* Lencana & Kotak Jejak Perubahan (Audit Marking) */
+  .cal-audit-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.67rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-top: 5px;
+  }
+
+  .cal-audit-pill.guru {
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #f59e0b;
+  }
+
+  .cal-audit-pill.verified {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+  }
+
+  .cal-audit-log-box {
+    margin-top: 6px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: rgba(254, 243, 199, 0.65);
+    border: 1px dashed #f59e0b;
+    font-size: 0.69rem;
+    color: #78350f;
+    line-height: 1.45;
+    white-space: pre-line;
+  }
+
+  .cal-audit-log-box.verified {
+    background: #f0fdf4;
+    border-color: #86efac;
+    color: #14532d;
+  }
+
+  .btn-cal-edit-row {
+    background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+    color: #ffffff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
+  }
+
+  .btn-cal-edit-row:hover {
+    filter: brightness(1.08);
+  }
+
+  .btn-cal-verify-row {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    margin-top: 5px;
+  }
+
+  .btn-cal-verify-row:hover {
+    background: #16a34a;
+    color: #ffffff;
+  }
+
+  .cal-role-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .cal-role-option {
+    border: 1.5px solid #cbd5e1;
+    border-radius: 11px;
+    padding: 9px 11px;
+    cursor: pointer;
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #334155;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .cal-role-option.selected {
+    border-color: #0284c7;
+    background: #e0f2fe;
+    color: #0369a1;
   }
 
   /* --- RESPONSIF TELEFON PINTAR & TABLET --- */
@@ -519,6 +687,7 @@
     .cal-hero { padding: 14px 15px; }
     .cal-hero-title { font-size: 1.02rem; }
     .cal-month-label { font-size: 1.05rem; min-width: 135px; }
+    .cal-role-switch { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 400px) {
@@ -538,7 +707,7 @@
         <img src="https://iili.io/oKLjfAN.png" alt="Logo SK Serudong Baru">
         <div>
           <div class="cal-hero-title">Takwim Aktiviti Kokurikulum, SK Serudong Baru, Bagi Tahun 2027</div>
-          <div class="cal-hero-sub"><i class="fas fa-hand-pointer"></i> Klik pada mana-mana tarikh dalam kalendar untuk melihat paparan keseluruhan maklumat aktiviti &amp; cuti.</div>
+          <div class="cal-hero-sub"><i class="fas fa-hand-pointer"></i> Klik pada mana-mana tarikh dalam kalendar untuk melihat maklumat penuh atau mengubah suai aktiviti.</div>
         </div>
       </div>
       <button type="button" class="btn-cal-back" onclick="backToHome()">
@@ -552,8 +721,11 @@
         <button type="button" class="btn-cal-green" onclick="openAddActivityModal()">
           <i class="fas fa-plus-circle"></i> Tambah Aktiviti
         </button>
-        <button type="button" class="btn-cal-blue" onclick="openActivityListModal()">
+        <button type="button" class="btn-cal-blue" onclick="openActivityListModal('ALL')">
           <i class="fas fa-table"></i> Senarai Aktiviti/Program
+        </button>
+        <button type="button" id="btn-cal-audit-shortcut" class="btn-cal-amber" onclick="openActivityListModal('EDITED_GURU')">
+          <i class="fas fa-user-edit"></i> <span id="cal-audit-count-label">0 Pindaan Guru</span>
         </button>
       </div>
       <span id="cal-sync-status" class="cal-sync-badge">
@@ -593,9 +765,10 @@
       <!-- PETUNJUK WARNA -->
       <div class="cal-legend">
         <span class="cal-legend-item"><span class="cal-dot" style="background:#0284c7;"></span> Aktiviti KOKUM</span>
+        <span class="cal-legend-item"><span class="cal-dot" style="background:#ea580c;"></span> Diubah Suai (Jejak Guru)</span>
         <span class="cal-legend-item"><span class="cal-dot" style="background:#dc2626;"></span> Cuti Umum Malaysia</span>
         <span class="cal-legend-item"><span class="cal-dot" style="background:#7c3aed;"></span> Cuti Umum Negeri Sabah</span>
-        <span class="cal-legend-item"><span class="cal-dot" style="background:#d97706;"></span> Cuti Persekolahan &amp; Tambahan KPM (Kump. B)</span>
+        <span class="cal-legend-item"><span class="cal-dot" style="background:#f97316;"></span> Cuti Persekolahan &amp; Tambahan KPM (Kump. B)</span>
       </div>
 
       <!-- HARI MINGGU -->
@@ -615,7 +788,7 @@
       <!-- NOTA RINGKAS RASMI KPM & SABAH -->
       <div class="cal-footnote">
         <strong>Info Persekolahan Kumpulan B (Sabah) Sesi 2027:</strong> Hari persekolahan terakhir Kumpulan B ialah pada <strong>Jumaat, 3 Disember 2027</strong> (jumlah keseluruhan <strong>203 hari persekolahan</strong> mengikut kiraan KPM). Sesi persekolahan 2028 dijadualkan dibuka semula pada <strong>Isnin, 3 Januari 2028</strong>.<br>
-        <em>*Nota: Tarikh perayaan bertanda (*) dan cuti gantian negeri tertakluk kepada pengumuman/pengisytiharan rasmi, cerapan anak bulan, serta warta Kerajaan Negeri Sabah.</em>
+        <em>*Nota: Sebarang pengubahsuaian tarikh, nama aktiviti atau penyelaras oleh guru selain PK Kokurikulum akan ditandakan dengan label kuning <strong>(✎ Diubah)</strong> secara automatik bagi tujuan pemantauan &amp; pengesahan.</em>
       </div>
     </section>
 
@@ -650,7 +823,7 @@
             <input type="text" id="cal-add-title" class="cal-input" placeholder="Contoh: Latihan Rumah Sukan / Bengkel Kepimpinan" required>
           </div>
           <div>
-            <label style="font-size:0.76rem;font-weight:700;display:block;margin-bottom:4px;">Penyelaras / Tindakan *</label>
+            <label style="font-size:0.76rem;font-weight:700;display:block;margin-bottom:4px;">Penyelaras / Guru Bertugas *</label>
             <input type="text" id="cal-add-coord" class="cal-input" placeholder="Contoh: Cikgu Joshua / Semua Guru Penasihat" required>
           </div>
           <div>
@@ -661,6 +834,10 @@
               <option value="Kelab & Persatuan">Kelab &amp; Persatuan</option>
               <option value="Sukan & Permainan">Sukan &amp; Permainan</option>
             </select>
+          </div>
+          <div>
+            <label style="font-size:0.76rem;font-weight:700;display:block;margin-bottom:4px;">Ditambah Oleh (Nama Guru — Kosongkan jika PK Kokurikulum)</label>
+            <input type="text" id="cal-add-by" class="cal-input" placeholder="Contoh: Cikgu Joshua (Untuk rekod jejak penambahan)">
           </div>
           <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
             <button type="button" onclick="closeAddActivityModal()" style="padding:9px 16px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;font-family:'Poppins',sans-serif;font-weight:600;cursor:pointer;">Batal</button>
@@ -673,7 +850,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: SENARAI KESELURUHAN AKTIVITI / PROGRAM 2027 -->
+  <!-- MODAL 3: SENARAI KESELURUHAN AKTIVITI / PROGRAM 2027 (DENGAN LAJUR UBAH SUAI & JEJAK) -->
   <div id="cal-list-modal" class="cal-modal-overlay" onclick="if(event.target.id==='cal-list-modal') closeActivityListModal()">
     <div class="cal-modal-card wide">
       <div class="cal-modal-head">
@@ -682,7 +859,7 @@
       </div>
       <div class="cal-modal-body">
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <input type="text" id="cal-list-search" class="cal-input" style="flex:1;min-width:200px;" placeholder="Cari nama aktiviti, penyelaras atau tarikh..." oninput="renderCalFullListTable()">
+          <input type="text" id="cal-list-search" class="cal-input" style="flex:1;min-width:200px;" placeholder="Cari nama aktiviti, penyelaras, tarikh atau nama pengubah..." oninput="renderCalFullListTable()">
           <select id="cal-list-month-filter" class="cal-input" style="width:auto;" onchange="renderCalFullListTable()">
             <option value="ALL">Semua Bulan (Jan - Dis 2027)</option>
             <option value="01">Januari 2027</option>
@@ -698,23 +875,115 @@
             <option value="11">November 2027</option>
             <option value="12">Disember 2027</option>
           </select>
+          <select id="cal-list-audit-filter" class="cal-input" style="width:auto;font-weight:700;color:#b45309;background:#fffbeb;border-color:#fcd34d;" onchange="renderCalFullListTable()">
+            <option value="ALL">Semua Rekod Takwim</option>
+            <option value="EDITED_GURU">✎ Diubah Suai Guru (Belum Disahkan)</option>
+            <option value="ANY_EDITED">Semua Sejarah Perubahan</option>
+          </select>
         </div>
 
         <div class="cal-table-wrap">
           <table class="cal-table">
             <thead>
               <tr>
-                <th style="width:45px;">Bil</th>
-                <th style="width:110px;">Tarikh</th>
-                <th>Aktiviti / Program</th>
-                <th>Penyelaras</th>
+                <th style="width:42px;">Bil</th>
+                <th style="width:108px;">Tarikh</th>
+                <th>Aktiviti / Program &amp; Jejak Perubahan</th>
+                <th>Penyelaras / Guru Bertugas</th>
                 <th>Kategori</th>
                 <th>Status / OPR</th>
+                <th style="width:118px;text-align:center;">Tindakan</th>
               </tr>
             </thead>
             <tbody id="cal-list-tbody"></tbody>
           </table>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: BORANG UBAH SUAI AKTIVITI & REKOD JEJAK PENGUBAH -->
+  <div id="cal-edit-modal" class="cal-modal-overlay" onclick="if(event.target.id==='cal-edit-modal') closeEditActivityModal()">
+    <div class="cal-modal-card">
+      <div class="cal-modal-head" style="background:linear-gradient(135deg,#1d4ed8,#0284c7);">
+        <h3><i class="fas fa-edit"></i> Ubah Suai Maklumat Aktiviti / Program Takwim 2027</h3>
+        <button type="button" class="btn-cal-close" onclick="closeEditActivityModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="cal-modal-body">
+        <div style="background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;padding:10px 13px;border-radius:11px;font-size:0.75rem;color:#78350f;line-height:1.5;">
+          <i class="fas fa-info-circle"></i> <strong>Makluman Penjejakan:</strong> Sebarang perubahan oleh Penyelaras/Guru akan dikemaskini terus pada Kalendar Utama dan ditandakan dengan label jejak perubahan untuk makluman Penolong Kanan Kokurikulum.
+        </div>
+
+        <form id="form-cal-edit" onsubmit="submitEditCalActivity2027(event)" style="display:flex;flex-direction:column;gap:12px;">
+          <input type="hidden" id="cal-edit-id">
+          <input type="hidden" id="cal-edit-origin-date">
+
+          <div>
+            <label style="font-size:0.76rem;font-weight:700;display:block;margin-bottom:4px;">Tarikh Baharu Aktiviti (Tahun 2027) *</label>
+            <input type="date" id="cal-edit-date" class="cal-input" min="2027-01-01" max="2027-12-31" required>
+          </div>
+
+          <div>
+            <label style="font-size:0.76rem;font-weight:700;display:block;margin-bottom:4px;">Nama Aktiviti / Program *</label>
+            <input type="text" id="cal-edit-title" class="cal-input" required>
+          </div>
+
+          <div>
+            <label style="font-size:0.76rem;font-weight:700;display:block;margin-bottom:4px;">Nama Penyelaras / Guru Bertugas *</label>
+            <input type="text" id="cal-edit-coord" class="cal-input" required>
+          </div>
+
+          <div>
+            <label style="font-size:0.76rem;font-weight:700;display:block;margin-bottom:4px;">Kategori Unit</label>
+            <select id="cal-edit-unit" class="cal-input">
+              <option value="Umum / Sekolah">Umum / Sekolah</option>
+              <option value="Unit Beruniform">Unit Beruniform</option>
+              <option value="Kelab & Persatuan">Kelab &amp; Persatuan</option>
+              <option value="Sukan & Permainan">Sukan &amp; Permainan</option>
+            </select>
+          </div>
+
+          <!-- PILIHAN PERANAN PENGUBAH -->
+          <div style="padding-top:6px;border-top:1px solid #e2e8f0;">
+            <label style="font-size:0.76rem;font-weight:700;display:block;margin-bottom:6px;">Siapakah yang membuat perubahan ini? *</label>
+            <div class="cal-role-switch">
+              <label id="lbl-role-guru" class="cal-role-option selected" onclick="setCalEditRole('GURU')">
+                <input type="radio" name="cal-edit-role" value="GURU" checked style="accent-color:#0284c7;">
+                <span>Penyelaras / Guru Bertugas</span>
+              </label>
+              <label id="lbl-role-pkko" class="cal-role-option" onclick="setCalEditRole('PKKO')">
+                <input type="radio" name="cal-edit-role" value="PKKO" style="accent-color:#0284c7;">
+                <span>Penolong Kanan Kokurikulum</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- KOTAK INPUT NAMA GURU (WAJIB JIKA GURU) -->
+          <div id="cal-edit-guru-box">
+            <label style="font-size:0.76rem;font-weight:700;display:block;margin-bottom:4px;color:#b45309;">Nama Guru yang Mengubah Suai (Wajib Diisi) *</label>
+            <input type="text" id="cal-edit-teacher-name" class="cal-input" placeholder="Contoh: CIKGU JOSHUA / USTAZAH NURFATHIN">
+          </div>
+
+          <!-- KOTAK KATA LALUAN PK KOKURIKULUM (WAJIB JIKA PK KO) -->
+          <div id="cal-edit-pkko-box" style="display:none;">
+            <label style="font-size:0.76rem;font-weight:700;display:block;margin-bottom:4px;color:#0369a1;">Kata Laluan Pengesahan PK Kokurikulum *</label>
+            <input type="password" id="cal-edit-pkko-pwd" class="cal-input" placeholder="Masukkan kata laluan PK Kokurikulum">
+          </div>
+
+          <div>
+            <label style="font-size:0.76rem;font-weight:700;display:block;margin-bottom:4px;">Sebab / Catatan Ringkas Pindaan (Pilihan)</label>
+            <input type="text" id="cal-edit-reason" class="cal-input" placeholder="Contoh: Ditunda kerana bertembung bengkel PPD / Pertukaran guru bertugas">
+          </div>
+
+          <div id="cal-edit-history-preview" style="display:none;"></div>
+
+          <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+            <button type="button" onclick="closeEditActivityModal()" style="padding:9px 16px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;font-family:'Poppins',sans-serif;font-weight:600;cursor:pointer;">Batal</button>
+            <button type="submit" id="btn-cal-edit-submit" class="btn-cal-blue" style="border-radius:10px;">
+              <i class="fas fa-check-circle"></i> Simpan Perubahan
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
@@ -730,7 +999,6 @@
     'September 2027', 'Oktober 2027', 'November 2027', 'Disember 2027'
   ];
 
-  // 1. CUTI UMUM PERSEKUTUAN UTAMA MALAYSIA 2027 (MERAH)
   var CUTI_UMUM_MALAYSIA_2027 = {
     '2027-02-06': 'Tahun Baharu Cina',
     '2027-02-07': 'Tahun Baharu Cina (Hari Kedua)',
@@ -748,7 +1016,6 @@
     '2027-12-25': 'Hari Krismas'
   };
 
-  // 2. CUTI UMUM NEGERI SABAH & CUTI GANTIAN SABAH 2027 (UNGU)
   var CUTI_UMUM_SABAH_2027 = {
     '2027-01-01': 'Tahun Baharu 2027 (Sabah & Negeri Terlibat)',
     '2027-02-08': 'Cuti Gantian Tahun Baharu Cina (Sabah - semak warta)',
@@ -762,7 +1029,6 @@
     '2027-12-24': 'Christmas Eve (Cuti Umum Sabah)'
   };
 
-  // 3. CUTI PENGGAL PERSEKOLAHAN KUMPULAN B 2027 (JINGGA)
   var CUTI_PENGGAL_KUMP_B_2027 = [
     { start: '2027-03-06', end: '2027-03-14', label: 'Cuti Penggal 1 (6–14 Mac 2027 • 9 Hari)' },
     { start: '2027-05-22', end: '2027-06-06', label: 'Cuti Pertengahan Tahun (22 Mei–6 Jun 2027 • 16 Hari)' },
@@ -770,7 +1036,6 @@
     { start: '2027-12-04', end: '2027-12-31', label: 'Cuti Akhir Persekolahan (4–31 Dis 2027 • 28 Hari)' }
   ];
 
-  // 4. CUTI TAMBAHAN PERAYAAN KPM KUMPULAN B 2027 (JINGGA)
   var CUTI_TAMBAHAN_KPM_KUMP_B_2027 = {
     '2027-02-05': 'Cuti Tambahan KPM - Tahun Baru Cina',
     '2027-02-09': 'Cuti Tambahan KPM - Tahun Baru Cina',
@@ -784,17 +1049,18 @@
     '2027-10-29': 'Cuti Tambahan KPM - Deepavali'
   };
 
-  // Info Penting Takwim Persekolahan KPM Kumpulan B
   var INFO_KHAS_KPM_2027 = {
     '2027-12-03': 'Hari Persekolahan Terakhir Kump. B 2027 (203 Hari • Buka Semula 3 Jan 2028)'
   };
 
-  var calCurrentMonthIdx = 0; // 0 = Januari 2027
+  var calCurrentMonthIdx = 0;
   var calActivities2027 = [];
   var calDataLoaded = false;
+  var calEditRoleMode = 'GURU';
 
   function initCalendarModule() {
     renderCalendarMonthGrid2027();
+    updateAuditShortcutButton();
     if (!calDataLoaded) {
       fetchCalendarActivitiesFromServer();
     }
@@ -816,6 +1082,7 @@
             badge.style.color = '#059669';
             badge.innerHTML = '<i class="fas fa-check-circle"></i> Takwim 2027 Aktif (' + calActivities2027.length + ' Aktiviti)';
           }
+          updateAuditShortcutButton();
           renderCalendarMonthGrid2027();
         } else {
           if (badge) {
@@ -831,6 +1098,28 @@
         }
       })
       .getCalendarActivities2027();
+  }
+
+  function isEditedByTeacherUnverified(act) {
+    return act && act.statusJejak === 'DIUBAH_GURU';
+  }
+
+  function updateAuditShortcutButton() {
+    var btn = document.getElementById('btn-cal-audit-shortcut');
+    var lbl = document.getElementById('cal-audit-count-label');
+    if (!btn || !lbl) return;
+
+    var count = 0;
+    for (var i = 0; i < calActivities2027.length; i++) {
+      if (isEditedByTeacherUnverified(calActivities2027[i])) count++;
+    }
+
+    if (count > 0) {
+      lbl.textContent = count + ' Pindaan Guru (Jejak)';
+      btn.classList.add('show');
+    } else {
+      btn.classList.remove('show');
+    }
   }
 
   function changeCalMonth2027(step) {
@@ -876,13 +1165,12 @@
     document.getElementById('cal-month-dropdown').value = String(calCurrentMonthIdx);
 
     var year = 2027;
-    var firstDay = new Date(year, calCurrentMonthIdx, 1).getDay(); // 0 = Ahad
+    var firstDay = new Date(year, calCurrentMonthIdx, 1).getDay();
     var daysInMonth = new Date(year, calCurrentMonthIdx + 1, 0).getDate();
     var mStr = ('0' + (calCurrentMonthIdx + 1)).slice(-2);
 
     var html = '';
 
-    // Petak kosong sebelum 1hb
     for (var e = 0; e < firstDay; e++) {
       html += '<div class="cal-day-cell empty"></div>';
     }
@@ -903,26 +1191,29 @@
       if (isWeekend) cellClasses += ' weekend-cell';
       if (schoolHol) cellClasses += ' school-break-cell';
 
+      var hasTeacherEditOnDay = false;
       var badges = [];
-      if (fedHol) {
-        badges.push({ cls: 'fed-hol', text: fedHol });
-      }
-      if (sabahHol) {
-        badges.push({ cls: 'sabah-hol', text: sabahHol });
-      }
+
+      if (fedHol) badges.push({ cls: 'fed-hol', text: fedHol });
+      if (sabahHol) badges.push({ cls: 'sabah-hol', text: sabahHol });
       if (schoolHol) {
         var shortSchool = schoolHol.split('(')[0].trim();
         badges.push({ cls: 'school-hol', text: shortSchool });
       }
-      if (kpmInfo) {
-        badges.push({ cls: 'school-hol', text: 'Hari Akhir Sekolah Kump. B' });
-      }
+      if (kpmInfo) badges.push({ cls: 'school-hol', text: 'Hari Akhir Sekolah Kump. B' });
 
       for (var a = 0; a < acts.length; a++) {
         var isDone = (acts[a].statusAktiviti === 'Selesai' || acts[a].oprUrl);
+        var isEditedGuru = isEditedByTeacherUnverified(acts[a]);
+        if (isEditedGuru) hasTeacherEditOnDay = true;
+
+        var badgeCls = 'kokum';
+        if (isDone) badgeCls = 'kokum done';
+        else if (isEditedGuru) badgeCls = 'kokum edited-guru';
+
         badges.push({
-          cls: isDone ? 'kokum done' : 'kokum',
-          text: acts[a].tajuk
+          cls: badgeCls,
+          text: (isEditedGuru ? '✎ ' : '') + acts[a].tajuk
         });
       }
 
@@ -936,12 +1227,39 @@
       }
 
       html += '<div class="' + cellClasses + '" onclick="openDayModal(\'' + fullDate + '\')">' +
-        '<div class="cal-day-num-row"><span class="cal-day-num">' + d + '</span></div>' +
+        '<div class="cal-day-num-row">' +
+          '<span class="cal-day-num">' + d + '</span>' +
+          (hasTeacherEditOnDay ? '<span class="cal-day-edit-dot" title="Terdapat pindaan oleh guru">✎</span>' : '') +
+        '</div>' +
         badgeHtml +
       '</div>';
     }
 
     gridEl.innerHTML = html;
+  }
+
+  // --- PAPARAN JEJAK PERUBAHAN (AUDIT BADGE & LOG) ---
+  function buildAuditTrailHtml(a, showVerifyBtn, refreshContextDate) {
+    if (!a.diubahOleh && !a.logPerubahan) return '';
+
+    var html = '';
+    if (a.statusJejak === 'DIUBAH_GURU') {
+      html += '<div>' +
+        '<span class="cal-audit-pill guru"><i class="fas fa-pen"></i> Diubah: ' + escCal(a.diubahOleh || 'Guru') + (a.masaUbah ? ' (' + escCal(a.masaUbah) + ')' : '') + '</span>';
+      if (showVerifyBtn) {
+        html += ' <button type="button" class="btn-cal-verify-row" onclick="promptVerifyEditByPkko(\'' + a.id + '\', \'' + (refreshContextDate || '') + '\')" title="Pengesahan Penolong Kanan Kokurikulum">' +
+          '<i class="fas fa-check-double"></i> Sahkan (PK KO)' +
+        '</button>';
+      }
+      html += '</div>';
+      if (a.logPerubahan) {
+        html += '<div class="cal-audit-log-box">' + escCal(a.logPerubahan) + '</div>';
+      }
+    } else if (a.statusJejak === 'DISAHKAN_PKKO' && a.logPerubahan) {
+      html += '<div><span class="cal-audit-pill verified"><i class="fas fa-shield-alt"></i> Disahkan PK Kokurikulum</span></div>';
+      html += '<div class="cal-audit-log-box verified">' + escCal(a.logPerubahan) + '</div>';
+    }
+    return html;
   }
 
   // --- MODAL PAPARAN PENUH TARIKH ---
@@ -1000,12 +1318,15 @@
       for (var i = 0; i < acts.length; i++) {
         var a = acts[i];
         var isDone = (a.statusAktiviti === 'Selesai' || a.oprUrl);
-        html += '<div class="cal-act-detail-card" style="border-left-color:' + (isDone ? '#16a34a' : '#0284c7') + ';">' +
+        var isEditedGuru = isEditedByTeacherUnverified(a);
+
+        html += '<div class="cal-act-detail-card' + (isEditedGuru ? ' edited-row' : '') + '" style="border-left-color:' + (isDone ? '#16a34a' : (isEditedGuru ? '#ea580c' : '#0284c7')) + ';">' +
           '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">' +
-            '<div>' +
+            '<div style="flex:1;min-width:200px;">' +
               '<span style="font-size:0.68rem;font-weight:700;background:#e0f2fe;color:#0369a1;padding:2px 9px;border-radius:10px;">' + escCal(a.unit) + '</span>' +
               '<h4 style="font-size:0.95rem;font-weight:800;color:#0f172a;margin-top:5px;">' + escCal(a.tajuk) + '</h4>' +
               '<p style="font-size:0.78rem;color:#475569;margin-top:3px;"><i class="fas fa-user-tie" style="color:#0284c7;"></i> <strong>Penyelaras:</strong> ' + escCal(a.penyelaras || '-') + '</p>' +
+              buildAuditTrailHtml(a, true, dateStr) +
             '</div>' +
             '<span style="font-size:0.7rem;font-weight:800;padding:4px 10px;border-radius:12px;background:' + (isDone ? '#dcfce7;color:#15803d;' : '#f1f5f9;color:#475569;') + '">' +
               (isDone ? '<i class="fas fa-check-circle"></i> SELESAI' : 'TERJADUAL') +
@@ -1014,8 +1335,11 @@
 
           '<div style="margin-top:11px;padding-top:10px;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
             '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+              '<button type="button" class="btn-cal-edit-row" onclick="openEditActivityModal(\'' + a.id + '\', \'' + dateStr + '\')">' +
+                '<i class="fas fa-edit"></i> Ubah Suai' +
+              '</button>' +
               '<button type="button" onclick="toggleCalActStatus(\'' + a.id + '\', \'' + (isDone ? 'Terjadual' : 'Selesai') + '\', \'' + dateStr + '\')" style="padding:6px 11px;border-radius:8px;border:1px solid #cbd5e1;background:#ffffff;font-family:\'Poppins\',sans-serif;font-size:0.72rem;font-weight:700;cursor:pointer;color:#0f172a;">' +
-                '<i class="fas fa-check"></i> ' + (isDone ? 'Tanda Belum Selesai' : 'Tanda Selesai') +
+                '<i class="fas fa-check"></i> ' + (isDone ? 'Belum Selesai' : 'Tanda Selesai') +
               '</button>' +
               (a.oprUrl
                 ? '<a href="' + a.oprUrl + '" target="_blank" rel="noopener" style="padding:6px 11px;border-radius:8px;background:#0284c7;color:#ffffff;text-decoration:none;font-size:0.72rem;font-weight:700;"><i class="fas fa-file-pdf"></i> Lihat OPR</a>'
@@ -1026,7 +1350,7 @@
               ) +
             '</div>' +
             '<button type="button" onclick="promptAdminCancelCalAct(\'' + a.id + '\', \'' + dateStr + '\')" style="padding:6px 10px;border-radius:8px;border:1px solid #fecaca;background:#fee2e2;color:#dc2626;font-family:\'Poppins\',sans-serif;font-size:0.71rem;font-weight:700;cursor:pointer;">' +
-              '<i class="fas fa-trash-alt"></i> Batal (Admin)' +
+              '<i class="fas fa-trash-alt"></i> Batal (PK KO)' +
             '</button>' +
           '</div>' +
         '</div>';
@@ -1067,11 +1391,15 @@
     btn.disabled = true;
     btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
 
+    var byName = document.getElementById('cal-add-by').value.trim();
+
     var payload = {
       tarikh: document.getElementById('cal-add-date').value,
       tajuk: document.getElementById('cal-add-title').value,
       penyelaras: document.getElementById('cal-add-coord').value,
-      unit: document.getElementById('cal-add-unit').value
+      unit: document.getElementById('cal-add-unit').value,
+      peranan: byName ? 'GURU' : 'ASAL',
+      namaPengubah: byName
     };
 
     google.script.run
@@ -1083,10 +1411,12 @@
           calActivities2027.sort(function(a, b) { return a.tarikh.localeCompare(b.tarikh); });
           document.getElementById('cal-add-title').value = '';
           document.getElementById('cal-add-coord').value = '';
+          document.getElementById('cal-add-by').value = '';
           closeAddActivityModal();
 
           var mIdx = Number(payload.tarikh.split('-')[1]) - 1;
           if (mIdx >= 0 && mIdx <= 11) calCurrentMonthIdx = mIdx;
+          updateAuditShortcutButton();
           renderCalendarMonthGrid2027();
           alert('Aktiviti baharu berjaya ditambah ke dalam Takwim 2027!');
         } else {
@@ -1096,7 +1426,182 @@
       .addCalendarActivity(payload);
   }
 
-  // --- KEMASKINI STATUS, MUAT NAIK OPR & BATAL AKTIVITI (ADMIN) ---
+  // --- FUNGSI UBAH SUAI AKTIVITI & PENJEJAKAN PENGUBAH ---
+  function setCalEditRole(role) {
+    calEditRoleMode = role;
+    var lblGuru = document.getElementById('lbl-role-guru');
+    var lblPkko = document.getElementById('lbl-role-pkko');
+    var boxGuru = document.getElementById('cal-edit-guru-box');
+    var boxPkko = document.getElementById('cal-edit-pkko-box');
+
+    if (role === 'PKKO') {
+      lblPkko.classList.add('selected');
+      lblGuru.classList.remove('selected');
+      boxGuru.style.display = 'none';
+      boxPkko.style.display = 'block';
+    } else {
+      lblGuru.classList.add('selected');
+      lblPkko.classList.remove('selected');
+      boxGuru.style.display = 'block';
+      boxPkko.style.display = 'none';
+    }
+  }
+
+  function openEditActivityModal(actId, originDateStr) {
+    var target = null;
+    for (var i = 0; i < calActivities2027.length; i++) {
+      if (calActivities2027[i].id === actId) {
+        target = calActivities2027[i];
+        break;
+      }
+    }
+    if (!target) return;
+
+    document.getElementById('cal-edit-id').value = target.id;
+    document.getElementById('cal-edit-origin-date').value = originDateStr || '';
+    document.getElementById('cal-edit-date').value = target.tarikh;
+    document.getElementById('cal-edit-title').value = target.tajuk;
+    document.getElementById('cal-edit-coord').value = target.penyelaras || '';
+    document.getElementById('cal-edit-unit').value = target.unit || 'Umum / Sekolah';
+    document.getElementById('cal-edit-reason').value = '';
+    document.getElementById('cal-edit-pkko-pwd').value = '';
+
+    setCalEditRole('GURU');
+
+    var histBox = document.getElementById('cal-edit-history-preview');
+    if (target.logPerubahan) {
+      histBox.style.display = 'block';
+      histBox.innerHTML =
+        '<div style="font-size:0.73rem;font-weight:700;color:#475569;margin-bottom:3px;"><i class="fas fa-history"></i> Rekod Jejak Perubahan Terdahulu:</div>' +
+        '<div class="cal-audit-log-box">' + escCal(target.logPerubahan) + '</div>';
+    } else {
+      histBox.style.display = 'none';
+      histBox.innerHTML = '';
+    }
+
+    document.getElementById('cal-edit-modal').classList.add('active');
+  }
+
+  function closeEditActivityModal() {
+    document.getElementById('cal-edit-modal').classList.remove('active');
+  }
+
+  function submitEditCalActivity2027(e) {
+    e.preventDefault();
+
+    var teacherName = document.getElementById('cal-edit-teacher-name').value.trim();
+    var pkkoPwd = document.getElementById('cal-edit-pkko-pwd').value;
+
+    if (calEditRoleMode === 'GURU' && !teacherName) {
+      alert('Sila masukkan Nama Guru / Penyelaras yang membuat perubahan ini supaya sistem dapat merekodkan jejak perubahan.');
+      document.getElementById('cal-edit-teacher-name').focus();
+      return;
+    }
+
+    if (calEditRoleMode === 'PKKO' && !pkkoPwd) {
+      alert('Sila masukkan kata laluan Penolong Kanan Kokurikulum.');
+      document.getElementById('cal-edit-pkko-pwd').focus();
+      return;
+    }
+
+    var btn = document.getElementById('btn-cal-edit-submit');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan Perubahan...';
+
+    var actId = document.getElementById('cal-edit-id').value;
+    var originDate = document.getElementById('cal-edit-origin-date').value;
+    var newDate = document.getElementById('cal-edit-date').value;
+
+    var payload = {
+      id: actId,
+      tarikh: newDate,
+      tajuk: document.getElementById('cal-edit-title').value.trim(),
+      penyelaras: document.getElementById('cal-edit-coord').value.trim(),
+      unit: document.getElementById('cal-edit-unit').value,
+      peranan: calEditRoleMode,
+      namaPengubah: teacherName,
+      password: pkkoPwd,
+      sebab: document.getElementById('cal-edit-reason').value.trim()
+    };
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-check-circle"></i> Simpan Perubahan';
+
+        if (res && res.status === 'success' && res.activity) {
+          for (var i = 0; i < calActivities2027.length; i++) {
+            if (calActivities2027[i].id === actId) {
+              calActivities2027[i] = res.activity;
+              break;
+            }
+          }
+          calActivities2027.sort(function(a, b) { return a.tarikh.localeCompare(b.tarikh); });
+
+          closeEditActivityModal();
+
+          // Lompat kalendar ke bulan tarikh baharu supaya pengguna terus nampak perubahan
+          var mIdx = Number(newDate.split('-')[1]) - 1;
+          if (mIdx >= 0 && mIdx <= 11) calCurrentMonthIdx = mIdx;
+
+          updateAuditShortcutButton();
+          renderCalendarMonthGrid2027();
+
+          // Jika jadual senarai keseluruhan sedang terbuka, segarkan jadual
+          if (document.getElementById('cal-list-modal').classList.contains('active')) {
+            renderCalFullListTable();
+          }
+
+          // Jika modal tarikh sedang terbuka, buka tarikh baharu aktiviti
+          if (originDate && document.getElementById('cal-day-modal').classList.contains('active')) {
+            openDayModal(newDate);
+          }
+
+          alert('Maklumat aktiviti berjaya diubah suai! Kalendar dan rekod jejak telah dikemaskini.');
+        } else {
+          alert(res ? res.message : 'Gagal menyimpan perubahan aktiviti.');
+        }
+      })
+      .withFailureHandler(function(err) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-check-circle"></i> Simpan Perubahan';
+        alert('Ralat sambungan pelayan: ' + (err && err.message ? err.message : err));
+      })
+      .updateCalendarActivityDetails(payload);
+  }
+
+  // FUNGSI PENGESAHAN OLEH PK KOKURIKULUM KE ATAS PINDAAN GURU
+  function promptVerifyEditByPkko(actId, refreshDateStr) {
+    var pwd = prompt('PENGESAHAN PENOLONG KANAN KOKURIKULUM\n\nMasukkan kata laluan PK Kokurikulum untuk mengesahkan pindaan aktiviti ini:');
+    if (pwd === null) return;
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (res && res.status === 'success') {
+          for (var i = 0; i < calActivities2027.length; i++) {
+            if (calActivities2027[i].id === actId) {
+              calActivities2027[i].statusJejak = res.statusJejak;
+              calActivities2027[i].logPerubahan = res.logPerubahan;
+              break;
+            }
+          }
+          updateAuditShortcutButton();
+          renderCalendarMonthGrid2027();
+          if (document.getElementById('cal-list-modal').classList.contains('active')) {
+            renderCalFullListTable();
+          }
+          if (refreshDateStr && document.getElementById('cal-day-modal').classList.contains('active')) {
+            openDayModal(refreshDateStr);
+          }
+          alert('Pindaan aktiviti telah disemak dan disahkan oleh PK Kokurikulum.');
+        } else {
+          alert(res ? res.message : 'Kata laluan tidak sah.');
+        }
+      })
+      .verifyCalendarEditAdmin(actId, pwd);
+  }
+
+  // --- KEMASKINI STATUS, MUAT NAIK OPR & BATAL AKTIVITI ---
   function toggleCalActStatus(actId, newStatus, dateStr) {
     google.script.run
       .withSuccessHandler(function(res) {
@@ -1154,13 +1659,14 @@
   }
 
   function promptAdminCancelCalAct(actId, dateStr) {
-    var pwd = prompt('PENGESAHAN ADMIN\nMasukkan kata laluan Admin untuk membatalkan/memadam aktiviti ini:');
+    var pwd = prompt('PENGESAHAN PK KOKURIKULUM / ADMIN\nMasukkan kata laluan untuk membatalkan dan memadam aktiviti ini:');
     if (pwd === null) return;
 
     google.script.run
       .withSuccessHandler(function(res) {
         if (res && res.status === 'success') {
           calActivities2027 = calActivities2027.filter(function(a) { return a.id !== actId; });
+          updateAuditShortcutButton();
           renderCalendarMonthGrid2027();
           openDayModal(dateStr);
           alert('Aktiviti telah dibatalkan dan dipadam.');
@@ -1171,8 +1677,12 @@
       .cancelCalendarActivityAdmin(actId, pwd);
   }
 
-  // --- MODAL SENARAI PENUH AKTIVITI 2027 ---
-  function openActivityListModal() {
+  // --- MODAL SENARAI PENUH AKTIVITI 2027 DENGAN BUTANG UBAH SUAI & JEJAK ---
+  function openActivityListModal(initialAuditFilter) {
+    var auditSel = document.getElementById('cal-list-audit-filter');
+    if (auditSel && initialAuditFilter) {
+      auditSel.value = initialAuditFilter;
+    }
     renderCalFullListTable();
     document.getElementById('cal-list-modal').classList.add('active');
   }
@@ -1185,15 +1695,21 @@
     var tbody = document.getElementById('cal-list-tbody');
     var q = (document.getElementById('cal-list-search').value || '').toLowerCase().trim();
     var mFilter = document.getElementById('cal-list-month-filter').value;
+    var aFilter = document.getElementById('cal-list-audit-filter').value;
 
     var list = calActivities2027.filter(function(a) {
       if (mFilter !== 'ALL' && a.tarikh.slice(5, 7) !== mFilter) return false;
-      if (q && (a.tarikh + ' ' + a.tajuk + ' ' + a.penyelaras + ' ' + a.unit).toLowerCase().indexOf(q) === -1) return false;
+      if (aFilter === 'EDITED_GURU' && a.statusJejak !== 'DIUBAH_GURU') return false;
+      if (aFilter === 'ANY_EDITED' && !a.logPerubahan && !a.diubahOleh) return false;
+      if (q) {
+        var hay = (a.tarikh + ' ' + a.tajuk + ' ' + a.penyelaras + ' ' + a.unit + ' ' + (a.diubahOleh || '') + ' ' + (a.logPerubahan || '')).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
       return true;
     });
 
     if (!list.length) {
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:22px;color:#64748b;">Tiada rekod aktiviti ditemui.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:#64748b;">Tiada rekod aktiviti ditemui bagi tapisan ini.</td></tr>';
       return;
     }
 
@@ -1201,10 +1717,15 @@
     for (var i = 0; i < list.length; i++) {
       var a = list[i];
       var isDone = (a.statusAktiviti === 'Selesai' || a.oprUrl);
-      html += '<tr>' +
+      var isEditedGuru = isEditedByTeacherUnverified(a);
+
+      html += '<tr class="' + (isEditedGuru ? 'row-edited-guru' : '') + '">' +
         '<td>' + (i + 1) + '</td>' +
         '<td><strong>' + escCal(a.tarikh) + '</strong></td>' +
-        '<td><strong style="color:#0f172a;">' + escCal(a.tajuk) + '</strong></td>' +
+        '<td>' +
+          '<strong style="color:#0f172a;">' + escCal(a.tajuk) + '</strong>' +
+          buildAuditTrailHtml(a, true, '') +
+        '</td>' +
         '<td>' + escCal(a.penyelaras || '-') + '</td>' +
         '<td>' + escCal(a.unit) + '</td>' +
         '<td>' +
@@ -1212,6 +1733,11 @@
             ? '<a href="' + a.oprUrl + '" target="_blank" rel="noopener" style="color:#0284c7;font-weight:700;">Lihat OPR</a>'
             : (isDone ? '<span style="color:#15803d;font-weight:700;">Selesai</span>' : '<span style="color:#64748b;">Terjadual</span>')
           ) +
+        '</td>' +
+        '<td style="text-align:center;">' +
+          '<button type="button" class="btn-cal-edit-row" onclick="openEditActivityModal(\'' + a.id + '\', \'\')">' +
+            '<i class="fas fa-edit"></i> Ubah Suai' +
+          '</button>' +
         '</td>' +
       '</tr>';
     }
