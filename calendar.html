@@ -1,5 +1,5 @@
 <style>
-  /* --- GAYA MODUL i-TAKWIM KOKUM 2027 DENGAN FUNGSI UBAH SUAI & JEJAK AUDIT --- */
+  /* --- GAYA MODUL i-TAKWIM KOKUM 2027 (CUTI KUMP. B + UBAH SUAI & JEJAK AUDIT) --- */
   #calendar-view {
     display: none;
     min-height: 100vh;
@@ -128,8 +128,24 @@
     box-shadow: 0 5px 14px rgba(37, 99, 235, 0.25);
   }
 
+  .btn-cal-orange {
+    background: linear-gradient(135deg, #ea580c 0%, #f97316 100%);
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 5px 14px rgba(234, 88, 12, 0.24);
+  }
+
   .btn-cal-amber {
-    background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+    background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
     color: #ffffff;
     border: none;
     padding: 10px 16px;
@@ -325,7 +341,7 @@
 
   .cal-day-cell.school-break-cell {
     background: #fffbeb;
-    border-color: #fde68a;
+    border-color: #fcd34d;
   }
 
   .cal-day-num-row {
@@ -378,7 +394,7 @@
   .cal-badge.kokum.edited-guru {
     background: #fef3c7;
     color: #92400e;
-    border-left: 3px solid #ea580c;
+    border-left: 3px solid #d97706;
   }
 
   .cal-badge.kokum.done {
@@ -425,7 +441,7 @@
     line-height: 1.55;
   }
 
-  /* --- MODAL POP-UP (MAKLUMAT TARIKH, TAMBAH, SENARAI PENUH & UBAH SUAI) --- */
+  /* --- MODAL POP-UP (MAKLUMAT TARIKH, TAMBAH, SENARAI PENUH, CUTI KPM & UBAH SUAI) --- */
   .cal-modal-overlay {
     display: none;
     position: fixed;
@@ -449,7 +465,7 @@
   .cal-modal-card {
     background: #ffffff;
     width: 100%;
-    max-width: 660px;
+    max-width: 680px;
     max-height: 90vh;
     border-radius: 20px;
     display: flex;
@@ -511,7 +527,7 @@
   .cal-act-detail-card.edited-row {
     background: #fffbeb;
     border-color: #fde68a;
-    border-left-color: #ea580c;
+    border-left-color: #d97706;
   }
 
   .cal-input {
@@ -543,6 +559,10 @@
     border-collapse: collapse;
     font-size: 0.77rem;
     min-width: 820px;
+  }
+
+  .cal-table.compact-table {
+    min-width: 560px;
   }
 
   .cal-table th {
@@ -707,7 +727,7 @@
         <img src="https://iili.io/oKLjfAN.png" alt="Logo SK Serudong Baru">
         <div>
           <div class="cal-hero-title">Takwim Aktiviti Kokurikulum, SK Serudong Baru, Bagi Tahun 2027</div>
-          <div class="cal-hero-sub"><i class="fas fa-hand-pointer"></i> Klik pada mana-mana tarikh dalam kalendar untuk melihat maklumat penuh atau mengubah suai aktiviti.</div>
+          <div class="cal-hero-sub"><i class="fas fa-hand-pointer"></i> Klik pada mana-mana tarikh dalam kalendar untuk melihat maklumat penuh aktiviti, cuti sekolah atau mengubah suai aktiviti.</div>
         </div>
       </div>
       <button type="button" class="btn-cal-back" onclick="backToHome()">
@@ -723,6 +743,9 @@
         </button>
         <button type="button" class="btn-cal-blue" onclick="openActivityListModal('ALL')">
           <i class="fas fa-table"></i> Senarai Aktiviti/Program
+        </button>
+        <button type="button" class="btn-cal-orange" onclick="openSchoolHolidayModal()">
+          <i class="fas fa-calendar-check"></i> Jadual Cuti KPM 2027
         </button>
         <button type="button" id="btn-cal-audit-shortcut" class="btn-cal-amber" onclick="openActivityListModal('EDITED_GURU')">
           <i class="fas fa-user-edit"></i> <span id="cal-audit-count-label">0 Pindaan Guru</span>
@@ -765,10 +788,10 @@
       <!-- PETUNJUK WARNA -->
       <div class="cal-legend">
         <span class="cal-legend-item"><span class="cal-dot" style="background:#0284c7;"></span> Aktiviti KOKUM</span>
-        <span class="cal-legend-item"><span class="cal-dot" style="background:#ea580c;"></span> Diubah Suai (Jejak Guru)</span>
+        <span class="cal-legend-item"><span class="cal-dot" style="background:#d97706;"></span> Diubah Suai (Jejak Guru)</span>
         <span class="cal-legend-item"><span class="cal-dot" style="background:#dc2626;"></span> Cuti Umum Malaysia</span>
         <span class="cal-legend-item"><span class="cal-dot" style="background:#7c3aed;"></span> Cuti Umum Negeri Sabah</span>
-        <span class="cal-legend-item"><span class="cal-dot" style="background:#f97316;"></span> Cuti Persekolahan &amp; Tambahan KPM (Kump. B)</span>
+        <span class="cal-legend-item"><span class="cal-dot" style="background:#f97316;"></span> Cuti Penggal &amp; Tambahan KPM (Kump. B)</span>
       </div>
 
       <!-- HARI MINGGU -->
@@ -785,10 +808,18 @@
       <!-- PETAK TARIKH -->
       <div id="cal-grid-2027" class="cal-days-grid"></div>
 
-      <!-- NOTA RINGKAS RASMI KPM & SABAH -->
+      <!-- NOTA RINGKAS RASMI KPM KUMPULAN B & SABAH -->
       <div class="cal-footnote">
-        <strong>Info Persekolahan Kumpulan B (Sabah) Sesi 2027:</strong> Hari persekolahan terakhir Kumpulan B ialah pada <strong>Jumaat, 3 Disember 2027</strong> (jumlah keseluruhan <strong>203 hari persekolahan</strong> mengikut kiraan KPM). Sesi persekolahan 2028 dijadualkan dibuka semula pada <strong>Isnin, 3 Januari 2028</strong>.<br>
-        <em>*Nota: Sebarang pengubahsuaian tarikh, nama aktiviti atau penyelaras oleh guru selain PK Kokurikulum akan ditandakan dengan label kuning <strong>(✎ Diubah)</strong> secara automatik bagi tujuan pemantauan &amp; pengesahan.</em>
+        <strong>Ringkasan Cuti Persekolahan Kumpulan B 2027:</strong>
+        Cuti Penggal 1 (<strong>6 – 14 Mac 2027</strong> • 9 hari) &bull;
+        Cuti Pertengahan Tahun (<strong>22 Mei – 6 Jun 2027</strong> • 16 hari) &bull;
+        Cuti Penggal 2 (<strong>28 Ogos – 5 September 2027</strong> • 9 hari) &bull;
+        Cuti Akhir Persekolahan (<strong>4 – 31 Disember 2027</strong> • 28 hari).<br>
+        <strong>Cuti Perayaan Tambahan KPM 2027:</strong>
+        Tahun Baharu Cina (<strong>5 Feb</strong> &amp; <strong>9 – 12 Feb</strong>) &bull;
+        Hari Raya Aidiladha (<strong>18 – 19 Mei</strong>) &bull;
+        Hari Wesak (<strong>21 Mei</strong>) &bull;
+        Deepavali (<strong>27 &amp; 29 Okt</strong>).
       </div>
     </section>
 
@@ -943,7 +974,6 @@
             </select>
           </div>
 
-          <!-- PILIHAN PERANAN PENGUBAH -->
           <div style="padding-top:6px;border-top:1px solid #e2e8f0;">
             <label style="font-size:0.76rem;font-weight:700;display:block;margin-bottom:6px;">Siapakah yang membuat perubahan ini? *</label>
             <div class="cal-role-switch">
@@ -958,13 +988,11 @@
             </div>
           </div>
 
-          <!-- KOTAK INPUT NAMA GURU (WAJIB JIKA GURU) -->
           <div id="cal-edit-guru-box">
             <label style="font-size:0.76rem;font-weight:700;display:block;margin-bottom:4px;color:#b45309;">Nama Guru yang Mengubah Suai (Wajib Diisi) *</label>
             <input type="text" id="cal-edit-teacher-name" class="cal-input" placeholder="Contoh: CIKGU JOSHUA / USTAZAH NURFATHIN">
           </div>
 
-          <!-- KOTAK KATA LALUAN PK KOKURIKULUM (WAJIB JIKA PK KO) -->
           <div id="cal-edit-pkko-box" style="display:none;">
             <label style="font-size:0.76rem;font-weight:700;display:block;margin-bottom:4px;color:#0369a1;">Kata Laluan Pengesahan PK Kokurikulum *</label>
             <input type="password" id="cal-edit-pkko-pwd" class="cal-input" placeholder="Masukkan kata laluan PK Kokurikulum">
@@ -987,11 +1015,112 @@
       </div>
     </div>
   </div>
+
+  <!-- MODAL 5: JADUAL RASMI CUTI PENGGAL & CUTI PERAYAAN TAMBAHAN KPM 2027 (KUMPULAN B) -->
+  <div id="cal-holiday-modal" class="cal-modal-overlay" onclick="if(event.target.id==='cal-holiday-modal') closeSchoolHolidayModal()">
+    <div class="cal-modal-card wide" style="max-width:860px;">
+      <div class="cal-modal-head" style="background:linear-gradient(135deg,#c2410c,#f97316);">
+        <h3><i class="fas fa-school"></i> Jadual Rasmi Cuti Persekolahan Kumpulan B Sesi 2027 (KPM)</h3>
+        <button type="button" class="btn-cal-close" onclick="closeSchoolHolidayModal()"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="cal-modal-body">
+        <div>
+          <h4 style="font-size:0.88rem;font-weight:800;color:#9a3412;margin-bottom:8px;">1. Cuti Penggal Persekolahan 2027 (Kumpulan B)</h4>
+          <div class="cal-table-wrap">
+            <table class="cal-table compact-table">
+              <thead>
+                <tr style="background:#ffedd5;">
+                  <th style="background:#ffedd5;color:#9a3412;">Jenis Cuti</th>
+                  <th style="background:#ffedd5;color:#9a3412;">Tarikh Mula</th>
+                  <th style="background:#ffedd5;color:#9a3412;">Tarikh Akhir</th>
+                  <th style="background:#ffedd5;color:#9a3412;">Tempoh</th>
+                  <th style="background:#ffedd5;color:#9a3412;text-align:center;">Lihat Kalendar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Cuti Penggal 1</strong></td>
+                  <td>6 Mac 2027</td>
+                  <td>14 Mac 2027</td>
+                  <td><strong>9 hari</strong></td>
+                  <td style="text-align:center;"><button type="button" class="btn-cal-edit-row" onclick="closeSchoolHolidayModal(); jumpCalMonth2027(2)">Mac 2027</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Cuti Pertengahan Tahun</strong></td>
+                  <td>22 Mei 2027</td>
+                  <td>6 Jun 2027</td>
+                  <td><strong>16 hari</strong></td>
+                  <td style="text-align:center;"><button type="button" class="btn-cal-edit-row" onclick="closeSchoolHolidayModal(); jumpCalMonth2027(4)">Mei / Jun</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Cuti Penggal 2</strong></td>
+                  <td>28 Ogos 2027</td>
+                  <td>5 September 2027</td>
+                  <td><strong>9 hari</strong></td>
+                  <td style="text-align:center;"><button type="button" class="btn-cal-edit-row" onclick="closeSchoolHolidayModal(); jumpCalMonth2027(7)">Ogos / Sep</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Cuti Akhir Persekolahan</strong></td>
+                  <td>4 Disember 2027</td>
+                  <td>31 Disember 2027</td>
+                  <td><strong>28 hari</strong></td>
+                  <td style="text-align:center;"><button type="button" class="btn-cal-edit-row" onclick="closeSchoolHolidayModal(); jumpCalMonth2027(11)">Dis 2027</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="margin-top:6px;">
+          <h4 style="font-size:0.88rem;font-weight:800;color:#9a3412;margin-bottom:8px;">2. Cuti Perayaan Tambahan KPM 2027 (Di Luar Cuti Penggal)</h4>
+          <div class="cal-table-wrap">
+            <table class="cal-table compact-table">
+              <thead>
+                <tr>
+                  <th style="background:#ffedd5;color:#9a3412;">Perayaan</th>
+                  <th style="background:#ffedd5;color:#9a3412;">Tarikh Cuti Tambahan KPM (Kumpulan B)</th>
+                  <th style="background:#ffedd5;color:#9a3412;">Catatan</th>
+                  <th style="background:#ffedd5;color:#9a3412;text-align:center;">Lihat Kalendar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tahun Baharu Cina</strong></td>
+                  <td><strong>5 Februari 2027</strong> (Jumaat) &amp; <strong>9 – 12 Februari 2027</strong> (Selasa – Jumaat)</td>
+                  <td>Selain cuti umum perayaan (6–8 Feb)</td>
+                  <td style="text-align:center;"><button type="button" class="btn-cal-edit-row" onclick="closeSchoolHolidayModal(); jumpCalMonth2027(1)">Feb 2027</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Hari Raya Aidiladha</strong></td>
+                  <td><strong>18 – 19 Mei 2027</strong> (Selasa – Rabu)</td>
+                  <td>Selepas Cuti Umum Aidiladha (17 Mei)</td>
+                  <td style="text-align:center;"><button type="button" class="btn-cal-edit-row" onclick="closeSchoolHolidayModal(); jumpCalMonth2027(4)">Mei 2027</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Hari Wesak</strong></td>
+                  <td><strong>21 Mei 2027</strong> (Jumaat)</td>
+                  <td>Bersambung dengan Cuti Pertengahan Tahun</td>
+                  <td style="text-align:center;"><button type="button" class="btn-cal-edit-row" onclick="closeSchoolHolidayModal(); jumpCalMonth2027(4)">Mei 2027</button></td>
+                </tr>
+                <tr>
+                  <td><strong>Deepavali</strong></td>
+                  <td><strong>27 &amp; 29 Oktober 2027</strong> (Rabu &amp; Jumaat)</td>
+                  <td>Mengapit Cuti Umum Deepavali (28 Okt)</td>
+                  <td style="text-align:center;"><button type="button" class="btn-cal-edit-row" onclick="closeSchoolHolidayModal(); jumpCalMonth2027(9)">Okt 2027</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
   // =========================================================================
-  // DATA RASMI CUTI UMUM MALAYSIA, CUTI UMUM NEGERI SABAH & CUTI KPM KUMP. B 2027
+  // DATA RASMI CUTI PENGGAL KUMPULAN B, CUTI PERAYAAN TAMBAHAN KPM 2027,
+  // CUTI UMUM PERSEKUTUAN MALAYSIA & CUTI UMUM NEGERI SABAH 2027
   // =========================================================================
   var MALAYSIA_NAMES_BULAN_2027 = [
     'Januari 2027', 'Februari 2027', 'Mac 2027', 'April 2027',
@@ -999,6 +1128,79 @@
     'September 2027', 'Oktober 2027', 'November 2027', 'Disember 2027'
   ];
 
+  // 1. CUTI PENGGAL PERSEKOLAHAN KUMPULAN B 2027 (DISAHKAN TEPAT MENGIKUT JADUAL)
+  var CUTI_PENGGAL_KUMP_B_2027 = [
+    {
+      start: '2027-03-06',
+      end: '2027-03-14',
+      shortLabel: 'Cuti Penggal 1',
+      fullLabel: 'Cuti Penggal 1 (6 Mac – 14 Mac 2027 • 9 Hari)'
+    },
+    {
+      start: '2027-05-22',
+      end: '2027-06-06',
+      shortLabel: 'Cuti Pertengahan Tahun',
+      fullLabel: 'Cuti Pertengahan Tahun (22 Mei – 6 Jun 2027 • 16 Hari)'
+    },
+    {
+      start: '2027-08-28',
+      end: '2027-09-05',
+      shortLabel: 'Cuti Penggal 2',
+      fullLabel: 'Cuti Penggal 2 (28 Ogos – 5 September 2027 • 9 Hari)'
+    },
+    {
+      start: '2027-12-04',
+      end: '2027-12-31',
+      shortLabel: 'Cuti Akhir Persekolahan',
+      fullLabel: 'Cuti Akhir Persekolahan (4 Disember – 31 Disember 2027 • 28 Hari)'
+    }
+  ];
+
+  // 2. CUTI PERAYAAN TAMBAHAN KPM 2027 - DI LUAR CUTI PENGGAL (KUMPULAN B)
+  var CUTI_TAMBAHAN_KPM_KUMP_B_2027 = {
+    '2027-02-05': {
+      shortLabel: 'Cuti Tambahan KPM (TBC)',
+      fullLabel: 'Cuti Perayaan Tambahan KPM - Tahun Baharu Cina (5 Feb 2027 • Jumaat)'
+    },
+    '2027-02-09': {
+      shortLabel: 'Cuti Tambahan KPM (TBC)',
+      fullLabel: 'Cuti Perayaan Tambahan KPM - Tahun Baharu Cina (9 – 12 Feb 2027)'
+    },
+    '2027-02-10': {
+      shortLabel: 'Cuti Tambahan KPM (TBC)',
+      fullLabel: 'Cuti Perayaan Tambahan KPM - Tahun Baharu Cina (9 – 12 Feb 2027)'
+    },
+    '2027-02-11': {
+      shortLabel: 'Cuti Tambahan KPM (TBC)',
+      fullLabel: 'Cuti Perayaan Tambahan KPM - Tahun Baharu Cina (9 – 12 Feb 2027)'
+    },
+    '2027-02-12': {
+      shortLabel: 'Cuti Tambahan KPM (TBC)',
+      fullLabel: 'Cuti Perayaan Tambahan KPM - Tahun Baharu Cina (9 – 12 Feb 2027)'
+    },
+    '2027-05-18': {
+      shortLabel: 'Cuti Tambahan KPM (Aidiladha)',
+      fullLabel: 'Cuti Perayaan Tambahan KPM - Hari Raya Aidiladha (18 – 19 Mei 2027 • Selasa – Rabu)'
+    },
+    '2027-05-19': {
+      shortLabel: 'Cuti Tambahan KPM (Aidiladha)',
+      fullLabel: 'Cuti Perayaan Tambahan KPM - Hari Raya Aidiladha (18 – 19 Mei 2027 • Selasa – Rabu)'
+    },
+    '2027-05-21': {
+      shortLabel: 'Cuti Tambahan KPM (Wesak)',
+      fullLabel: 'Cuti Perayaan Tambahan KPM - Hari Wesak (21 Mei 2027 • Jumaat, bersambung Cuti Pertengahan Tahun)'
+    },
+    '2027-10-27': {
+      shortLabel: 'Cuti Tambahan KPM (Deepavali)',
+      fullLabel: 'Cuti Perayaan Tambahan KPM - Deepavali (27 & 29 Oktober 2027 • Rabu & Jumaat)'
+    },
+    '2027-10-29': {
+      shortLabel: 'Cuti Tambahan KPM (Deepavali)',
+      fullLabel: 'Cuti Perayaan Tambahan KPM - Deepavali (27 & 29 Oktober 2027 • Rabu & Jumaat)'
+    }
+  };
+
+  // 3. CUTI UMUM PERSEKUTUAN UTAMA MALAYSIA 2027 (MERAH)
   var CUTI_UMUM_MALAYSIA_2027 = {
     '2027-02-06': 'Tahun Baharu Cina',
     '2027-02-07': 'Tahun Baharu Cina (Hari Kedua)',
@@ -1016,6 +1218,7 @@
     '2027-12-25': 'Hari Krismas'
   };
 
+  // 4. CUTI UMUM NEGERI SABAH & CUTI GANTIAN SABAH 2027 (UNGU)
   var CUTI_UMUM_SABAH_2027 = {
     '2027-01-01': 'Tahun Baharu 2027 (Sabah & Negeri Terlibat)',
     '2027-02-08': 'Cuti Gantian Tahun Baharu Cina (Sabah - semak warta)',
@@ -1029,28 +1232,9 @@
     '2027-12-24': 'Christmas Eve (Cuti Umum Sabah)'
   };
 
-  var CUTI_PENGGAL_KUMP_B_2027 = [
-    { start: '2027-03-06', end: '2027-03-14', label: 'Cuti Penggal 1 (6–14 Mac 2027 • 9 Hari)' },
-    { start: '2027-05-22', end: '2027-06-06', label: 'Cuti Pertengahan Tahun (22 Mei–6 Jun 2027 • 16 Hari)' },
-    { start: '2027-08-28', end: '2027-09-05', label: 'Cuti Penggal 2 (28 Ogos–5 Sep 2027 • 9 Hari)' },
-    { start: '2027-12-04', end: '2027-12-31', label: 'Cuti Akhir Persekolahan (4–31 Dis 2027 • 28 Hari)' }
-  ];
-
-  var CUTI_TAMBAHAN_KPM_KUMP_B_2027 = {
-    '2027-02-05': 'Cuti Tambahan KPM - Tahun Baru Cina',
-    '2027-02-09': 'Cuti Tambahan KPM - Tahun Baru Cina',
-    '2027-02-10': 'Cuti Tambahan KPM - Tahun Baru Cina',
-    '2027-02-11': 'Cuti Tambahan KPM - Tahun Baru Cina',
-    '2027-02-12': 'Cuti Tambahan KPM - Tahun Baru Cina',
-    '2027-05-18': 'Cuti Tambahan KPM - Hari Raya Aidiladha',
-    '2027-05-19': 'Cuti Tambahan KPM - Hari Raya Aidiladha',
-    '2027-05-21': 'Cuti Tambahan KPM - Hari Wesak',
-    '2027-10-27': 'Cuti Tambahan KPM - Deepavali',
-    '2027-10-29': 'Cuti Tambahan KPM - Deepavali'
-  };
-
+  // Info Hari Akhir Persekolahan KPM Kumpulan B
   var INFO_KHAS_KPM_2027 = {
-    '2027-12-03': 'Hari Persekolahan Terakhir Kump. B 2027 (203 Hari • Buka Semula 3 Jan 2028)'
+    '2027-12-03': 'Hari Persekolahan Terakhir Kump. B 2027 (203 Hari • Sesi 2028 Buka 3 Jan 2028)'
   };
 
   var calCurrentMonthIdx = 0;
@@ -1130,17 +1314,18 @@
 
   function jumpCalMonth2027(val) {
     calCurrentMonthIdx = Number(val) || 0;
+    document.getElementById('cal-month-dropdown').value = String(calCurrentMonthIdx);
     renderCalendarMonthGrid2027();
   }
 
-  function getSchoolHolidayForDate2027(dateStr) {
+  function getSchoolHolidayInfoForDate2027(dateStr) {
     if (CUTI_TAMBAHAN_KPM_KUMP_B_2027[dateStr]) {
       return CUTI_TAMBAHAN_KPM_KUMP_B_2027[dateStr];
     }
     for (var i = 0; i < CUTI_PENGGAL_KUMP_B_2027.length; i++) {
       var p = CUTI_PENGGAL_KUMP_B_2027[i];
       if (dateStr >= p.start && dateStr <= p.end) {
-        return p.label;
+        return { shortLabel: p.shortLabel, fullLabel: p.fullLabel };
       }
     }
     return null;
@@ -1183,23 +1368,20 @@
 
       var fedHol = CUTI_UMUM_MALAYSIA_2027[fullDate] || null;
       var sabahHol = CUTI_UMUM_SABAH_2027[fullDate] || null;
-      var schoolHol = getSchoolHolidayForDate2027(fullDate);
+      var schoolHolObj = getSchoolHolidayInfoForDate2027(fullDate);
       var kpmInfo = INFO_KHAS_KPM_2027[fullDate] || null;
       var acts = getActivitiesForDate2027(fullDate);
 
       var cellClasses = 'cal-day-cell';
       if (isWeekend) cellClasses += ' weekend-cell';
-      if (schoolHol) cellClasses += ' school-break-cell';
+      if (schoolHolObj) cellClasses += ' school-break-cell';
 
       var hasTeacherEditOnDay = false;
       var badges = [];
 
       if (fedHol) badges.push({ cls: 'fed-hol', text: fedHol });
       if (sabahHol) badges.push({ cls: 'sabah-hol', text: sabahHol });
-      if (schoolHol) {
-        var shortSchool = schoolHol.split('(')[0].trim();
-        badges.push({ cls: 'school-hol', text: shortSchool });
-      }
+      if (schoolHolObj) badges.push({ cls: 'school-hol', text: schoolHolObj.shortLabel });
       if (kpmInfo) badges.push({ cls: 'school-hol', text: 'Hari Akhir Sekolah Kump. B' });
 
       for (var a = 0; a < acts.length; a++) {
@@ -1236,6 +1418,15 @@
     }
 
     gridEl.innerHTML = html;
+  }
+
+  // --- MODAL JADUAL RASMI CUTI PENGGAL & TAMBAHAN KPM 2027 ---
+  function openSchoolHolidayModal() {
+    document.getElementById('cal-holiday-modal').classList.add('active');
+  }
+
+  function closeSchoolHolidayModal() {
+    document.getElementById('cal-holiday-modal').classList.remove('active');
   }
 
   // --- PAPARAN JEJAK PERUBAHAN (AUDIT BADGE & LOG) ---
@@ -1277,7 +1468,7 @@
 
     var fedHol = CUTI_UMUM_MALAYSIA_2027[dateStr] || null;
     var sabahHol = CUTI_UMUM_SABAH_2027[dateStr] || null;
-    var schoolHol = getSchoolHolidayForDate2027(dateStr);
+    var schoolHolObj = getSchoolHolidayInfoForDate2027(dateStr);
     var kpmInfo = INFO_KHAS_KPM_2027[dateStr] || null;
     var acts = getActivitiesForDate2027(dateStr);
 
@@ -1295,9 +1486,9 @@
       '</div>';
     }
 
-    if (schoolHol) {
-      html += '<div style="background:#fef3c7;border-left:5px solid #d97706;padding:11px 14px;border-radius:12px;color:#92400e;font-size:0.82rem;font-weight:700;">' +
-        '<i class="fas fa-school"></i> Cuti Persekolahan KPM (Kumpulan B): ' + escCal(schoolHol) +
+    if (schoolHolObj) {
+      html += '<div style="background:#ffedd5;border-left:5px solid #f97316;padding:11px 14px;border-radius:12px;color:#9a3412;font-size:0.82rem;font-weight:700;">' +
+        '<i class="fas fa-school"></i> Cuti Persekolahan KPM (Kumpulan B): ' + escCal(schoolHolObj.fullLabel) +
       '</div>';
     }
 
@@ -1320,7 +1511,7 @@
         var isDone = (a.statusAktiviti === 'Selesai' || a.oprUrl);
         var isEditedGuru = isEditedByTeacherUnverified(a);
 
-        html += '<div class="cal-act-detail-card' + (isEditedGuru ? ' edited-row' : '') + '" style="border-left-color:' + (isDone ? '#16a34a' : (isEditedGuru ? '#ea580c' : '#0284c7')) + ';">' +
+        html += '<div class="cal-act-detail-card' + (isEditedGuru ? ' edited-row' : '') + '" style="border-left-color:' + (isDone ? '#16a34a' : (isEditedGuru ? '#d97706' : '#0284c7')) + ';">' +
           '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">' +
             '<div style="flex:1;min-width:200px;">' +
               '<span style="font-size:0.68rem;font-weight:700;background:#e0f2fe;color:#0369a1;padding:2px 9px;border-radius:10px;">' + escCal(a.unit) + '</span>' +
@@ -1540,19 +1731,16 @@
 
           closeEditActivityModal();
 
-          // Lompat kalendar ke bulan tarikh baharu supaya pengguna terus nampak perubahan
           var mIdx = Number(newDate.split('-')[1]) - 1;
           if (mIdx >= 0 && mIdx <= 11) calCurrentMonthIdx = mIdx;
 
           updateAuditShortcutButton();
           renderCalendarMonthGrid2027();
 
-          // Jika jadual senarai keseluruhan sedang terbuka, segarkan jadual
           if (document.getElementById('cal-list-modal').classList.contains('active')) {
             renderCalFullListTable();
           }
 
-          // Jika modal tarikh sedang terbuka, buka tarikh baharu aktiviti
           if (originDate && document.getElementById('cal-day-modal').classList.contains('active')) {
             openDayModal(newDate);
           }
@@ -1570,7 +1758,6 @@
       .updateCalendarActivityDetails(payload);
   }
 
-  // FUNGSI PENGESAHAN OLEH PK KOKURIKULUM KE ATAS PINDAAN GURU
   function promptVerifyEditByPkko(actId, refreshDateStr) {
     var pwd = prompt('PENGESAHAN PENOLONG KANAN KOKURIKULUM\n\nMasukkan kata laluan PK Kokurikulum untuk mengesahkan pindaan aktiviti ini:');
     if (pwd === null) return;
