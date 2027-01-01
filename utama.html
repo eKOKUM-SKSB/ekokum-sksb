@@ -1,5 +1,5 @@
 <style>
-  /* --- GAYA DASHBOARD MODUL UTAMA (TEMA MERAH KRIMSON + CARTA ORGANISASI INTERAKTIF 2027) --- */
+  /* --- GAYA DASHBOARD MODUL UTAMA (TEMA MERAH KRIMSON + DIREKTORI 2027 + CARTA INTERAKTIF) --- */
   #utama-view {
     display: none;
     min-height: 100vh;
@@ -836,7 +836,7 @@
     color: #475569;
   }
 
-  /* Modal Maklumat & Kemaskini Kotak Carta Organisasi */
+  /* Modal Maklumat & Kemaskini Kotak Carta / Edit Guru */
   .utm-node-modal-overlay {
     display: none;
     position: fixed;
@@ -856,9 +856,10 @@
   .utm-node-modal-card {
     background: #ffffff;
     width: 100%;
-    max-width: 520px;
+    max-width: 540px;
+    max-height: 90vh;
+    overflow-y: auto;
     border-radius: 20px;
-    overflow: hidden;
     box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
   }
 
@@ -895,7 +896,7 @@
     -webkit-overflow-scrolling: touch;
   }
 
-  /* --- BORANG & JADUAL DIREKTORI GURU --- */
+  /* --- BORANG & JADUAL DIREKTORI GURU 2027 --- */
   .utm-form-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -980,13 +981,14 @@
     overflow-x: auto;
     border: 1px solid #e2e8f0;
     border-radius: 14px;
+    -webkit-overflow-scrolling: touch;
   }
 
   .utm-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.78rem;
-    min-width: 800px;
+    font-size: 0.77rem;
+    min-width: 920px;
   }
 
   .utm-table th {
@@ -994,15 +996,62 @@
     color: #881337;
     font-weight: 700;
     text-align: left;
-    padding: 11px 12px;
+    padding: 12px 12px;
     border-bottom: 2px solid #fecdd3;
     white-space: nowrap;
   }
 
   .utm-table td {
-    padding: 9px 12px;
+    padding: 10px 12px;
     border-bottom: 1px solid #f1f5f9;
     vertical-align: middle;
+    line-height: 1.45;
+  }
+
+  .utm-table tbody tr:hover {
+    background: #fff9fa;
+  }
+
+  .utm-table tbody tr.pentadbir-row {
+    background: #fffdf7;
+  }
+
+  .utm-role-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .utm-role-badge.top-admin {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+  }
+
+  .utm-role-badge.su-role {
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+  }
+
+  .utm-role-badge.ketua-role {
+    background: #ffe4e6;
+    color: #be123c;
+    border: 1px solid #fecdd3;
+  }
+
+  .utm-role-badge.penasihat-role {
+    background: #f1f5f9;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+
+  .utm-ketua-tag {
+    color: #be123c;
+    font-weight: 700;
   }
 
   /* --- RESPONSIF PENUH SEMUA PERANTI --- */
@@ -1091,7 +1140,7 @@
           </button>
           <div class="utm-search-box">
             <i class="fas fa-search"></i>
-            <input type="text" id="utm-global-search" placeholder="Cari info kokurikulum, nama guru, kotak carta atau borang rasmi..." oninput="handleUtmGlobalSearch(this.value)">
+            <input type="text" id="utm-global-search" placeholder="Cari info kokurikulum, nama guru, jawatan, unit atau borang rasmi..." oninput="handleUtmGlobalSearch(this.value)">
           </div>
         </div>
 
@@ -1125,10 +1174,10 @@
             <div class="utm-hero-greet">Selamat Datang ke Hab Induk</div>
             <div class="utm-hero-title">PUSAT INFORMASI KOKURIKULUM</div>
             <div class="utm-hero-school">SK SERUDONG BARU, TAWAU</div>
-            <p class="utm-hero-desc">Rujukan sehenti maklumat pentadbiran kokurikulum, direktori tugasan guru penasihat, carta organisasi induk sekolah &amp; kokurikulum 2027, serta pusat muat turun borang rasmi.</p>
+            <p class="utm-hero-desc">Rujukan sehenti maklumat pentadbiran kokurikulum, direktori tugasan guru penasihat sesi 2027, carta organisasi induk sekolah &amp; kokurikulum, serta pusat muat turun borang rasmi.</p>
             <div class="utm-hero-pills">
               <span class="utm-hero-pill"><i class="fas fa-bullhorn" style="color:#e11d48;"></i> INFO SEMASA</span>
-              <span class="utm-hero-pill"><i class="fas fa-address-book" style="color:#0284c7;"></i> DIREKTORI GURU</span>
+              <span class="utm-hero-pill"><i class="fas fa-address-book" style="color:#0284c7;"></i> DIREKTORI GURU 2027</span>
               <span class="utm-hero-pill"><i class="fas fa-sitemap" style="color:#059669;"></i> CARTA ORGANISASI 2027</span>
               <span class="utm-hero-pill"><i class="fas fa-folder-open" style="color:#d97706;"></i> BORANG RASMI</span>
             </div>
@@ -1143,8 +1192,8 @@
           <button type="button" class="btn-utm-action" onclick="jumpToUtmTab('teachers')">
             <span class="utm-act-icon" style="background:linear-gradient(135deg,#e11d48,#fb7185);"><i class="fas fa-chalkboard-teacher"></i></span>
             <div>
-              <div>Direktori Guru Penasihat</div>
-              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">Semak Agihan Unit &amp; Rumah Sukan</small>
+              <div>Direktori Guru &amp; Tugas 2027</div>
+              <small style="font-weight:400;color:#64748b;font-size:0.68rem;">18 Pentadbir &amp; Guru UB, KP, SP</small>
             </div>
           </button>
 
@@ -1202,18 +1251,18 @@
           <div class="utm-kpi-card">
             <div class="utm-kpi-icon" style="background:linear-gradient(135deg,#0284c7,#38bdf8);"><i class="fas fa-user-tie"></i></div>
             <div class="utm-kpi-info">
-              <h4 id="utm-kpi-guru">0</h4>
+              <h4 id="utm-kpi-guru">18</h4>
               <p>Direktori Guru</p>
-              <span>Guru Penasihat Berdaftar</span>
+              <span>Pentadbir &amp; Guru Kokum 2027</span>
             </div>
           </div>
 
           <div class="utm-kpi-card">
             <div class="utm-kpi-icon" style="background:linear-gradient(135deg,#059669,#10b981);"><i class="fas fa-layer-group"></i></div>
             <div class="utm-kpi-info">
-              <h4>14</h4>
-              <p>Unit Kokurikulum</p>
-              <span>3 UB &bull; 7 KP &bull; 4 SP</span>
+              <h4>12</h4>
+              <p>Unit Carta J/Kuasa</p>
+              <span>3 UB &bull; 5 KP &bull; 4 SP</span>
             </div>
           </div>
 
@@ -1265,40 +1314,65 @@
       </div>
 
       <!-- ================================================================= -->
-      <!-- TAB 2: DIREKTORI GURU KOKURIKULUM                                 -->
+      <!-- TAB 2: DIREKTORI GURU & AGIHAN TUGAS KOKURIKULUM SESI 2027        -->
       <!-- ================================================================= -->
       <div id="utm-tab-teachers" class="utm-subpage">
         <div class="utm-card">
           <div class="utm-card-head">
-            <div class="utm-card-title"><i class="fas fa-chalkboard-teacher" style="color:#e11d48;"></i> Direktori Guru &amp; Agihan Tugas Kokurikulum</div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <select id="utm-filter-rumah" class="utm-input" style="width:auto;padding:6px 12px;" onchange="renderUtmTeachersTable()">
+            <div>
+              <div class="utm-card-title"><i class="fas fa-chalkboard-teacher" style="color:#e11d48;"></i> Direktori Guru &amp; Agihan Tugas Kokurikulum (Sesi 2027)</div>
+              <small style="color:#64748b;font-size:0.74rem;">Disusun mengikut hierarki jawatan tertinggi Jawatankuasa Kokurikulum, Badan Beruniform, Kelab &amp; Persatuan, serta Sukan &amp; Permainan SK Serudong Baru, Tawau.</small>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <select id="utm-filter-unit" class="utm-input" style="width:auto;padding:6px 11px;font-size:0.76rem;" onchange="renderUtmTeachersTable()">
+                <option value="ALL">Semua Unit (UB / KP / SP)</option>
+                <optgroup label="Badan Beruniform (UB)">
+                  <option value="Persekutuan Pengakap Malaysia">Persekutuan Pengakap Malaysia</option>
+                  <option value="Pandu Puteri Malaysia">Pandu Puteri Malaysia</option>
+                  <option value="Kadet Remaja Sekolah">Kadet Remaja Sekolah</option>
+                </optgroup>
+                <optgroup label="Kelab &amp; Persatuan (KP)">
+                  <option value="Bahasa Melayu">Bahasa Melayu</option>
+                  <option value="Pendidikan Islam">Pendidikan Islam</option>
+                  <option value="STEM">STEM</option>
+                  <option value="Bahasa Inggeris">Bahasa Inggeris</option>
+                  <option value="Kebudayaan">Kebudayaan</option>
+                </optgroup>
+                <optgroup label="Sukan &amp; Permainan (SP)">
+                  <option value="Bola Jaring">Bola Jaring</option>
+                  <option value="Bola Tampar">Bola Tampar</option>
+                  <option value="Bola Sepak">Bola Sepak</option>
+                  <option value="Olahraga">Olahraga</option>
+                </optgroup>
+              </select>
+
+              <select id="utm-filter-rumah" class="utm-input" style="width:auto;padding:6px 11px;font-size:0.76rem;" onchange="renderUtmTeachersTable()">
                 <option value="ALL">Semua Rumah Sukan</option>
                 <option value="Merah">Rumah Merah</option>
                 <option value="Biru">Rumah Biru</option>
                 <option value="Kuning">Rumah Kuning</option>
                 <option value="Hijau">Rumah Hijau</option>
               </select>
+
+              <button type="button" class="btn-utm-blue" style="padding:7px 13px;font-size:0.75rem;" onclick="printUtmDirektoriGuru()">
+                <i class="fas fa-print"></i> Cetak Direktori
+              </button>
             </div>
           </div>
-
-          <p style="font-size:0.79rem;color:#475569;margin-bottom:14px;">
-            Senarai penuh guru penasihat mengikut jawatan induk, Unit Beruniform, Kelab &amp; Persatuan, Sukan &amp; Permainan, serta Rumah Sukan. (Untuk menambah atau memuat naik senarai guru melalui Excel, sila buka tab <strong>Kawalan Admin</strong>).
-          </p>
 
           <div class="utm-table-wrap">
             <table class="utm-table">
               <thead>
                 <tr>
                   <th style="width:45px;">Bil</th>
-                  <th>Nama Guru</th>
-                  <th>Jawatan Kokurikulum</th>
-                  <th>Unit Beruniform</th>
-                  <th>Kelab &amp; Persatuan</th>
-                  <th>Sukan &amp; Permainan</th>
-                  <th>Rumah Sukan</th>
-                  <th>Catatan / Kontak</th>
-                  <th id="utm-th-guru-act" style="display:none;">Tindakan</th>
+                  <th style="min-width:205px;">Nama Guru</th>
+                  <th style="min-width:190px;">Jawatan Kokurikulum</th>
+                  <th style="min-width:185px;">Unit Beruniform</th>
+                  <th style="min-width:185px;">Kelab &amp; Persatuan</th>
+                  <th style="min-width:185px;">Sukan &amp; Permainan</th>
+                  <th style="width:110px;">Rumah Sukan</th>
+                  <th style="min-width:130px;">Catatan / Kontak</th>
+                  <th id="utm-th-guru-act" style="display:none;width:115px;text-align:center;">Tindakan</th>
                 </tr>
               </thead>
               <tbody id="utm-teachers-tbody"></tbody>
@@ -1371,7 +1445,6 @@
             <span style="font-weight:600;color:#be123c;"><i class="fas fa-hand-pointer"></i> Tip: Seret ke kiri/kanan pada skrin telefon atau klik kotak untuk butiran &amp; kemaskini nama guru.</span>
           </div>
 
-          <!-- PAPARAN POSTER TAMBAHAN JIKA ADMIN ADA MUAT NAIK GAMBAR LUAR -->
           <div id="utm-org-extra-poster" style="display:none;margin-top:14px;padding-top:14px;border-top:1px dashed #cbd5e1;text-align:center;"></div>
         </div>
       </div>
@@ -1478,11 +1551,14 @@
           </form>
         </div>
 
-        <!-- Seksyen Admin 3: Tambah & Import Excel Direktori Guru -->
+        <!-- Seksyen Admin 3: Pengurusan Direktori Guru 2027 -->
         <div class="utm-card">
           <div class="utm-card-head">
-            <div class="utm-card-title"><i class="fas fa-user-plus" style="color:#0284c7;"></i> 3. Pengurusan Direktori Guru (Individu &amp; Import Excel .XLSX)</div>
+            <div class="utm-card-title"><i class="fas fa-user-plus" style="color:#0284c7;"></i> 3. Pengurusan Direktori Guru 2027 (Individu, Excel &amp; Reset Senarai Rasmi)</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btn-reset-official-guru" class="btn-utm-blue" style="background:linear-gradient(135deg,#059669,#10b981);" onclick="resetOfficialTeachers2027Admin()">
+                <i class="fas fa-sync-alt"></i> Muat Semula Senarai Rasmi 2027 (18 Guru)
+              </button>
               <button type="button" class="btn-utm-blue" onclick="downloadUtmTeacherTemplate()">
                 <i class="fas fa-download"></i> Templat Guru .XLSX
               </button>
@@ -1497,28 +1573,28 @@
             <div class="utm-form-grid">
               <div>
                 <label class="utm-label">Nama Penuh Guru *</label>
-                <input type="text" id="adm-guru-nama" class="utm-input" placeholder="Contoh: CIKGU SABRINA" required>
+                <input type="text" id="adm-guru-nama" class="utm-input" placeholder="Contoh: SABRINA MUHAMMAD AMIN" required>
               </div>
               <div>
-                <label class="utm-label">Jawatan Utama Kokurikulum</label>
-                <input type="text" id="adm-guru-jawatan" class="utm-input" placeholder="Contoh: Setiausaha Kokurikulum / Guru Penasihat">
+                <label class="utm-label">Jawatan Kokurikulum</label>
+                <input type="text" id="adm-guru-jawatan" class="utm-input" placeholder="Contoh: Ketua Penasihat (UB) / Guru Penasihat">
               </div>
               <div>
-                <label class="utm-label">Unit Beruniform</label>
-                <input type="text" id="adm-guru-ub" class="utm-input" placeholder="Pengakap / KRS / PPM / -">
+                <label class="utm-label">Unit Beruniform (Kosongkan jika tiada)</label>
+                <input type="text" id="adm-guru-ub" class="utm-input" placeholder="Contoh: Kadet Remaja Sekolah (Ketua Penasihat)">
               </div>
               <div>
-                <label class="utm-label">Kelab &amp; Persatuan</label>
-                <input type="text" id="adm-guru-kp" class="utm-input" placeholder="STEM / BM / BI / PAI / -">
+                <label class="utm-label">Kelab &amp; Persatuan (Kosongkan jika tiada)</label>
+                <input type="text" id="adm-guru-kp" class="utm-input" placeholder="Contoh: Bahasa Melayu (Guru Penasihat)">
               </div>
               <div>
-                <label class="utm-label">Sukan &amp; Permainan</label>
-                <input type="text" id="adm-guru-sp" class="utm-input" placeholder="Olahraga / Bola Sepak / -">
+                <label class="utm-label">Sukan &amp; Permainan (Kosongkan jika tiada)</label>
+                <input type="text" id="adm-guru-sp" class="utm-input" placeholder="Contoh: Bola Tampar (Guru Penasihat)">
               </div>
               <div>
-                <label class="utm-label">Rumah Sukan</label>
+                <label class="utm-label">Rumah Sukan (Kosongkan jika belum ditetapkan)</label>
                 <select id="adm-guru-rumah" class="utm-input">
-                  <option value="-">- Tiada / Kecuali -</option>
+                  <option value="">(Kosongkan)</option>
                   <option value="Merah">Merah</option>
                   <option value="Biru">Biru</option>
                   <option value="Kuning">Kuning</option>
@@ -1526,12 +1602,12 @@
                 </select>
               </div>
               <div style="grid-column: 1 / -1;">
-                <label class="utm-label">No. Telefon / Emel / Catatan Tugas Khas</label>
-                <input type="text" id="adm-guru-kontak" class="utm-input" placeholder="Pilihan: No. telefon atau jawatan khas">
+                <label class="utm-label">Catatan / Kontak (Kosongkan jika tidak berkenaan)</label>
+                <input type="text" id="adm-guru-kontak" class="utm-input" placeholder="Pilihan: No. telefon atau catatan tugas khas">
               </div>
             </div>
             <button type="submit" id="btn-save-guru" class="btn-utm-primary" style="margin-top:12px;">
-              <i class="fas fa-user-check"></i> Simpan ke Direktori Guru
+              <i class="fas fa-user-check"></i> Tambah ke Direktori Guru
             </button>
           </form>
         </div>
@@ -1624,6 +1700,57 @@
     </main>
   </div>
 
+  <!-- MODAL UBAH SUAI REKOD GURU DIREKTORI (MOD ADMIN) -->
+  <div id="utm-edit-guru-modal" class="utm-node-modal-overlay" onclick="if(event.target.id==='utm-edit-guru-modal') closeEditGuruModal()">
+    <div class="utm-node-modal-card">
+      <div style="background:linear-gradient(135deg,#0369a1,#0284c7);color:#fff;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <h3 style="font-size:0.98rem;font-weight:800;"><i class="fas fa-user-edit"></i> Ubah Suai Maklumat Direktori Guru</h3>
+        <button type="button" onclick="closeEditGuruModal()" style="width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,0.2);color:#fff;cursor:pointer;font-size:0.95rem;"><i class="fas fa-times"></i></button>
+      </div>
+      <form onsubmit="submitEditGuruAdmin(event)" style="padding:18px 20px;display:flex;flex-direction:column;gap:11px;">
+        <input type="hidden" id="edit-guru-id">
+        <div>
+          <label class="utm-label">Nama Penuh Guru *</label>
+          <input type="text" id="edit-guru-nama" class="utm-input" required>
+        </div>
+        <div>
+          <label class="utm-label">Jawatan Kokurikulum</label>
+          <input type="text" id="edit-guru-jawatan" class="utm-input">
+        </div>
+        <div>
+          <label class="utm-label">Unit Beruniform (Kosongkan jika tidak berkenaan)</label>
+          <input type="text" id="edit-guru-ub" class="utm-input">
+        </div>
+        <div>
+          <label class="utm-label">Kelab &amp; Persatuan (Kosongkan jika tidak berkenaan)</label>
+          <input type="text" id="edit-guru-kp" class="utm-input">
+        </div>
+        <div>
+          <label class="utm-label">Sukan &amp; Permainan (Kosongkan jika tidak berkenaan)</label>
+          <input type="text" id="edit-guru-sp" class="utm-input">
+        </div>
+        <div>
+          <label class="utm-label">Rumah Sukan (Kosongkan jika tidak berkenaan)</label>
+          <select id="edit-guru-rumah" class="utm-input">
+            <option value="">(Kosongkan)</option>
+            <option value="Merah">Merah</option>
+            <option value="Biru">Biru</option>
+            <option value="Kuning">Kuning</option>
+            <option value="Hijau">Hijau</option>
+          </select>
+        </div>
+        <div>
+          <label class="utm-label">Catatan / Kontak (Kosongkan jika tidak berkenaan)</label>
+          <input type="text" id="edit-guru-kontak" class="utm-input">
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px;">
+          <button type="button" onclick="closeEditGuruModal()" style="padding:8px 15px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;font-family:'Poppins',sans-serif;font-weight:600;cursor:pointer;">Batal</button>
+          <button type="submit" id="btn-update-guru" class="btn-utm-blue"><i class="fas fa-save"></i> Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL INTERAKTIF MAKLUMAT & KEMASKINI KOTAK CARTA ORGANISASI -->
   <div id="utm-node-modal" class="utm-node-modal-overlay" onclick="if(event.target.id==='utm-node-modal') closeOrgNodeModal()">
     <div class="utm-node-modal-card">
@@ -1662,6 +1789,193 @@
   var utmAdminUnlocked = false;
   var utmAdminPwdCache = '';
 
+  // =========================================================================
+  // SENARAI RASMI 18 PENTADBIR & GURU KOKURIKULUM SKSB SESI 2027
+  // Disusun mengikut hierarki jawatan tertinggi berdasarkan Carta UB, KP & SP 2027
+  // =========================================================================
+  var OFFICIAL_DIREKTORI_GURU_2027 = [
+    {
+      id: 'GRU27-01',
+      nama: 'ZAMLAN OLEY',
+      jawatan: 'Pengerusi (Guru Besar)',
+      ub: '',
+      kp: '',
+      sp: '',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-02',
+      nama: 'ZUL FASIAH RODOLFO HALUP',
+      jawatan: 'Timbalan Pengerusi (PK Kokurikulum)',
+      ub: '',
+      kp: '',
+      sp: '',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-03',
+      nama: 'RIDWAN TASSA',
+      jawatan: 'Naib Pengerusi (PK Pentadbiran)',
+      ub: '',
+      kp: '',
+      sp: '',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-04',
+      nama: 'JULIEYAH BINTI AHMAD @ SIANMA',
+      jawatan: 'Naib Pengerusi (PK Hal Ehwal Murid)',
+      ub: '',
+      kp: '',
+      sp: '',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-05',
+      nama: 'RASMAH ABD. RASID',
+      jawatan: 'Setiausaha Kokurikulum',
+      ub: 'Persekutuan Pengakap Malaysia (Guru Penasihat)',
+      kp: 'Kebudayaan (Guru Penasihat)',
+      sp: 'Bola Jaring (Guru Penasihat)',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-06',
+      nama: 'JOSHUA AK ABONG',
+      jawatan: 'Setiausaha Sukan / Ketua Penasihat (SP)',
+      ub: 'Kadet Remaja Sekolah (Guru Penasihat)',
+      kp: 'STEM (Guru Penasihat)',
+      sp: 'Bola Sepak (Ketua Penasihat) & Olahraga (Guru Penasihat)',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-07',
+      nama: 'NURFATHIN MOHAMMAD RASID',
+      jawatan: 'Ketua Penasihat (UB)',
+      ub: 'Persekutuan Pengakap Malaysia (Ketua Penasihat)',
+      kp: 'Pendidikan Islam (Guru Penasihat)',
+      sp: 'Olahraga (Guru Penasihat)',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-08',
+      nama: 'SUBADIAH LA MADI',
+      jawatan: 'Ketua Penasihat (UB)',
+      ub: 'Pandu Puteri Malaysia (Ketua Penasihat)',
+      kp: 'STEM (Guru Penasihat)',
+      sp: 'Bola Sepak (Guru Penasihat)',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-09',
+      nama: 'SABRINA MUHAMMAD AMIN',
+      jawatan: 'Ketua Penasihat (UB)',
+      ub: 'Kadet Remaja Sekolah (Ketua Penasihat)',
+      kp: 'Bahasa Melayu (Guru Penasihat)',
+      sp: 'Bola Tampar (Guru Penasihat)',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-10',
+      nama: 'ROSTIAH RISAL',
+      jawatan: 'Ketua Penasihat (KP)',
+      ub: 'Kadet Remaja Sekolah (Guru Penasihat)',
+      kp: 'Bahasa Melayu (Ketua Penasihat)',
+      sp: 'Bola Sepak (Guru Penasihat)',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-11',
+      nama: 'SABARIAH ABDULLAH',
+      jawatan: 'Ketua Penasihat (KP)',
+      ub: 'Pandu Puteri Malaysia (Guru Penasihat)',
+      kp: 'Pendidikan Islam (Ketua Penasihat)',
+      sp: 'Bola Sepak (Guru Penasihat)',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-12',
+      nama: 'SHIRLEY ANGKAL',
+      jawatan: 'Ketua Penasihat (KP)',
+      ub: 'Pandu Puteri Malaysia (Guru Penasihat)',
+      kp: 'STEM (Ketua Penasihat)',
+      sp: 'Bola Tampar (Guru Penasihat)',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-13',
+      nama: 'FITRI ANI PATONGGOI',
+      jawatan: 'Ketua Penasihat (KP)',
+      ub: 'Persekutuan Pengakap Malaysia (Guru Penasihat)',
+      kp: 'Bahasa Inggeris (Ketua Penasihat)',
+      sp: 'Bola Jaring (Guru Penasihat)',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-14',
+      nama: 'VIRDA NANCY MAPI RABI',
+      jawatan: 'Ketua Penasihat (KP)',
+      ub: 'Pandu Puteri Malaysia (Guru Penasihat)',
+      kp: 'Kebudayaan (Ketua Penasihat) & Bahasa Inggeris (Guru Penasihat)',
+      sp: 'Olahraga (Guru Penasihat)',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-15',
+      nama: 'SALMAH PATA',
+      jawatan: 'Ketua Penasihat (SP)',
+      ub: 'Kadet Remaja Sekolah (Guru Penasihat)',
+      kp: 'Bahasa Melayu (Guru Penasihat)',
+      sp: 'Bola Jaring (Ketua Penasihat)',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-16',
+      nama: 'JASMANI DUMAN',
+      jawatan: 'Ketua Penasihat (SP)',
+      ub: 'Persekutuan Pengakap Malaysia (Guru Penasihat)',
+      kp: 'Bahasa Inggeris (Guru Penasihat)',
+      sp: 'Bola Tampar (Ketua Penasihat)',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-17',
+      nama: 'AHMAD IZZAT ZAGINA',
+      jawatan: 'Ketua Penasihat (SP)',
+      ub: 'Kadet Remaja Sekolah (Guru Penasihat)',
+      kp: 'Pendidikan Islam (Guru Penasihat)',
+      sp: 'Olahraga (Ketua Penasihat)',
+      rumah: '',
+      kontak: ''
+    },
+    {
+      id: 'GRU27-18',
+      nama: 'NIKMAH YUSUF',
+      jawatan: 'Guru Penasihat',
+      ub: '',
+      kp: 'Kebudayaan (Guru Penasihat)',
+      sp: 'Bola Jaring (Guru Penasihat)',
+      rumah: '',
+      kontak: ''
+    }
+  ];
+
   var utmConfig = {
     VISI_KOKUM: 'Melahirkan murid SK Serudong Baru yang cergas, berdisiplin, berdaya saing dan cemerlang dalam bidang kokurikulum serta sukan di peringkat daerah, negeri dan kebangsaan.',
     MISI_KOKUM: 'Memastikan penglibatan 100% murid secara aktif, terancang dan holistik melalui pengurusan kokurikulum digital yang cekap, telus serta berimpak tinggi.',
@@ -1672,13 +1986,12 @@
     CARTA_ORG_NODES_JSON: '{}'
   };
   var utmAnnouncements = [];
-  var utmTeachers = [];
+  var utmTeachers = OFFICIAL_DIREKTORI_GURU_2027.slice();
   var utmForms = [];
 
   var utmLedIdx = 0;
   var utmLedTimer = null;
 
-  // Pembolehubah Carta Organisasi Interaktif 2027
   var utmOrgZoomLevel = 1;
   var utmOrgBranchFilter = 'ALL';
   var utmOrgSearchQuery = '';
@@ -1686,27 +1999,22 @@
 
   // =========================================================================
   // DEFINISI PENUH KOTAK & GARISAN ALIRAN CARTA ORGANISASI SKSB 2027
-  // Mengikut 100% susunan, warna, garisan putus-putus & anak panah PDF 2027
   // =========================================================================
   var SKSB_ORG_NODES_2027 = [
-    // --- INDUK ATAS: KPM -> JPN -> PPD -> GURU BESAR + LEMBAGA SEKOLAH <--> PIBG ---
     { id: 'KPM', x: 860, y: 18, w: 170, h: 42, fill: '#d9ead3', branch: 'TOP', lines: ['KPM'], desc: 'Kementerian Pendidikan Malaysia — Penggubal dasar pendidikan dan kokurikulum kebangsaan.' },
     { id: 'JPN', x: 860, y: 80, w: 170, h: 42, fill: '#d9ead3', branch: 'TOP', lines: ['JPN'], desc: 'Jabatan Pendidikan Negeri Sabah — Penyelarasan pengurusan sekolah dan pembangunan bakat peringkat negeri.' },
     { id: 'PPD', x: 860, y: 142, w: 170, h: 42, fill: '#d9ead3', branch: 'TOP', lines: ['PPD'], desc: 'Pejabat Pendidikan Daerah Tawau — Pemantauan dan sokongan pengurusan sekolah daerah Tawau.' },
-    { id: 'GB', x: 860, y: 208, w: 170, h: 48, fill: '#ffffff', branch: 'TOP', lines: ['GURU BESAR'], desc: 'Peneraju utama pentadbiran, kurikulum, hal ehwal murid dan kokurikulum SK. Serudong Baru, Tawau.' },
+    { id: 'GB', x: 860, y: 208, w: 170, h: 48, fill: '#ffffff', branch: 'TOP', defaultPerson: 'ZAMLAN OLEY', lines: ['GURU BESAR'], desc: 'Peneraju utama pentadbiran, kurikulum, hal ehwal murid dan kokurikulum SK. Serudong Baru, Tawau (En. Zamlan Oley).' },
     { id: 'LEMBAGA', x: 630, y: 246, w: 165, h: 52, fill: '#ffffff', branch: 'TOP', lines: ['LEMBAGA', 'SEKOLAH'], desc: 'Rakan strategik tadbir urus dan kebajikan pembangunan institusi sekolah (hubungan koordinasi dua hala).' },
     { id: 'PIBG', x: 1095, y: 246, w: 165, h: 52, fill: '#ffffff', branch: 'TOP', lines: ['PIBG'], desc: 'Persatuan Ibu Bapa dan Guru SK. Serudong Baru — Jalinan kerjasama komuniti dan sokongan program murid.' },
 
-    // --- 3 PENOLONG KANAN ---
-    { id: 'PK_PENTADBIRAN', x: 265, y: 344, w: 220, h: 56, fill: '#ffffff', branch: 'KURIKULUM', lines: ['PK PENTADBIRAN', '& KURIKULUM'], desc: 'Mengetuai pengurusan akademik, panitia mata pelajaran, jadual waktu, peperiksaan, PBD dan pentadbiran pejabat.' },
-    { id: 'PK_HEM', x: 845, y: 344, w: 200, h: 56, fill: '#ffffff', branch: 'HEM', lines: ['PK HAL EHWAL', 'MURID'], desc: 'Mengetuai pengurusan prasekolah, disiplin, kebajikan, keselamatan, kesihatan, SPBT, RMT dan data murid (APDM).' },
-    { id: 'PK_KOKUM', x: 1470, y: 344, w: 195, h: 56, fill: '#ffff00', branch: 'KOKUM', lines: ['PK', 'KOKURIKULUM'], desc: 'Mengetuai keseluruhan perancangan dan pelaksanaan Sukan Sekolah, RIMUP, PAJSK, Badan Beruniform, Sukan & Permainan serta Kelab & Persatuan.' },
+    { id: 'PK_PENTADBIRAN', x: 265, y: 344, w: 220, h: 56, fill: '#ffffff', branch: 'KURIKULUM', defaultPerson: 'RIDWAN TASSA', lines: ['PK PENTADBIRAN', '& KURIKULUM'], desc: 'Naib Pengerusi Kokurikulum / PK Pentadbiran & Kurikulum (En. Ridwan Tassa).' },
+    { id: 'PK_HEM', x: 845, y: 344, w: 200, h: 56, fill: '#ffffff', branch: 'HEM', defaultPerson: 'JULIEYAH AHMAD @ SIANMA', lines: ['PK HAL EHWAL', 'MURID'], desc: 'Naib Pengerusi Kokurikulum / PK Hal Ehwal Murid (Pn. Julieyah Binti Ahmad @ Sianma).' },
+    { id: 'PK_KOKUM', x: 1470, y: 344, w: 195, h: 56, fill: '#ffff00', branch: 'KOKUM', defaultPerson: 'ZUL FASIAH R. HALUP', lines: ['PK', 'KOKURIKULUM'], desc: 'Timbalan Pengerusi Kokurikulum / PK Kokurikulum (Pn. Zul Fasiah Rodolfo Halup) — Dibantu oleh SU Kokurikulum (Pn. Rasmah Abd. Rasid) & SU Sukan (En. Joshua Ak Abong).' },
 
-    // --- CABANG 1A: KURIKULUM & PANITIA (LAJUR KIRI & KANAN PANITIA) ---
     { id: 'KURIKULUM', x: 18, y: 444, w: 155, h: 40, fill: '#ffffff', branch: 'KURIKULUM', lines: ['KURIKULUM'], desc: 'Pengurusan induk kecemerlangan akademik dan panitia mata pelajaran.' },
     { id: 'PANITIA', x: 18, y: 508, w: 155, h: 40, fill: '#ffffff', branch: 'KURIKULUM', lines: ['PANITIA'], desc: 'Penyelarasan semua panitia mata pelajaran teras dan elektif.' },
 
-    // Panitia Lajur Kiri
     { id: 'PAN_SEJ', x: 18, y: 575, w: 155, h: 42, fill: '#ffffff', branch: 'KURIKULUM', lines: ['SEJARAH'], desc: 'Panitia Mata Pelajaran Sejarah.' },
     { id: 'PAN_BM', x: 18, y: 642, w: 155, h: 46, fill: '#ffffff', branch: 'KURIKULUM', lines: ['BAHASA', 'MELAYU'], desc: 'Panitia Mata Pelajaran Bahasa Melayu.' },
     { id: 'PAN_BI', x: 18, y: 712, w: 155, h: 46, fill: '#ffffff', branch: 'KURIKULUM', lines: ['BAHASA', 'INGGERIS'], desc: 'Panitia Mata Pelajaran Bahasa Inggeris.' },
@@ -1715,7 +2023,6 @@
     { id: 'PAN_PSV', x: 18, y: 922, w: 155, h: 48, fill: '#ffffff', branch: 'KURIKULUM', lines: ['PENDIDIKAN', 'SENI VISUAL'], desc: 'Panitia Mata Pelajaran Pendidikan Seni Visual.' },
     { id: 'PAN_PAI', x: 18, y: 994, w: 155, h: 48, fill: '#ffffff', branch: 'KURIKULUM', lines: ['PENDIDIKAN', 'AGAMA ISLAM'], desc: 'Panitia Mata Pelajaran Pendidikan Agama Islam.' },
 
-    // Panitia Lajur Kanan
     { id: 'PAN_SNS', x: 214, y: 575, w: 155, h: 42, fill: '#ffffff', branch: 'KURIKULUM', lines: ['SAINS'], desc: 'Panitia Mata Pelajaran Sains.' },
     { id: 'PAN_BC', x: 214, y: 642, w: 155, h: 46, fill: '#ffffff', branch: 'KURIKULUM', lines: ['BAHASA CINA'], desc: 'Panitia Mata Pelajaran Bahasa Cina.' },
     { id: 'PAN_PM', x: 214, y: 712, w: 155, h: 46, fill: '#ffffff', branch: 'KURIKULUM', lines: ['PENDIDIKAN', 'MORAL'], desc: 'Panitia Mata Pelajaran Pendidikan Moral.' },
@@ -1723,7 +2030,6 @@
     { id: 'PAN_MZ', x: 214, y: 850, w: 155, h: 48, fill: '#ffffff', branch: 'KURIKULUM', lines: ['PENDIDIKAN', 'MUZIK'], desc: 'Panitia Mata Pelajaran Pendidikan Muzik.' },
     { id: 'PAN_RBT', x: 214, y: 922, w: 155, h: 48, fill: '#ffffff', branch: 'KURIKULUM', lines: ['REKA BENTUK', 'TEKNOLOGI'], desc: 'Panitia Mata Pelajaran Reka Bentuk dan Teknologi (RBT).' },
 
-    // --- CABANG 1B: RANTAIAN JADUAL WAKTU -> GURU KELAS ---
     { id: 'KUR_JW', x: 408, y: 510, w: 168, h: 42, fill: '#ffffff', branch: 'KURIKULUM', lines: ['JADUAL WAKTU'], desc: 'Jawatankuasa Jadual Waktu & Guru Ganti.' },
     { id: 'KUR_PEP', x: 408, y: 584, w: 168, h: 42, fill: '#ffffff', branch: 'KURIKULUM', lines: ['PEPERIKSAAN'], desc: 'Unit Peperiksaan dan Penilaian Dalaman / UASA.' },
     { id: 'KUR_3M', x: 408, y: 658, w: 168, h: 46, fill: '#ffffff', branch: 'KURIKULUM', lines: ['PENGUASAAN', '3M'], desc: 'Program Pemulihan & Intervensi Penguasaan 3M.' },
@@ -1732,7 +2038,6 @@
     { id: 'KUR_1CLS', x: 408, y: 884, w: 168, h: 42, fill: '#ffffff', branch: 'KURIKULUM', lines: ['1 CLASSROOM'], desc: 'Pengurusan Bilik Darjah Abad Ke-21 (1 Classroom).' },
     { id: 'KUR_GK', x: 408, y: 958, w: 168, h: 42, fill: '#ffffff', branch: 'KURIKULUM', lines: ['GURU KELAS'], desc: 'Penyelarasan Pengurusan Guru Kelas.' },
 
-    // --- CABANG 1C: RANTAIAN PENTADBIRAN -> ICT ---
     { id: 'ADM_TOP', x: 625, y: 444, w: 174, h: 40, fill: '#ffffff', branch: 'KURIKULUM', lines: ['PENTADBIRAN'], desc: 'Bahagian Pengurusan Pentadbiran Sekolah.' },
     { id: 'ADM_SUB', x: 625, y: 510, w: 174, h: 40, fill: '#ffffff', branch: 'KURIKULUM', lines: ['PENTADBIRAN'], desc: 'Urus setia operasi pejabat dan fail pentadbiran.' },
     { id: 'ADM_PSM', x: 625, y: 576, w: 174, h: 48, fill: '#ffffff', branch: 'KURIKULUM', lines: ['PENGURUSAN', 'SUMBER MANUSIA'], desc: 'Pengurusan perjawatan, latihan dalam perkhidmatan (LDP) dan staf.' },
@@ -1743,7 +2048,6 @@
     { id: 'ADM_SPI', x: 625, y: 914, w: 174, h: 40, fill: '#ffffff', branch: 'KURIKULUM', lines: ['SPI KPM'], desc: 'Rujukan Surat Pekeliling Ikhtisas (SPI) KPM.' },
     { id: 'ADM_ICT', x: 625, y: 980, w: 174, h: 40, fill: '#ffffff', branch: 'KURIKULUM', lines: ['ICT'], desc: 'Penyelarasan ICT, DELIMa KPM dan infrastruktur digital sekolah.' },
 
-    // --- CABANG 2: PK HAL EHWAL MURID (HEM) ---
     { id: 'HEM_PRA', x: 835, y: 454, w: 162, h: 42, fill: '#ffffff', branch: 'HEM', lines: ['PRASEKOLAH'], desc: 'Pengurusan kelas dan murid Prasekolah SK. Serudong Baru.' },
     { id: 'HEM_DIS', x: 1030, y: 454, w: 168, h: 42, fill: '#ffffff', branch: 'HEM', lines: ['DISIPLIN'], desc: 'Lembaga Disiplin & Pengawas Sekolah (SSDM).' },
     { id: 'HEM_BK', x: 1030, y: 522, w: 168, h: 48, fill: '#ffffff', branch: 'HEM', lines: ['BIMBINGAN &', 'KAUNSELING'], desc: 'Unit Bimbingan dan Kaunseling Murid.' },
@@ -1751,7 +2055,6 @@
     { id: 'HEM_KES', x: 1030, y: 666, w: 168, h: 42, fill: '#ffffff', branch: 'HEM', lines: ['KESIHATAN'], desc: 'Unit Kesihatan & Rawatan Murid (3K).' },
     { id: 'HEM_KEC', x: 1030, y: 736, w: 168, h: 48, fill: '#ffffff', branch: 'HEM', lines: ['KEBERSIHAN &', 'KECERIAAN'], desc: 'Unit Kebersihan dan Keceriaan Persekitaran Sekolah (3K).' },
 
-    // Pasangan Koordinasi Dua Hala (<->) di bawah HEM
     { id: 'HEM_RMT', x: 1030, y: 822, w: 168, h: 44, fill: '#ffffff', branch: 'HEM', lines: ['KANTIN/RMT'], desc: 'Pengurusan Kantin Sekolah & Rancangan Makanan Tambahan (RMT).' },
     { id: 'HEM_KPJ', x: 1254, y: 818, w: 158, h: 52, fill: '#ffffff', branch: 'HEM', lines: ['PENCEGAHAN', 'JENAYAH'], desc: 'Program Pencegahan Jenayah & Sahsiah Murid.' },
 
@@ -1761,62 +2064,49 @@
     { id: 'HEM_KEB', x: 1030, y: 970, w: 168, h: 48, fill: '#ffffff', branch: 'HEM', lines: ['KEBAJIKAN', 'MURID'], desc: 'Unit Bantuan & Kebajikan Murid (KWAPM / BAP).' },
     { id: 'HEM_APDM', x: 1254, y: 972, w: 158, h: 44, fill: '#ffffff', branch: 'HEM', lines: ['APDM'], desc: 'Aplikasi Pangkalan Data Murid (APDM) & Kehadiran Harian.' },
 
-    // --- CABANG 3: PK KOKURIKULUM (KIRI & KANAN TULANG BELAKANG KOKUM) ---
-    { id: 'KO_SUKSEK', x: 1350, y: 452, w: 165, h: 42, fill: '#ffffff', branch: 'KOKUM', lines: ['SUKAN SEKOLAH'], desc: 'Majlis Sukan Sekolah, Kejohanan Olahraga Tahunan (KOT), Merentas Desa, Sukantara & Rumah Sukan.' },
+    { id: 'KO_SUKSEK', x: 1350, y: 452, w: 165, h: 42, fill: '#ffffff', branch: 'KOKUM', defaultPerson: 'SU SUKAN: JOSHUA', lines: ['SUKAN SEKOLAH'], desc: 'Setiausaha Sukan: Cikgu Joshua Ak Abong — Pengurusan Kejohanan Olahraga Tahunan (KOT), Merentas Desa, Sukantara & Rumah Sukan.' },
     { id: 'KO_RIMUP', x: 1350, y: 518, w: 165, h: 42, fill: '#ffffff', branch: 'KOKUM', lines: ['RIMUP'], desc: 'Rancangan Integrasi Murid Untuk Perpaduan (RIMUP).' },
-    { id: 'KO_PAJSK', x: 1350, y: 584, w: 165, h: 42, fill: '#ffffff', branch: 'KOKUM', lines: ['PAJSK'], desc: 'Pentaksiran Aktiviti Jasmani, Sukan dan Kokurikulum (PAJSK).' },
+    { id: 'KO_PAJSK', x: 1350, y: 584, w: 165, h: 42, fill: '#ffffff', branch: 'KOKUM', defaultPerson: 'SU KO: RASMAH', lines: ['PAJSK'], desc: 'Setiausaha Kokurikulum: Cikgu Rasmah Abd. Rasid — Pentaksiran Aktiviti Jasmani, Sukan dan Kokurikulum (PAJSK).' },
     {
       id: 'KO_UB', x: 1350, y: 650, w: 175, h: 156, fill: '#ffffff', branch: 'KOKUM',
       headerLines: ['BADAN', 'BERUNIFORM'],
       bullets: ['PENGAKAP', 'KADET REMAJA', 'SEKOLAH', 'PANDU PUTERI', 'MALAYSIA'],
-      desc: '3 Unit Badan Beruniform Rasmi SK. Serudong Baru: Pengakap (Ustazah Nurfathin), Kadet Remaja Sekolah / TKRS (Cikgu Sabrina), dan Pandu Puteri Malaysia / PPM (Cikgu Subadiah).'
+      desc: 'Ketua Penasihat Badan Beruniform 2027:\n• Persekutuan Pengakap Malaysia: Nurfathin Mohammad Rasid\n• Pandu Puteri Malaysia: Subadiah La Madi\n• Kadet Remaja Sekolah: Sabrina Muhammad Amin'
     },
     {
       id: 'KO_SP', x: 1625, y: 452, w: 195, h: 155, fill: '#ffffff', branch: 'KOKUM',
       headerLines: ['SUKAN &', 'PERMAINAN'],
       bullets: ['BOLA SEPAK', 'BOLA TAMPAR', 'OLAHRAGA', 'BOLA JARING'],
-      desc: '4 Unit Sukan & Permainan Rasmi SK. Serudong Baru: Bola Sepak, Bola Tampar, Olahraga dan Bola Jaring.'
+      desc: 'Ketua Penasihat Sukan & Permainan 2027:\n• Bola Jaring: Salmah Pata\n• Bola Tampar: Jasmani Duman\n• Bola Sepak: Joshua Ak Abong\n• Olahraga: Ahmad Izzat Zagina'
     },
     {
       id: 'KO_KP', x: 1625, y: 636, w: 195, h: 196, fill: '#ffffff', branch: 'KOKUM',
       headerLines: ['KELAB', 'PERSATUAN'],
       bullets: ['BAHASA', 'SAINS', '& MATEMATIK', 'PENDIDIKAN', 'ISLAM', 'DOKTOR MUDA', 'PENCINTA ALAM'],
-      desc: 'Unit Kelab & Persatuan SK. Serudong Baru: Bahasa (BM & BI), Sains & Matematik (STEM), Pendidikan Islam, Doktor Muda dan Pencinta Alam / Lestari.'
+      desc: 'Ketua Penasihat Kelab & Persatuan 2027:\n• Bahasa Melayu: Rostiah Risal\n• Bahasa Inggeris: Fitri Ani Patonggoi\n• Pendidikan Islam: Sabariah Abdullah\n• STEM (Sains & Matematik): Shirley Angkal\n• Kebudayaan: Virda Nancy Mapi Rabi'
     }
   ];
 
-  // GARISAN PENGHUBUNG & ANAK PANAH TEPAT MENGIKUT CARTA LAMPIRAN PDF 2027
   var SKSB_ORG_EDGES_2027 = [
-    // Aliran Induk Atas (KPM -> JPN -> PPD -> GURU BESAR)
     { x1: 945, y1: 60, x2: 945, y2: 80, endArrow: true, branch: 'TOP' },
     { x1: 945, y1: 122, x2: 945, y2: 142, endArrow: true, branch: 'TOP' },
     { x1: 945, y1: 184, x2: 945, y2: 208, endArrow: true, branch: 'TOP' },
-
-    // Garis Menegak Guru Besar ke Palang 3 PK
     { x1: 945, y1: 256, x2: 945, y2: 314, branch: 'TOP' },
-    // Garis Putus-putus Dua Hala Lembaga Sekolah <--> PIBG
     { x1: 795, y1: 274, x2: 1095, y2: 274, dashed: true, startArrow: true, endArrow: true, branch: 'TOP' },
-
-    // Palang Melintang ke 3 Penolong Kanan
     { x1: 375, y1: 314, x2: 1567, y2: 314, branch: 'TOP' },
     { x1: 375, y1: 314, x2: 375, y2: 344, endArrow: true, branch: 'KURIKULUM' },
     { x1: 945, y1: 314, x2: 945, y2: 344, endArrow: true, branch: 'HEM' },
     { x1: 1567, y1: 314, x2: 1567, y2: 344, endArrow: true, branch: 'KOKUM' },
 
-    // --- ALIRAN PK PENTADBIRAN & KURIKULUM ---
     { x1: 375, y1: 400, x2: 375, y2: 422, branch: 'KURIKULUM' },
     { x1: 95, y1: 422, x2: 712, y2: 422, branch: 'KURIKULUM' },
     { x1: 95, y1: 422, x2: 95, y2: 444, endArrow: true, branch: 'KURIKULUM' },
     { x1: 712, y1: 422, x2: 712, y2: 444, endArrow: true, branch: 'KURIKULUM' },
-
-    // Kurikulum -> Panitia & Palang ke Jadual Waktu
     { x1: 95, y1: 484, x2: 95, y2: 508, endArrow: true, branch: 'KURIKULUM' },
     { x1: 173, y1: 464, x2: 492, y2: 464, branch: 'KURIKULUM' },
     { x1: 492, y1: 464, x2: 492, y2: 510, endArrow: true, branch: 'KURIKULUM' },
 
-    // Tulang Belakang Tengah Panitia (x = 193) dengan Anak Panah ke Kiri & Kanan
     { x1: 193, y1: 464, x2: 193, y2: 1018, branch: 'KURIKULUM' },
-    // Anak panah ke Lajur Kiri Panitia
     { x1: 193, y1: 596, x2: 173, y2: 596, endArrow: true, branch: 'KURIKULUM' },
     { x1: 193, y1: 665, x2: 173, y2: 665, endArrow: true, branch: 'KURIKULUM' },
     { x1: 193, y1: 735, x2: 173, y2: 735, endArrow: true, branch: 'KURIKULUM' },
@@ -1824,7 +2114,6 @@
     { x1: 193, y1: 874, x2: 173, y2: 874, endArrow: true, branch: 'KURIKULUM' },
     { x1: 193, y1: 946, x2: 173, y2: 946, endArrow: true, branch: 'KURIKULUM' },
     { x1: 193, y1: 1018, x2: 173, y2: 1018, endArrow: true, branch: 'KURIKULUM' },
-    // Anak panah ke Lajur Kanan Panitia
     { x1: 193, y1: 596, x2: 214, y2: 596, endArrow: true, branch: 'KURIKULUM' },
     { x1: 193, y1: 665, x2: 214, y2: 665, endArrow: true, branch: 'KURIKULUM' },
     { x1: 193, y1: 735, x2: 214, y2: 735, endArrow: true, branch: 'KURIKULUM' },
@@ -1832,7 +2121,6 @@
     { x1: 193, y1: 874, x2: 214, y2: 874, endArrow: true, branch: 'KURIKULUM' },
     { x1: 193, y1: 946, x2: 214, y2: 946, endArrow: true, branch: 'KURIKULUM' },
 
-    // Rantaian Menegak Jadual Waktu -> Guru Kelas
     { x1: 492, y1: 552, x2: 492, y2: 584, endArrow: true, branch: 'KURIKULUM' },
     { x1: 492, y1: 626, x2: 492, y2: 658, endArrow: true, branch: 'KURIKULUM' },
     { x1: 492, y1: 704, x2: 492, y2: 736, endArrow: true, branch: 'KURIKULUM' },
@@ -1840,7 +2128,6 @@
     { x1: 492, y1: 852, x2: 492, y2: 884, endArrow: true, branch: 'KURIKULUM' },
     { x1: 492, y1: 926, x2: 492, y2: 958, endArrow: true, branch: 'KURIKULUM' },
 
-    // Rantaian Menegak Pentadbiran -> ICT
     { x1: 712, y1: 484, x2: 712, y2: 510, endArrow: true, branch: 'KURIKULUM' },
     { x1: 712, y1: 550, x2: 712, y2: 576, endArrow: true, branch: 'KURIKULUM' },
     { x1: 712, y1: 624, x2: 712, y2: 650, endArrow: true, branch: 'KURIKULUM' },
@@ -1850,30 +2137,24 @@
     { x1: 712, y1: 888, x2: 712, y2: 914, endArrow: true, branch: 'KURIKULUM' },
     { x1: 712, y1: 954, x2: 712, y2: 980, endArrow: true, branch: 'KURIKULUM' },
 
-    // --- ALIRAN PK HAL EHWAL MURID (HEM) ---
     { x1: 945, y1: 400, x2: 945, y2: 424, branch: 'HEM' },
     { x1: 916, y1: 424, x2: 1226, y2: 424, branch: 'HEM' },
     { x1: 916, y1: 424, x2: 916, y2: 454, endArrow: true, branch: 'HEM' },
-    // Tulang Belakang Kanan HEM (x = 1226)
     { x1: 1226, y1: 424, x2: 1226, y2: 994, branch: 'HEM' },
     { x1: 1226, y1: 475, x2: 1198, y2: 475, endArrow: true, branch: 'HEM' },
     { x1: 1226, y1: 546, x2: 1198, y2: 546, endArrow: true, branch: 'HEM' },
     { x1: 1226, y1: 617, x2: 1198, y2: 617, endArrow: true, branch: 'HEM' },
     { x1: 1226, y1: 687, x2: 1198, y2: 687, endArrow: true, branch: 'HEM' },
     { x1: 1226, y1: 760, x2: 1198, y2: 760, endArrow: true, branch: 'HEM' },
-    // 3 Anak Panah Dua Hala (<->) merentasi Tulang Belakang HEM
     { x1: 1198, y1: 844, x2: 1254, y2: 844, startArrow: true, endArrow: true, branch: 'HEM' },
     { x1: 1198, y1: 918, x2: 1254, y2: 918, startArrow: true, endArrow: true, branch: 'HEM' },
     { x1: 1198, y1: 994, x2: 1254, y2: 994, startArrow: true, endArrow: true, branch: 'HEM' },
 
-    // --- ALIRAN PK KOKURIKULUM (TULANG BELAKANG x = 1567) ---
     { x1: 1567, y1: 400, x2: 1567, y2: 734, branch: 'KOKUM' },
-    // Anak Panah ke Kiri (Sukan Sekolah, RIMUP, PAJSK, Badan Beruniform)
     { x1: 1567, y1: 473, x2: 1515, y2: 473, endArrow: true, branch: 'KOKUM' },
     { x1: 1567, y1: 539, x2: 1515, y2: 539, endArrow: true, branch: 'KOKUM' },
     { x1: 1567, y1: 605, x2: 1515, y2: 605, endArrow: true, branch: 'KOKUM' },
     { x1: 1567, y1: 728, x2: 1525, y2: 728, endArrow: true, branch: 'KOKUM' },
-    // Anak Panah ke Kanan (Sukan & Permainan, Kelab Persatuan)
     { x1: 1567, y1: 530, x2: 1625, y2: 530, endArrow: true, branch: 'KOKUM' },
     { x1: 1567, y1: 734, x2: 1625, y2: 734, endArrow: true, branch: 'KOKUM' }
   ];
@@ -1901,6 +2182,30 @@
     }
   }
 
+  function sanitizeTeacherList(arr) {
+    var out = [];
+    for (var i = 0; i < arr.length; i++) {
+      var t = arr[i];
+      if (!t || !t.nama) continue;
+      out.push({
+        id: String(t.id || ('GRU-' + i)),
+        nama: String(t.nama || '').trim(),
+        jawatan: cleanBlankVal(t.jawatan),
+        ub: cleanBlankVal(t.ub),
+        kp: cleanBlankVal(t.kp),
+        sp: cleanBlankVal(t.sp),
+        rumah: cleanBlankVal(t.rumah),
+        kontak: cleanBlankVal(t.kontak)
+      });
+    }
+    return out;
+  }
+
+  function cleanBlankVal(val) {
+    var s = String(val || '').trim();
+    return s === '-' ? '' : s;
+  }
+
   function fetchUtamaServerData() {
     var pill = document.getElementById('utm-sync-pill');
     pill.innerHTML = '<i class="fas fa-sync fa-spin"></i> Menyegerak...';
@@ -1910,7 +2215,8 @@
         if (res && res.status === 'success') {
           utmConfig = res.config || utmConfig;
           utmAnnouncements = res.announcements || [];
-          utmTeachers = res.teachers || [];
+          var serverTeachers = sanitizeTeacherList(res.teachers || []);
+          utmTeachers = serverTeachers.length > 0 ? serverTeachers : OFFICIAL_DIREKTORI_GURU_2027.slice();
           utmForms = res.forms || [];
           utmLoaded = true;
 
@@ -1927,7 +2233,7 @@
         }
       })
       .withFailureHandler(function() {
-        pill.innerHTML = '<i class="fas fa-exclamation-circle"></i> Gagal Sambung';
+        pill.innerHTML = '<i class="fas fa-exclamation-circle"></i> Mod Luar Talian';
       })
       .getUtamaDashboardData();
   }
@@ -1976,8 +2282,8 @@
     document.getElementById('utm-kpi-guru').textContent = utmTeachers.length;
     document.getElementById('utm-kpi-borang').textContent = utmForms.length;
 
-    document.getElementById('utm-text-visi').textContent = utmConfig.VISI_KOKUM || '-';
-    document.getElementById('utm-text-misi').textContent = utmConfig.MISI_KOKUM || '-';
+    document.getElementById('utm-text-visi').textContent = utmConfig.VISI_KOKUM || '';
+    document.getElementById('utm-text-misi').textContent = utmConfig.MISI_KOKUM || '';
     document.getElementById('utm-text-moto').textContent = '"' + (utmConfig.MOTO_KOKUM || 'SERBA Tangkas, Berdisiplin & Juara') + '"';
 
     renderUtmLedAnnouncement();
@@ -2070,7 +2376,31 @@
     box.innerHTML = html;
   }
 
-  // --- 2. DIREKTORI GURU KOKURIKULUM & IMPORT EXCEL ---
+  // =========================================================================
+  // 2. DIREKTORI GURU & AGIHAN TUGAS KOKURIKULUM 2027 (SEL KOSONG BERSIH)
+  // =========================================================================
+  function formatUnitCellDisplay(str) {
+    var clean = cleanBlankVal(str);
+    if (!clean) return '';
+    var safe = escUtm(clean);
+    return safe.replace(/\(Ketua Penasihat\)/g, '<span class="utm-ketua-tag">(Ketua Penasihat)</span>');
+  }
+
+  function getRoleBadgeHtml(jawatanStr) {
+    var j = cleanBlankVal(jawatanStr);
+    if (!j) return '';
+    var upper = j.toUpperCase();
+    var cls = 'penasihat-role';
+    if (upper.indexOf('PENGERUSI') !== -1) {
+      cls = 'top-admin';
+    } else if (upper.indexOf('SETIAUSAHA') !== -1) {
+      cls = 'su-role';
+    } else if (upper.indexOf('KETUA PENASIHAT') !== -1) {
+      cls = 'ketua-role';
+    }
+    return '<span class="utm-role-badge ' + cls + '">' + escUtm(j) + '</span>';
+  }
+
   function renderUtmTeachersTable() {
     var tbody = document.getElementById('utm-teachers-tbody');
     var thAct = document.getElementById('utm-th-guru-act');
@@ -2078,15 +2408,25 @@
 
     var q = (document.getElementById('utm-global-search').value || '').toLowerCase().trim();
     var rumahF = document.getElementById('utm-filter-rumah').value;
+    var unitEl = document.getElementById('utm-filter-unit');
+    var unitF = unitEl ? unitEl.value : 'ALL';
 
     var list = utmTeachers.filter(function(t) {
-      if (rumahF !== 'ALL' && t.rumah.toLowerCase() !== rumahF.toLowerCase()) return false;
-      if (q && (t.nama + ' ' + t.jawatan + ' ' + t.ub + ' ' + t.kp + ' ' + t.sp + ' ' + t.rumah).toLowerCase().indexOf(q) === -1) return false;
+      var rm = cleanBlankVal(t.rumah);
+      if (rumahF !== 'ALL' && rm.toLowerCase() !== rumahF.toLowerCase()) return false;
+      if (unitF !== 'ALL') {
+        var combinedUnits = (cleanBlankVal(t.ub) + ' ' + cleanBlankVal(t.kp) + ' ' + cleanBlankVal(t.sp)).toLowerCase();
+        if (combinedUnits.indexOf(unitF.toLowerCase()) === -1) return false;
+      }
+      if (q) {
+        var hay = (t.nama + ' ' + t.jawatan + ' ' + t.ub + ' ' + t.kp + ' ' + t.sp + ' ' + rm + ' ' + (t.kontak || '')).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
       return true;
     });
 
     if (!list.length) {
-      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;color:#64748b;">Belum ada senarai guru dimasukkan atau tiada padanan carian. Admin boleh memuat naik senarai guru melalui fail Excel (.XLSX) di tab Kawalan Admin.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:24px;color:#64748b;">Tiada padanan guru bagi tapisan atau carian ini.</td></tr>';
       return;
     }
 
@@ -2094,20 +2434,148 @@
     var html = '';
     for (var i = 0; i < list.length; i++) {
       var t = list[i];
-      var hCol = houseBadgeColors[t.rumah] || '#64748b';
-      html += '<tr>' +
+      var rmClean = cleanBlankVal(t.rumah);
+      var ktClean = cleanBlankVal(t.kontak);
+      var isPentadbir = String(t.jawatan || '').toUpperCase().indexOf('PENGERUSI') !== -1;
+      var hCol = houseBadgeColors[rmClean] || '#0f172a';
+
+      html += '<tr class="' + (isPentadbir ? 'pentadbir-row' : '') + '">' +
         '<td><strong>' + (i + 1) + '</strong></td>' +
         '<td><strong style="color:#0f172a;">' + escUtm(t.nama) + '</strong></td>' +
-        '<td><span style="background:#ffe4e6;color:#be123c;padding:3px 9px;border-radius:12px;font-size:0.71rem;font-weight:700;">' + escUtm(t.jawatan) + '</span></td>' +
-        '<td>' + escUtm(t.ub) + '</td>' +
-        '<td>' + escUtm(t.kp) + '</td>' +
-        '<td>' + escUtm(t.sp) + '</td>' +
-        '<td><strong style="color:' + hCol + ';">' + escUtm(t.rumah) + '</strong></td>' +
-        '<td>' + escUtm(t.kontak || '-') + '</td>' +
-        (utmAdminUnlocked ? '<td><button type="button" class="btn-utm-danger" onclick="deleteUtmItemAdmin(\'GURU\', \'' + t.id + '\')"><i class="fas fa-trash"></i></button></td>' : '') +
+        '<td>' + getRoleBadgeHtml(t.jawatan) + '</td>' +
+        '<td>' + formatUnitCellDisplay(t.ub) + '</td>' +
+        '<td>' + formatUnitCellDisplay(t.kp) + '</td>' +
+        '<td>' + formatUnitCellDisplay(t.sp) + '</td>' +
+        '<td>' + (rmClean ? '<strong style="color:' + hCol + ';">' + escUtm(rmClean) + '</strong>' : '') + '</td>' +
+        '<td>' + (ktClean ? escUtm(ktClean) : '') + '</td>' +
+        (utmAdminUnlocked
+          ? '<td style="text-align:center;white-space:nowrap;">' +
+              '<button type="button" class="btn-utm-blue" style="padding:5px 9px;font-size:0.7rem;margin-right:4px;" onclick="openEditGuruModal(\'' + t.id + '\')" title="Ubah Suai"><i class="fas fa-edit"></i></button>' +
+              '<button type="button" class="btn-utm-danger" onclick="deleteUtmItemAdmin(\'GURU\', \'' + t.id + '\')" title="Padam"><i class="fas fa-trash"></i></button>' +
+            '</td>'
+          : ''
+        ) +
       '</tr>';
     }
     tbody.innerHTML = html;
+  }
+
+  function openEditGuruModal(guruId) {
+    var target = null;
+    for (var i = 0; i < utmTeachers.length; i++) {
+      if (utmTeachers[i].id === guruId) {
+        target = utmTeachers[i];
+        break;
+      }
+    }
+    if (!target) return;
+
+    document.getElementById('edit-guru-id').value = target.id;
+    document.getElementById('edit-guru-nama').value = target.nama || '';
+    document.getElementById('edit-guru-jawatan').value = cleanBlankVal(target.jawatan);
+    document.getElementById('edit-guru-ub').value = cleanBlankVal(target.ub);
+    document.getElementById('edit-guru-kp').value = cleanBlankVal(target.kp);
+    document.getElementById('edit-guru-sp').value = cleanBlankVal(target.sp);
+    document.getElementById('edit-guru-rumah').value = cleanBlankVal(target.rumah);
+    document.getElementById('edit-guru-kontak').value = cleanBlankVal(target.kontak);
+
+    document.getElementById('utm-edit-guru-modal').classList.add('show');
+  }
+
+  function closeEditGuruModal() {
+    document.getElementById('utm-edit-guru-modal').classList.remove('show');
+  }
+
+  function submitEditGuruAdmin(e) {
+    e.preventDefault();
+    var btn = document.getElementById('btn-update-guru');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+
+    var payload = {
+      id: document.getElementById('edit-guru-id').value,
+      nama: document.getElementById('edit-guru-nama').value.trim(),
+      jawatan: document.getElementById('edit-guru-jawatan').value.trim(),
+      ub: document.getElementById('edit-guru-ub').value.trim(),
+      kp: document.getElementById('edit-guru-kp').value.trim(),
+      sp: document.getElementById('edit-guru-sp').value.trim(),
+      rumah: document.getElementById('edit-guru-rumah').value.trim(),
+      kontak: document.getElementById('edit-guru-kontak').value.trim()
+    };
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-save"></i> Simpan Perubahan';
+        if (res && res.status === 'success' && res.teacher) {
+          for (var i = 0; i < utmTeachers.length; i++) {
+            if (utmTeachers[i].id === payload.id) {
+              utmTeachers[i] = res.teacher;
+              break;
+            }
+          }
+          closeEditGuruModal();
+          renderAllUtamaWidgets();
+          alert('Maklumat guru berjaya dikemaskini!');
+        } else {
+          alert(res ? res.message : 'Gagal mengemaskini rekod guru.');
+        }
+      })
+      .updateUtamaTeacherAdmin(payload, utmAdminPwdCache);
+  }
+
+  function resetOfficialTeachers2027Admin() {
+    if (!confirm('Susun dan muat semula Direktori Guru mengikut senarai rasmi 18 Pentadbir & Guru daripada Carta Jawatankuasa UB, KP, SP 2027?')) return;
+    var btn = document.getElementById('btn-reset-official-guru');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyusun Semula...';
+
+    google.script.run
+      .withSuccessHandler(function(res) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-sync-alt"></i> Muat Semula Senarai Rasmi 2027 (18 Guru)';
+        if (res && res.status === 'success') {
+          utmTeachers = sanitizeTeacherList(res.teachers || OFFICIAL_DIREKTORI_GURU_2027);
+          renderAllUtamaWidgets();
+          jumpToUtmTab('teachers');
+          alert('Direktori Guru 2027 berjaya disusun semula mengikut Carta Jawatankuasa Rasmi!');
+        } else {
+          alert(res ? res.message : 'Gagal memuat semula direktori.');
+        }
+      })
+      .resetUtamaTeachersOfficial2027Admin(utmAdminPwdCache);
+  }
+
+  function printUtmDirektoriGuru() {
+    var rowsHtml = '';
+    for (var i = 0; i < utmTeachers.length; i++) {
+      var t = utmTeachers[i];
+      rowsHtml += '<tr>' +
+        '<td style="text-align:center;">' + (i + 1) + '</td>' +
+        '<td><strong>' + escUtm(t.nama) + '</strong></td>' +
+        '<td>' + escUtm(cleanBlankVal(t.jawatan)) + '</td>' +
+        '<td>' + escUtm(cleanBlankVal(t.ub)) + '</td>' +
+        '<td>' + escUtm(cleanBlankVal(t.kp)) + '</td>' +
+        '<td>' + escUtm(cleanBlankVal(t.sp)) + '</td>' +
+        '<td>' + escUtm(cleanBlankVal(t.rumah)) + '</td>' +
+        '<td>' + escUtm(cleanBlankVal(t.kontak)) + '</td>' +
+      '</tr>';
+    }
+
+    var w = window.open('', '_blank');
+    w.document.write(
+      '<!DOCTYPE html><html><head><title>Direktori Guru & Agihan Tugas Kokurikulum 2027 - SK Serudong Baru</title>' +
+      '<style>@page{size:A4 landscape;margin:10mm;}body{font-family:Arial,sans-serif;color:#111;font-size:11.5px;}' +
+      'h2{margin:0 0 4px;text-align:center;}p{margin:0 0 12px;text-align:center;color:#444;}' +
+      'table{width:100%;border-collapse:collapse;}th,td{border:1px solid #333;padding:6px 8px;text-align:left;vertical-align:top;}' +
+      'th{background:#ffe4e6;color:#881337;}</style></head><body>' +
+      '<h2>DIREKTORI GURU &amp; AGIHAN TUGAS KOKURIKULUM SESI 2027</h2>' +
+      '<p>SK SERUDONG BARU, TAWAU</p>' +
+      '<table><thead><tr><th>Bil</th><th>Nama Guru</th><th>Jawatan Kokurikulum</th><th>Unit Beruniform</th><th>Kelab &amp; Persatuan</th><th>Sukan &amp; Permainan</th><th>Rumah Sukan</th><th>Catatan / Kontak</th></tr></thead>' +
+      '<tbody>' + rowsHtml + '</tbody></table>' +
+      '<script>window.onload=function(){window.print();};<\/script></body></html>'
+    );
+    w.document.close();
   }
 
   function downloadUtmTeacherTemplate() {
@@ -2116,14 +2584,17 @@
       return;
     }
     var rows = [
-      ['Nama_Guru', 'Jawatan_Utama', 'Unit_Beruniform', 'Kelab_Persatuan', 'Sukan_Permainan', 'Rumah_Sukan', 'Catatan_Kontak'],
-      ['CONTOH: CIKGU AHMAD BIN ALI', 'Setiausaha Sukan', 'Pengakap', 'STEM', 'Olahraga', 'Merah', '013-8889999']
+      ['Nama_Guru', 'Jawatan_Utama', 'Unit_Beruniform', 'Kelab_Persatuan', 'Sukan_Permainan', 'Rumah_Sukan', 'Catatan_Kontak']
     ];
+    for (var i = 0; i < OFFICIAL_DIREKTORI_GURU_2027.length; i++) {
+      var g = OFFICIAL_DIREKTORI_GURU_2027[i];
+      rows.push([g.nama, g.jawatan, g.ub, g.kp, g.sp, g.rumah, g.kontak]);
+    }
     var wb = XLSX.utils.book_new();
     var ws = XLSX.utils.aoa_to_sheet(rows);
-    ws['!cols'] = [{ wch: 32 }, { wch: 24 }, { wch: 22 }, { wch: 22 }, { wch: 20 }, { wch: 15 }, { wch: 22 }];
-    XLSX.utils.book_append_sheet(wb, ws, 'Direktori_Guru');
-    XLSX.writeFile(wb, 'Templat_Direktori_Guru_eKOKUM_SKSB.xlsx');
+    ws['!cols'] = [{ wch: 32 }, { wch: 34 }, { wch: 42 }, { wch: 42 }, { wch: 44 }, { wch: 15 }, { wch: 22 }];
+    XLSX.utils.book_append_sheet(wb, ws, 'Direktori_Guru_2027');
+    XLSX.writeFile(wb, 'Direktori_Guru_Kokurikulum_SKSB_2027.xlsx');
   }
 
   function handleUtmTeacherExcelUpload(inputEl) {
@@ -2146,12 +2617,12 @@
           if (!nm || nm.toUpperCase().indexOf('CONTOH:') === 0) continue;
           payload.push({
             nama: nm,
-            jawatan: r['Jawatan_Utama'] || r['Jawatan'] || 'Guru Penasihat',
-            ub: r['Unit_Beruniform'] || r['Unit Beruniform'] || '-',
-            kp: r['Kelab_Persatuan'] || r['Kelab & Persatuan'] || '-',
-            sp: r['Sukan_Permainan'] || r['Sukan & Permainan'] || '-',
-            rumah: r['Rumah_Sukan'] || r['Rumah Sukan'] || '-',
-            kontak: r['Catatan_Kontak'] || r['Kontak'] || ''
+            jawatan: cleanBlankVal(r['Jawatan_Utama'] || r['Jawatan Kokurikulum'] || r['Jawatan'] || ''),
+            ub: cleanBlankVal(r['Unit_Beruniform'] || r['Unit Beruniform'] || ''),
+            kp: cleanBlankVal(r['Kelab_Persatuan'] || r['Kelab & Persatuan'] || ''),
+            sp: cleanBlankVal(r['Sukan_Permainan'] || r['Sukan & Permainan'] || ''),
+            rumah: cleanBlankVal(r['Rumah_Sukan'] || r['Rumah Sukan'] || ''),
+            kontak: cleanBlankVal(r['Catatan_Kontak'] || r['Catatan / Kontak'] || r['Kontak'] || '')
           });
         }
 
@@ -2169,7 +2640,7 @@
             btn.innerHTML = '<i class="fas fa-file-excel"></i> Muat Naik Excel Guru';
             inputEl.value = '';
             if (res && res.status === 'success') {
-              utmTeachers = utmTeachers.concat(res.teachers || []);
+              utmTeachers = utmTeachers.concat(sanitizeTeacherList(res.teachers || []));
               renderAllUtamaWidgets();
               jumpToUtmTab('teachers');
               alert('Berjaya memuat naik ' + res.count + ' rekod Direktori Guru!');
@@ -2196,7 +2667,6 @@
 
     svg.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1850 1070" style="width:100%;height:auto;display:block;font-family:\'Poppins\',Arial,sans-serif;">');
 
-    // Definisi Kepala Anak Panah (Sehala & Dua Hala) + Bayang Halus Kotak
     svg.push(
       '<defs>' +
         '<marker id="orgArrowEnd" viewBox="0 0 10 10" refX="8.8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">' +
@@ -2211,10 +2681,8 @@
       '</defs>'
     );
 
-    // Latar Belakang Putih Bersih
     svg.push('<rect x="0" y="0" width="1850" height="1070" fill="#ffffff" rx="12"/>');
 
-    // Tajuk Kiri Atas Mengikut Dokumen Rasmi PDF: CARTA ORGANISASI SK. SERUDONG BARU, TAWAU
     svg.push(
       '<g transform="translate(275, 42)">' +
         '<text x="0" y="0" font-size="25" font-weight="800" fill="#7030a0" letter-spacing="0.5">CARTA ORGANISASI</text>' +
@@ -2224,7 +2692,6 @@
       '</g>'
     );
 
-    // Lukis Semua Garisan & Anak Panah Aliran
     for (var e = 0; e < SKSB_ORG_EDGES_2027.length; e++) {
       var ed = SKSB_ORG_EDGES_2027[e];
       var edgeDim = (utmOrgBranchFilter !== 'ALL' && ed.branch !== 'TOP' && ed.branch !== utmOrgBranchFilter) ? ' dimmed' : '';
@@ -2235,11 +2702,10 @@
       svg.push('<line ' + attrs + '/>');
     }
 
-    // Lukis Semua Kotak Unit / Jawatan
     for (var i = 0; i < SKSB_ORG_NODES_2027.length; i++) {
       var nd = SKSB_ORG_NODES_2027[i];
       var custom = utmOrgCustomNodes[nd.id] || null;
-      var personStr = custom && custom.person ? String(custom.person).trim() : '';
+      var personStr = custom && custom.person ? String(custom.person).trim() : (nd.defaultPerson || '');
 
       var isBranchDim = (utmOrgBranchFilter !== 'ALL' && nd.branch !== 'TOP' && nd.branch !== utmOrgBranchFilter);
       var allTextSearch = ((nd.lines || []).join(' ') + ' ' + (nd.headerLines || []).join(' ') + ' ' + (nd.bullets || []).join(' ') + ' ' + personStr).toLowerCase();
@@ -2255,7 +2721,6 @@
       );
 
       if (nd.headerLines && nd.bullets) {
-        // Kotak Senarai Besar (Badan Beruniform, Sukan & Permainan, Kelab Persatuan)
         var cx = nd.x + (nd.w / 2);
         var hy = nd.y + 20;
         for (var h = 0; h < nd.headerLines.length; h++) {
@@ -2274,14 +2739,13 @@
           svg.push('<text x="' + cx + '" y="' + (nd.y + nd.h - 8) + '" text-anchor="middle" font-size="9.8" font-weight="700" fill="#be123c">' + escUtm(truncOrgText(personStr, 24)) + '</text>');
         }
       } else {
-        // Kotak Standard
         var lines = nd.lines || [];
         var centerX = nd.x + (nd.w / 2);
-        var fontSize = (nd.id === 'KPM' || nd.id === 'JPN' || nd.id === 'PPD' || nd.id === 'GB') ? 14.5 : 12.2;
-        var lineGap = 14.5;
+        var fontSize = (nd.id === 'KPM' || nd.id === 'JPN' || nd.id === 'PPD' || nd.id === 'GB') ? 13.8 : 11.8;
+        var lineGap = 13.5;
 
-        var totalTextH = (lines.length - 1) * lineGap + (personStr ? 13 : 0);
-        var startY = nd.y + (nd.h / 2) - (totalTextH / 2) + 4.5;
+        var totalTextH = (lines.length - 1) * lineGap + (personStr ? 12.5 : 0);
+        var startY = nd.y + (nd.h / 2) - (totalTextH / 2) + 4;
 
         for (var l = 0; l < lines.length; l++) {
           svg.push(
@@ -2294,8 +2758,8 @@
         if (personStr) {
           var py = startY + lines.length * lineGap - 1;
           svg.push(
-            '<text x="' + centerX + '" y="' + py + '" text-anchor="middle" font-size="9.6" font-weight="700" fill="#be123c">' +
-              escUtm(truncOrgText(personStr, 22)) +
+            '<text x="' + centerX + '" y="' + py + '" text-anchor="middle" font-size="9.2" font-weight="700" fill="#be123c">' +
+              escUtm(truncOrgText(personStr, 23)) +
             '</text>'
           );
         }
@@ -2410,7 +2874,6 @@
     });
   }
 
-  // MODAL INTERAKTIF APABILA KOTAK CARTA ORGANISASI DIKLIK
   function openOrgNodeModal(nodeId) {
     var nd = null;
     for (var i = 0; i < SKSB_ORG_NODES_2027.length; i++) {
@@ -2432,11 +2895,11 @@
     document.getElementById('utm-node-modal-badge').textContent = branchLabels[nd.branch] || 'Unit Sekolah';
     document.getElementById('utm-node-modal-title').textContent = titleStr;
 
-    var custom = utmOrgCustomNodes[nd.id] || { person: '', note: '' };
+    var custom = utmOrgCustomNodes[nd.id] || { person: nd.defaultPerson || '', note: '' };
     var body = document.getElementById('utm-node-modal-body');
 
     var html = '';
-    html += '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #e11d48;padding:11px 14px;border-radius:12px;font-size:0.8rem;color:#334155;line-height:1.55;">' +
+    html += '<div style="background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #e11d48;padding:11px 14px;border-radius:12px;font-size:0.8rem;color:#334155;line-height:1.55;white-space:pre-line;">' +
       escUtm(nd.desc || 'Unit rasmi di bawah Carta Organisasi SK. Serudong Baru, Tawau Sesi 2027.') +
     '</div>';
 
@@ -2474,7 +2937,7 @@
       '</form>';
     } else {
       html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px;">' +
-        '<small style="color:#64748b;font-size:0.71rem;">Aktifkan <strong>Mod Admin</strong> untuk menetapkan nama guru pada kotak ini.</small>' +
+        '<small style="color:#64748b;font-size:0.71rem;">Aktifkan <strong>Mod Admin</strong> untuk mengubah maklumat kotak ini.</small>' +
         '<button type="button" onclick="closeOrgNodeModal()" class="btn-utm-primary" style="padding:7px 16px;font-size:0.76rem;">Tutup</button>' +
       '</div>';
     }
@@ -2625,7 +3088,7 @@
       badge.innerHTML = '<i class="fas fa-unlock-alt"></i> Admin Aktif';
       populateUtmAdminInputs();
       renderAllUtamaWidgets();
-      alert('Mod Admin Portal Utama diaktifkan! Anda kini boleh mengemaskini kandungan termasuk klik terus pada mana-mana kotak Carta Organisasi untuk mengisi nama guru.');
+      alert('Mod Admin Portal Utama diaktifkan!');
     } else {
       alert('Kata laluan Admin salah!');
     }
@@ -2708,11 +3171,12 @@
     google.script.run
       .withSuccessHandler(function(res) {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-user-check"></i> Simpan ke Direktori Guru';
+        btn.innerHTML = '<i class="fas fa-user-check"></i> Tambah ke Direktori Guru';
         if (res && res.status === 'success' && res.teacher) {
-          utmTeachers.push(res.teacher);
+          utmTeachers.push(sanitizeTeacherList([res.teacher])[0]);
           document.getElementById('form-adm-guru').reset();
           renderAllUtamaWidgets();
+          jumpToUtmTab('teachers');
           alert('Rekod guru berjaya ditambah ke Direktori Guru!');
         } else {
           alert(res ? res.message : 'Gagal menambah guru.');
