@@ -1,4 +1,4 @@
-const CACHE_NAME = "ekokum-sksb-pwa-v9";
+const CACHE_NAME = "ekokum-sksb-pwa-v10";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -28,7 +28,7 @@ self.addEventListener("activate", function (event) {
         })
       );
     })
-      );
+  );
   self.clients.claim();
 });
 
